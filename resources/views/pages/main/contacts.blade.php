@@ -1,4 +1,4 @@
-<section class="mb-20">
+<section id="contact" class="mb-20">
     <div
         class="grid grid-cols-1 lg:grid-cols-2 gap-0 border-8 border-black shadow-[16px_16px_0px_0px_rgba(0,0,0,1)] overflow-hidden">
         <div class="bg-black text-white p-12 flex flex-col justify-between relative">

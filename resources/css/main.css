@@ -25,6 +25,11 @@
     pointer-events: none;
 }
 
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 72px; /* offset for sticky navbar (mobile ~60px, desktop ~72px) */
+}
+
 body {
     background-color: #fcf9f8;
 }

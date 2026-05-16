@@ -1,27 +1,27 @@
-<section class="grid grid-cols-1 lg:grid-cols-12 gap-8 mb-20">
+<section id="home" class="grid grid-cols-1 lg:grid-cols-12 gap-8 mb-20">
     <div class="lg:col-span-8 flex flex-col justify-center">
         <div
-            class="inline-block bg-black text-primary-container px-4 py-2 font-headline-md uppercase mb-4 w-fit border-2 border-black shadow-[4px_4px_0px_0px_rgba(204,255,0,1)]">
+            class="inline-block bg-black text-primary-container px-2 py-1 text-xs md:px-4 md:py-2 font-headline-md uppercase mb-3 md:mb-4 w-fit border-2 border-black shadow-[4px_4px_0px_0px_rgba(204,255,0,1)]">
             EXTRA! EXTRA!
         </div>
-        <h1 class="font-headline-xl text-black uppercase mb-6 leading-[0.85] break-words">
+        <h1 class="font-headline-xl text-black uppercase mb-4 md:mb-6 leading-[0.85] break-words text-5xl md:text-7xl lg:text-8xl">
             THE <br /> NURHASAN <br /> <span class="bg-primary-container px-2">CHRONICLE</span>
         </h1>
-        <p class="font-body-lg text-black max-w-2xl mb-8 border-l-8 border-black pl-6">
+        <p class="font-body-lg text-black max-w-2xl mb-6 md:mb-8 border-l-4 md:border-l-8 border-black pl-4 md:pl-6 text-sm md:text-base">
             LATEST ISSUE: LOCAL ARCHITECT REDEFINES THE DIGITAL SKYLINE. Nurhasan blends neo-brutalist structure
             with vintage comic energy to build websites that don't just function they fight for attention.
         </p>
         <div class="flex gap-4">
             <div
-                class="bg-white border-4 border-black p-4 shadow-[8px_8px_0px_0px_rgba(0,0,0,1)] hover:translate-x-1 hover:translate-y-1 hover:shadow-none transition-all cursor-pointer">
-                <span class="font-label-bold uppercase">MISSION STATUS:</span>
-                <span class="text-primary font-black ml-2">ACCEPTING NEW MISSIONS</span>
+                class="bg-white border-2 md:border-4 border-black p-3 md:p-4 shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] md:shadow-[8px_8px_0px_0px_rgba(0,0,0,1)] hover:translate-x-1 hover:translate-y-1 hover:shadow-none transition-all cursor-pointer">
+                <span class="font-label-bold uppercase text-xs md:text-sm">MISSION STATUS:</span>
+                <span class="text-primary font-black ml-1 md:ml-2 text-xs md:text-sm">ACCEPTING NEW MISSIONS</span>
             </div>
         </div>
     </div>
     <div class="lg:col-span-4 relative">
         <div
-            class="border-8 border-black bg-surface-container shadow-[12px_12px_0px_0px_rgba(0,0,0,1)] relative overflow-hidden h-[600px] comic-panel-clip">
+            class="border-4 md:border-8 border-black bg-surface-container shadow-[6px_6px_0px_0px_rgba(0,0,0,1)] md:shadow-[12px_12px_0px_0px_rgba(0,0,0,1)] relative overflow-hidden h-[280px] sm:h-[350px] md:h-[450px] lg:h-[600px] comic-panel-clip">
             <div class="absolute inset-0 halftone"></div>
             <img class="w-full h-full object-cover grayscale contrast-125"
                 data-alt="Dynamic comic book style illustration of a software architect Nurhasan wearing a tech-wear jacket against an explosive halftone background"

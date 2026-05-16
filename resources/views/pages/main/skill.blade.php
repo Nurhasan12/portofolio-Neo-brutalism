@@ -8,72 +8,141 @@
             </h2>
             <div class="h-4 bg-black flex-grow"></div>
         </div>
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-8">
-            <!-- Skills Cards -->
+        <!-- Container Utama: Menghilangkan overflow bocor di mobile dengan px-4 -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-stack-lg items-start pt-4 px-4 md:px-2">
+
+            <!-- Category: Frontend -->
+            <!-- Trik Mobile: Di mobile rotasi 0, border-4 agar tidak terlalu tebal. Di desktop baru menggila (-rotate-2, border-8) -->
             <div
-                class="bg-white border-[6px] border-black p-6 shadow-[12px_12px_0px_0px_rgba(0,0,0,1)] hover:-translate-y-2 transition-transform group">
-                <div
-                    class="bg-primary-container border-4 border-black p-3 mb-6 flex justify-center items-center shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] group-hover:bg-white transition-colors">
-                    <span class="material-symbols-outlined text-5xl font-black">terminal</span>
+                class="w-full bg-surface border-4 md:border-8 border-on-background [box-shadow:8px_8px_0px_0px_#1c1b1b] md:[box-shadow:12px_12px_0px_0px_#1c1b1b] p-6 md:p-8 md:-rotate-2 hover:rotate-0 hover:[box-shadow:6px_6px_0px_0px_#1c1b1b] transition-all duration-300 ease-out z-30">
+                <div class="flex items-center gap-4 mb-6 md:mb-8">
+                    <div
+                        class="w-12 h-12 md:w-14 md:h-14 bg-primary-container border-2 md:border-4 border-on-background flex items-center justify-center -rotate-3 md:-rotate-6 [box-shadow:3px_3px_0px_0px_#1c1b1b]">
+                        <span class="material-symbols-outlined font-black text-xl" data-icon="token">token</span>
+                    </div>
+                    <h4 class="font-headline-lg text-lg md:text-2xl font-black uppercase tracking-tighter">Frontend Core
+                    </h4>
                 </div>
-                <h3 class="font-headline-md uppercase font-black mb-1">FRONTEND</h3>
-                <p class="text-[10px] font-black uppercase tracking-widest text-zinc-500 mb-4">CLASS: ARCHITECT
-                </p>
-                <div class="w-full h-4 border-2 border-black bg-zinc-100 overflow-hidden">
-                    <div class="h-full bg-primary-container border-r-2 border-black w-[99%]"></div>
+
+                <!-- Flex container dengan gap yang dikunci agar tidak berantakan di mobile -->
+                <div class="flex flex-wrap gap-2.5 md:gap-3">
+                    <div
+                        class="group flex items-center gap-2 px-3 py-1.5 md:px-4 md:py-2 border-2 border-on-background bg-surface-container-lowest hover:bg-primary-container transition-all cursor-default -rotate-1 md:-rotate-2 hover:rotate-0 [box-shadow:3px_3px_0px_0px_#1c1b1b]">
+                        <span class="font-label-bold text-xs md:text-sm tracking-wide">REACT.JS</span>
+                        <button
+                            class="material-symbols-outlined text-[10px] md:text-xs font-bold hover:text-error transition-colors"
+                            data-icon="close">close</button>
+                    </div>
+                    <div
+                        class="group flex items-center gap-2 px-3 py-1.5 md:px-4 md:py-2 border-2 border-on-background bg-primary-container transition-all cursor-default rotate-1 md:rotate-3 hover:rotate-0 [box-shadow:3px_3px_0px_0px_#1c1b1b]">
+                        <span class="font-label-bold text-xs md:text-sm tracking-wide">TYPESCRIPT</span>
+                        <button
+                            class="material-symbols-outlined text-[10px] md:text-xs font-bold hover:text-error transition-colors"
+                            data-icon="close">close</button>
+                    </div>
+                    <div
+                        class="group flex items-center gap-2 px-3 py-1.5 md:px-4 md:py-2 border-2 border-on-background bg-surface-container-lowest hover:bg-primary-container transition-all cursor-default -rotate-1 md:rotate-1 hover:rotate-0 [box-shadow:3px_3px_0px_0px_#1c1b1b]">
+                        <span class="font-label-bold text-xs md:text-sm tracking-wide">TAILWIND CSS</span>
+                        <button
+                            class="material-symbols-outlined text-[10px] md:text-xs font-bold hover:text-error transition-colors"
+                            data-icon="close">close</button>
+                    </div>
+                    <div
+                        class="group flex items-center gap-2 px-3 py-1.5 md:px-4 md:py-2 border-2 border-on-background bg-surface-container-lowest hover:bg-primary-container transition-all cursor-default rotate-1 md:-rotate-3 hover:rotate-0 [box-shadow:3px_3px_0px_0px_#1c1b1b]">
+                        <span class="font-label-bold text-xs md:text-sm tracking-wide">NEXT.JS</span>
+                        <button
+                            class="material-symbols-outlined text-[10px] md:text-xs font-bold hover:text-error transition-colors"
+                            data-icon="close">close</button>
+                    </div>
+                    <div
+                        class="group flex items-center gap-2 px-3 py-1.5 md:px-4 md:py-2 border-2 border-on-background bg-secondary-container transition-all cursor-default -rotate-1 md:rotate-2 hover:rotate-0 [box-shadow:3px_3px_0px_0px_#1c1b1b]">
+                        <span class="font-label-bold text-xs md:text-sm tracking-wide">WEBGL</span>
+                        <button
+                            class="material-symbols-outlined text-[10px] md:text-xs font-bold hover:text-error transition-colors"
+                            data-icon="close">close</button>
+                    </div>
+
+                    <button
+                        class="flex items-center gap-1.5 px-3 py-1.5 md:px-4 md:py-2 border-2 border-dashed border-on-background bg-surface hover:border-solid hover:bg-tertiary-container transition-all font-label-bold text-xs md:text-sm [box-shadow:2px_2px_0px_0px_#1c1b1b] rotate-0 md:-rotate-1 active:translate-y-0.5">
+                        <span class="material-symbols-outlined text-xs md:text-sm font-bold"
+                            data-icon="add_circle">add_circle</span> NEW
+                    </button>
                 </div>
             </div>
+
+            <!-- Category: Backend -->
+            <!-- Trik Mobile: Di mobile margin-top normal, rotasi tipis. Di desktop digeser ekstrem naik (md:-mt-6) -->
             <div
-                class="bg-white border-[6px] border-black p-6 shadow-[12px_12px_0px_0px_rgba(0,0,0,1)] hover:-translate-y-2 transition-transform group lg:translate-y-4">
-                <div
-                    class="bg-primary-container border-4 border-black p-3 mb-6 flex justify-center items-center shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] group-hover:bg-white transition-colors">
-                    <span class="material-symbols-outlined text-5xl font-black">architecture</span>
+                class="w-full bg-on-background text-surface border-4 border-on-background [box-shadow:8px_8px_0px_0px_#ffffff,_8px_8px_0px_3px_#1c1b1b] md:[box-shadow:10px_10px_0px_0px_#ffffff,_10px_10px_0px_4px_#1c1b1b] p-6 md:p-8 md:-mt-6 rotate-1 hover:rotate-0 transition-all duration-300 ease-out z-20">
+                <div class="flex items-center gap-4 mb-6 md:mb-8">
+                    <div
+                        class="w-12 h-12 bg-surface text-on-background border-2 border-surface flex items-center justify-center rotate-3 md:rotate-6 [box-shadow:2px_2px_0px_0px_#ffffff]">
+                        <span class="material-symbols-outlined font-bold text-xl" data-icon="database">database</span>
+                    </div>
+                    <h4 class="font-headline-md text-lg md:text-xl font-black uppercase text-surface tracking-tight">
+                        Backend Dev</h4>
                 </div>
-                <h3 class="font-headline-md uppercase font-black mb-1">UI DESIGN</h3>
-                <p class="text-[10px] font-black uppercase tracking-widest text-zinc-500 mb-4">CLASS: TACTICAL
-                </p>
-                <div class="w-full h-4 border-2 border-black bg-zinc-100 overflow-hidden">
-                    <div class="h-full bg-primary-container border-r-2 border-black w-[95%]"></div>
+
+                <div class="flex flex-wrap gap-2.5 md:gap-3">
+                    <div
+                        class="group flex items-center gap-2 px-3 py-1.5 md:px-4 md:py-2 border-2 border-surface bg-on-background hover:bg-primary transition-all cursor-default rotate-1 md:-rotate-1 hover:rotate-0 [box-shadow:3px_3px_0px_0px_#ffffff]">
+                        <span class="font-label-bold text-xs md:text-sm">NODE.JS</span>
+                        <button
+                            class="material-symbols-outlined text-[10px] md:text-xs hover:text-error transition-colors"
+                            data-icon="close">close</button>
+                    </div>
+                    <div
+                        class="group flex items-center gap-2 px-3 py-1.5 md:px-4 md:py-2 border-2 border-surface bg-on-background hover:bg-primary transition-all cursor-default -rotate-1 md:rotate-2 hover:rotate-0 [box-shadow:3px_3px_0px_0px_#ffffff]">
+                        <span class="font-label-bold text-xs md:text-sm">PYTHON</span>
+                        <button
+                            class="material-symbols-outlined text-[10px] md:text-xs hover:text-error transition-colors"
+                            data-icon="close">close</button>
+                    </div>
+                    <div
+                        class="group flex items-center gap-2 px-3 py-1.5 md:px-4 md:py-2 border-2 border-surface bg-on-background hover:bg-primary transition-all cursor-default rotate-1 md:-rotate-2 hover:rotate-0 [box-shadow:3px_3px_0px_0px_#ffffff]">
+                        <span class="font-label-bold text-xs md:text-sm">DOCKER</span>
+                        <button
+                            class="material-symbols-outlined text-[10px] md:text-xs hover:text-error transition-colors"
+                            data-icon="close">close</button>
+                    </div>
+
+                    <button
+                        class="flex items-center gap-1.5 px-3 py-1.5 md:px-4 md:py-2 border-2 border-dashed border-surface bg-on-background hover:border-solid hover:bg-surface hover:text-on-background transition-all font-label-bold text-xs md:text-sm [box-shadow:2px_2px_0px_0px_#ffffff] rotate-0 md:rotate-2 active:translate-y-0.5">
+                        <span class="material-symbols-outlined text-xs md:text-sm"
+                            data-icon="add_circle">add_circle</span> NEW
+                    </button>
                 </div>
             </div>
+
+            <!-- Category: Design Ops -->
             <div
-                class="bg-white border-[6px] border-black p-6 shadow-[12px_12px_0px_0px_rgba(0,0,0,1)] hover:-translate-y-2 transition-transform group">
-                <div
-                    class="bg-primary-container border-4 border-black p-3 mb-6 flex justify-center items-center shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] group-hover:bg-white transition-colors">
-                    <span class="material-symbols-outlined text-5xl font-black">bolt</span>
-                </div>
-                <h3 class="font-headline-md uppercase font-black mb-1">SPEED</h3>
-                <p class="text-[10px] font-black uppercase tracking-widest text-zinc-500 mb-4">CLASS: KINETIC
-                </p>
-                <div class="w-full h-4 border-2 border-black bg-zinc-100 overflow-hidden">
-                    <div class="h-full bg-primary-container border-r-2 border-black w-[92%]"></div>
+                class="w-full bg-primary border-4 border-on-background [box-shadow:8px_8px_0px_0px_#1c1b1b] md:[box-shadow:14px_14px_0px_0px_#1c1b1b] p-6 md:p-8 md:mt-4 -rotate-1 md:rotate-2 hover:rotate-0 hover:[box-shadow:8px_8px_0px_0px_#1c1b1b] transition-all duration-300 ease-out z-10">
+                <h4 class="font-headline-md text-lg md:text-xl font-black uppercase text-surface mb-6 tracking-tight">
+                    Design Ops</h4>
+
+                <div class="space-y-3 md:space-y-4">
+                    <!-- List Item diatur stabil dengan rotasi mikro konstan -->
+                    <div
+                        class="flex justify-between items-center border-b-2 md:border-b-4 border-on-background pb-2 text-surface bg-on-background/10 px-3 py-2 rounded-sm">
+                        <span class="font-label-bold text-xs md:text-sm tracking-wide">FIGMA Mastery</span>
+                        <span
+                            class="font-label-bold bg-surface text-on-background px-2 py-0.5 border-2 border-on-background text-[10px] md:text-xs">95%</span>
+                    </div>
+                    <div
+                        class="flex justify-between items-center border-b-2 md:border-b-4 border-on-background pb-2 text-surface px-3 py-2">
+                        <span class="font-label-bold text-xs md:text-sm tracking-wide opacity-90">ADOBE SUITE</span>
+                        <span
+                            class="font-label-bold bg-surface text-on-background px-2 py-0.5 border-2 border-on-background text-[10px] md:text-xs opacity-90">80%</span>
+                    </div>
+                    <div
+                        class="flex justify-between items-center border-b-2 md:border-b-4 border-on-background pb-2 text-surface bg-on-background/5 px-3 py-2 rounded-sm">
+                        <span class="font-label-bold text-xs md:text-sm tracking-wide">3D (BLENDER)</span>
+                        <span
+                            class="font-label-bold bg-surface text-on-background px-2 py-0.5 border-2 border-on-background text-[10px] md:text-xs">65%</span>
+                    </div>
                 </div>
             </div>
-            <div
-                class="bg-white border-[6px] border-black p-6 shadow-[12px_12px_0px_0px_rgba(0,0,0,1)] hover:-translate-y-2 transition-transform group lg:translate-y-4">
-                <div
-                    class="bg-primary-container border-4 border-black p-3 mb-6 flex justify-center items-center shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] group-hover:bg-white transition-colors">
-                    <span class="material-symbols-outlined text-5xl font-black">shield</span>
-                </div>
-                <h3 class="font-headline-md uppercase font-black mb-1">SECURITY</h3>
-                <p class="text-[10px] font-black uppercase tracking-widest text-zinc-500 mb-4">CLASS: GUARDIAN
-                </p>
-                <div class="w-full h-4 border-2 border-black bg-zinc-100 overflow-hidden">
-                    <div class="h-full bg-primary-container border-r-2 border-black w-[88%]"></div>
-                </div>
-            </div>
-            <div
-                class="bg-white border-[6px] border-black p-6 shadow-[12px_12px_0px_0px_rgba(0,0,0,1)] hover:-translate-y-2 transition-transform group">
-                <div
-                    class="bg-primary-container border-4 border-black p-3 mb-6 flex justify-center items-center shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] group-hover:bg-white transition-colors">
-                    <span class="material-symbols-outlined text-5xl font-black">database</span>
-                </div>
-                <h3 class="font-headline-md uppercase font-black mb-1">BACKEND</h3>
-                <p class="text-[10px] font-black uppercase tracking-widest text-zinc-500 mb-4">CLASS: CORE</p>
-                <div class="w-full h-4 border-2 border-black bg-zinc-100 overflow-hidden">
-                    <div class="h-full bg-primary-container border-r-2 border-black w-[85%]"></div>
-                </div>
-            </div>
+
         </div>
     </div>
 </section>
