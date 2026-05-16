@@ -15,7 +15,7 @@
         <a class="text-black dark:text-white hover:text-primary-container font-epilogue font-black uppercase tracking-tighter px-3 py-1 hover:translate-x-1 hover:translate-y-1 hover:shadow-none transition-all active:scale-95"
             href="#">CONTACT</a>
     </nav>
-    <a href="{{ route('dashboard') }}" class="inline-block">
+    <a href="{{ route('login') }}" class="inline-block">
         <button
             class="bg-primary-container text-black font-epilogue font-black uppercase tracking-tighter px-6 py-2 border-4 border-black shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] hover:shadow-none hover:translate-x-1 hover:translate-y-1 transition-all">
             HIRE ME

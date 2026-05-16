@@ -31,10 +31,10 @@
                 <span class="material-symbols-outlined">school</span>
                 <span class="uppercase tracking-tight">Experience</span>
             </a>
-            <a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:text-on-surface transition-all duration-150 hover:bg-secondary-container hover:translate-x-1 hover:shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] border-2 border-transparent hover:border-on-background group"
-                href="#">
-                <span class="material-symbols-outlined">settings</span>
-                <span class="uppercase tracking-tight">Settings</span>
+            <a class="flex items-center gap-3 px-4 py-3 {{ request()->routeIs('admin.skills') ? 'bg-primary-container text-on-primary-container font-bold border-2 border-on-background shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] translate-x-1' : 'text-on-surface-variant hover:text-on-surface hover:bg-secondary-container hover:translate-x-1 hover:shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] border-2 border-transparent hover:border-on-background' }} group"
+                href="{{ route('admin.skills') }}">
+                <span class="material-symbols-outlined">bolt</span>
+                <span class="uppercase tracking-tight">Skills</span>
             </a>
         </nav>
         <div class="mt-auto p-4 border-4 border-on-background bg-secondary-container comic-shadow-sm">

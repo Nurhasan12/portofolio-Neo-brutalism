@@ -5,20 +5,20 @@
     <!-- HERO SECTION: THE MASTHEAD -->
     @include('pages.main.index')
 
+    <!-- COMBAT RECORD (EXPERIENCE) -->
+    @include('pages.main.experience')
+
+    <!-- THE ARSENAL (SKILLS) -->
+    @include('pages.main.skill')
+
+    <!-- LATEST ISSUES (PROJECTS) -->
+    @include('pages.main.projects')
+
     <!-- WANTED: EDUCATION SECTION -->
     @include('pages.main.education')
 
     <!-- TOP SECRET CREDENTIALS SECTION -->
     @include('pages.main.credentials')
-
-    <!-- THE ARSENAL (SKILLS) -->
-    @include('pages.main.skill')
-
-    <!-- COMBAT RECORD (EXPERIENCE) -->
-    @include('pages.main.tracks')
-
-    <!-- LATEST ISSUES (PROJECTS) -->
-    @include('pages.main.builds')
 
     <!-- NEWSPAPER INTERVIEW (TESTIMONIALS) -->
     @include('pages.main.testimonials')
