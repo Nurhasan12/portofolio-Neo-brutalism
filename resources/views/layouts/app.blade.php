@@ -18,7 +18,7 @@
             darkMode: "class",
             theme: {
                 extend: {
-                    "colors": {
+                    colors: {
                         "on-tertiary-fixed-variant": "#454747",
                         "on-tertiary-container": "#696b6b",
                         "primary-fixed-dim": "#abd600",
@@ -67,13 +67,13 @@
                         "tertiary-fixed-dim": "#c6c6c7",
                         "on-tertiary-fixed": "#1a1c1c"
                     },
-                    "borderRadius": {
+                    borderRadius: {
                         "DEFAULT": "0px",
                         "lg": "0px",
                         "xl": "0px",
                         "full": "9999px"
                     },
-                    "spacing": {
+                    spacing: {
                         "stack-lg": "48px",
                         "unit": "4px",
                         "margin-page": "64px",
@@ -81,7 +81,7 @@
                         "stack-md": "24px",
                         "stack-sm": "12px"
                     },
-                    "fontFamily": {
+                    fontFamily: {
                         "headline-xl": ["Epilogue"],
                         "body-md": ["Inter"],
                         "label-bold": ["Inter"],
@@ -89,7 +89,7 @@
                         "headline-md": ["Epilogue"],
                         "body-lg": ["Inter"]
                     },
-                    "fontSize": {
+                    fontSize: {
                         "headline-xl": ["80px", {
                             "lineHeight": "1.0",
                             "letterSpacing": "-0.04em",
@@ -137,11 +137,7 @@
             box-shadow: 4px 4px 0px 0px #1c1b1b;
         }
 
-        .active-push:active {
-            transform: translate(4px, 4px);
-            box-shadow: 0px 0px 0px 0px #1c1b1b;
-        }
-
+        /* Logika transisi dan interaksi tombol disatukan di CSS murni */
         .btn-interact {
             transition: all 0.1s ease;
         }
@@ -151,9 +147,10 @@
             box-shadow: 10px 10px 0px 0px #1c1b1b;
         }
 
+        /* Menggantikan fungsi logika JavaScript active-push sebelumnya */
         .btn-interact:active {
-            transform: translate(8px, 8px);
-            box-shadow: 0px 0px 0px 0px #1c1b1b;
+            transform: translate(6px, 6px) !important;
+            box-shadow: 2px 2px 0px 0px #1c1b1b !important;
         }
     </style>
 </head>
@@ -162,32 +159,23 @@
     <!-- Halftone Texture Layer -->
     <div class="fixed inset-0 halftone-bg pointer-events-none z-0"></div>
 
-    <!-- PANGGIL SIDEBAR -->
+    <!-- SIDEBAR -->
     <x-layouts::app.sidebar />
 
     <!-- Main Content Area -->
     <main class="flex-1 flex flex-col relative z-10 min-h-screen">
 
-        <!-- PANGGIL HEADER -->
+        <!-- HEADER -->
         <x-layouts::app.header />
 
-        <!-- KONTEN HALAMAN (BERUBAH DINAMIS) -->
-        {{ $slot }}
+        <!-- KONTEN HALAMAN -->
+        <div class="flex-1">
+            {{ $slot }}
+        </div>
 
     </main>
 
     @fluxScripts
-    <script>
-        document.querySelectorAll('.btn-interact').forEach(button => {
-            button.addEventListener('mousedown', () => {
-                button.classList.add('active-push');
-            });
-            button.addEventListener('mouseup', () => {
-                button.classList.remove('active-push');
-            });
-        });
-        console.log("The Comic Chronicle Layout Loaded.");
-    </script>
 </body>
 
 </html>

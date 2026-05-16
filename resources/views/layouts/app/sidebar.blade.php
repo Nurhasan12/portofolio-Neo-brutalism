@@ -11,23 +11,23 @@
         </div>
         <nav class="flex flex-col gap-unit">
             <!-- Dashboard (Active Checking) -->
-            <a class="flex items-center gap-3 px-4 py-3 {{ request()->routeIs('dashboard') ? 'bg-primary-container text-on-primary-container font-bold border-2 border-on-background shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] translate-x-1' : 'text-on-surface-variant hover:text-on-surface hover:bg-secondary-container hover:translate-x-1 hover:shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] border-2 border-transparent hover:border-on-background' }} group"
-                href="{{ route('dashboard') }}">
+            <a class="flex items-center gap-3 px-4 py-3 {{ request()->routeIs('admin.dashboard') ? 'bg-primary-container text-on-primary-container font-bold border-2 border-on-background shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] translate-x-1' : 'text-on-surface-variant hover:text-on-surface hover:bg-secondary-container hover:translate-x-1 hover:shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] border-2 border-transparent hover:border-on-background' }} group"
+                href="{{ route('admin.dashboard') }}">
                 <span class="material-symbols-outlined">dashboard</span>
                 <span class="uppercase tracking-tight">Dashboard</span>
             </a>
-            <a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:text-on-surface transition-all duration-150 hover:bg-secondary-container hover:translate-x-1 hover:shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] border-2 border-transparent hover:border-on-background group"
+            <a class="flex items-center gap-3 px-4 py-3 {{ request()->routeIs('admin.projects') ? 'bg-primary-container text-on-primary-container font-bold border-2 border-on-background shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] translate-x-1' : 'text-on-surface-variant hover:text-on-surface hover:bg-secondary-container hover:translate-x-1 hover:shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] border-2 border-transparent hover:border-on-background' }} group"
                 href="{{ route('admin.projects') }}">
                 <span class="material-symbols-outlined">work</span>
                 <span class="uppercase tracking-tight">Projects</span>
             </a>
-            <a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:text-on-surface transition-all duration-150 hover:bg-secondary-container hover:translate-x-1 hover:shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] border-2 border-transparent hover:border-on-background group"
-                href="#">
+            <a class="flex items-center gap-3 px-4 py-3 {{ request()->routeIs('admin.certificates') ? 'bg-primary-container text-on-primary-container font-bold border-2 border-on-background shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] translate-x-1' : 'text-on-surface-variant hover:text-on-surface hover:bg-secondary-container hover:translate-x-1 hover:shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] border-2 border-transparent hover:border-on-background' }} group"
+                href="{{ route('admin.certificates') }}">
                 <span class="material-symbols-outlined">verified</span>
                 <span class="uppercase tracking-tight">Certificates</span>
             </a>
-            <a class="flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:text-on-surface transition-all duration-150 hover:bg-secondary-container hover:translate-x-1 hover:shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] border-2 border-transparent hover:border-on-background group"
-                href="#">
+            <a class="flex items-center gap-3 px-4 py-3 {{ request()->routeIs('admin.experience') ? 'bg-primary-container text-on-primary-container font-bold border-2 border-on-background shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] translate-x-1' : 'text-on-surface-variant hover:text-on-surface hover:bg-secondary-container hover:translate-x-1 hover:shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] border-2 border-transparent hover:border-on-background' }} group"
+                href="{{ route('admin.experience') }}">
                 <span class="material-symbols-outlined">school</span>
                 <span class="uppercase tracking-tight">Experience</span>
             </a>
