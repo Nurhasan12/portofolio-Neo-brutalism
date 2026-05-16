@@ -1,0 +1,90 @@
+<section class="grid grid-cols-1 lg:grid-cols-12 gap-8 mb-20">
+    <div class="lg:col-span-8 flex flex-col justify-center">
+        <div
+            class="inline-block bg-black text-primary-container px-4 py-2 font-headline-md uppercase mb-4 w-fit border-2 border-black shadow-[4px_4px_0px_0px_rgba(204,255,0,1)]">
+            EXTRA! EXTRA!
+        </div>
+        <h1 class="font-headline-xl text-black uppercase mb-6 leading-[0.85] break-words">
+            THE <br /> NURHASAN <br /> <span class="bg-primary-container px-2">CHRONICLE</span>
+        </h1>
+        <p class="font-body-lg text-black max-w-2xl mb-8 border-l-8 border-black pl-6">
+            LATEST ISSUE: LOCAL ARCHITECT REDEFINES THE DIGITAL SKYLINE. Nurhasan blends neo-brutalist structure
+            with vintage comic energy to build websites that don't just function they fight for attention.
+        </p>
+        <div class="flex gap-4">
+            <div
+                class="bg-white border-4 border-black p-4 shadow-[8px_8px_0px_0px_rgba(0,0,0,1)] hover:translate-x-1 hover:translate-y-1 hover:shadow-none transition-all cursor-pointer">
+                <span class="font-label-bold uppercase">MISSION STATUS:</span>
+                <span class="text-primary font-black ml-2">ACCEPTING NEW MISSIONS</span>
+            </div>
+        </div>
+    </div>
+    <div class="lg:col-span-4 relative">
+        <div
+            class="border-8 border-black bg-surface-container shadow-[12px_12px_0px_0px_rgba(0,0,0,1)] relative overflow-hidden h-[600px] comic-panel-clip">
+            <div class="absolute inset-0 halftone"></div>
+            <img class="w-full h-full object-cover grayscale contrast-125"
+                data-alt="Dynamic comic book style illustration of a software architect Nurhasan wearing a tech-wear jacket against an explosive halftone background"
+                src="https://lh3.googleusercontent.com/aida-public/AB6AXuBlSQGtzGStP2t-jo4mqwDv3YlnaQU3cBoMcaDY5FopcUFjTTd71vfMuyVfngRKKtu56o2daejrW4c0FeFI36JxlVEVra1DWulN3_FGRdeCkI3dMAYnMTE5CGMxX5oEpDNsJKrw7TPGfrcKA29pW1updbi998S9lkj7DqC1rUnIX_U4BzEpqzpCaxmElEpTXg4TqH8aPZryrTXBvasEMflTRzC9zT7WGHobtZYL34QstOcouDWI9KSvl0dDTyOqrrsreulbIHG1I_wb" />
+            <div class="absolute bottom-0 left-0 right-0 bg-primary-container border-t-4 border-black p-4 text-center">
+                <span class="font-headline-md italic uppercase">THE ARCHITECT</span>
+            </div>
+        </div>
+        <!-- Speech Bubble -->
+        <div class="absolute -top-10 -left-10 hidden xl:block">
+            <div class="bg-white border-4 border-black p-6 rounded-3xl relative shadow-[6px_6px_0px_0px_rgba(0,0,0,1)]">
+                <p class="font-epilogue font-bold text-black uppercase leading-tight">"CODE IS THE <br /> NEW
+                    CANVAS!"</p>
+                <div
+                    class="speech-bubble-tail absolute -bottom-4 right-8 w-8 h-8 bg-white border-r-4 border-b-4 border-black rotate-45">
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+<!-- ORIGIN STORY & CHARACTER SHEET -->
+<section class="mb-20">
+    <div class="flex items-center gap-4 mb-10">
+        <div class="h-1 bg-black flex-grow"></div>
+        <h2 class="font-headline-lg text-black uppercase italic">ORIGIN STORY</h2>
+        <div class="h-1 bg-black flex-grow"></div>
+    </div>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <div class="bg-white border-4 border-black p-8 shadow-[8px_8px_0px_0px_rgba(0,0,0,1)] relative">
+            <div class="absolute top-4 right-4 text-primary text-4xl">
+                <span class="material-symbols-outlined" data-weight="fill">verified_user</span>
+            </div>
+            <h3 class="font-headline-md mb-6 uppercase underline decoration-primary-container decoration-8">
+                CHARACTER BIO</h3>
+            <ul class="space-y-4 font-body-md font-bold uppercase">
+                <li class="flex justify-between border-b-2 border-black/10 pb-2"><span>ALIAS:</span> <span
+                        class="text-primary">NURHASAN</span></li>
+                <li class="flex justify-between border-b-2 border-black/10 pb-2"><span>CLASS:</span> <span
+                        class="text-primary">WEB ARCHITECT</span></li>
+                <li class="flex justify-between border-b-2 border-black/10 pb-2"><span>STRENGTH:</span> <span
+                        class="text-primary">99/100</span></li>
+                <li class="flex justify-between border-b-2 border-black/10 pb-2"><span>PRECISION:</span> <span
+                        class="text-primary">CRITICAL</span></li>
+                <li class="flex justify-between border-b-2 border-black/10 pb-2"><span>BASE:</span> <span
+                        class="text-primary">INDONESIA</span></li>
+            </ul>
+        </div>
+        <div
+            class="md:col-span-2 bg-white border-4 border-black p-8 shadow-[8px_8px_0px_0px_rgba(0,0,0,1)] relative overflow-hidden">
+            <div class="absolute top-0 right-0 w-32 h-32 opacity-10">
+                <div class="halftone w-full h-full"></div>
+            </div>
+            <h3 class="font-headline-md mb-6 uppercase">THE JOURNEY SO FAR</h3>
+            <p class="font-body-lg text-black mb-6 leading-relaxed">
+                Born from the fusion of engineering logic and artistic chaos, Nurhasan emerged into the tech
+                scene with a singular mission: to eradicate boring layouts. Using a toolkit of React, Tailwind,
+                and pure imagination, he constructs digital experiences that feel like high-stakes graphic
+                novels.
+            </p>
+            <p class="font-body-lg text-black italic">
+                "Every line of code is a brushstroke. Every div is a panel. The web isn't just a place for data;
+                it's a place for stories."
+            </p>
+        </div>
+    </div>
+</section>

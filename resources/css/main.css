@@ -1,0 +1,30 @@
+.halftone {
+    background-image: radial-gradient(#000 10%, transparent 11%);
+    background-size: 8px 8px;
+    opacity: 0.05;
+}
+
+.comic-panel-clip {
+    clip-path: polygon(0% 0%, 100% 2%, 98% 100%, 2% 97%);
+}
+
+.speech-bubble-tail {
+    clip-path: polygon(0% 0%, 100% 0%, 50% 100%);
+}
+
+.wanted-border {
+    border: 8px solid #000;
+    position: relative;
+}
+
+.wanted-border::after {
+    content: "";
+    position: absolute;
+    inset: 4px;
+    border: 2px solid #000;
+    pointer-events: none;
+}
+
+body {
+    background-color: #fcf9f8;
+}
