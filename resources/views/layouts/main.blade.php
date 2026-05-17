@@ -12,6 +12,8 @@
         href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
         rel="stylesheet" />
     <link rel="stylesheet" href="{{ asset('css/main.css') }}">
+    @vite(['resources/css/app.css', 'resources/js/app.js'])
+    @livewireStyles
 
     <script id="tailwind-config">
         tailwind.config = {
@@ -93,12 +95,16 @@
     @include('layouts.main.navbar')
 
     <main class="max-w-[1440px] mx-auto px-4 md:px-12 py-12">
-        @yield('content')
+        @isset($slot)
+            {{ $slot }}
+        @else
+            @yield('content')
+        @endisset
     </main>
 
 
     @include('layouts.main.footer')
-
+    @livewireScripts
 </body>
 
 </html>

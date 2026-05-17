@@ -6,9 +6,10 @@ use App\Livewire\Admin\Projects;
 use App\Livewire\Admin\Certificates;
 use App\Livewire\Admin\Experience;
 use App\Livewire\Admin\Skills;
+use App\Livewire\LandingPage;
 
 Route::view('/d', 'welcome')->name('home');
-Route::view('/', 'index')->name('index');
+Route::livewire('/', LandingPage::class)->name('index');
 
 Route::middleware(['auth', 'verified'])->group(function () {
     Route::get('/dashboard', Dashboard::class)->name('admin.dashboard');

@@ -15,7 +15,6 @@
 
     @vite(['resources/css/app.css', 'resources/js/app.js'])
     @livewireStyles
-    {{-- @fluxStyles --}}
 
     <script id="tailwind-config">
         tailwind.config = {
@@ -179,8 +178,6 @@
 
     </main>
     @livewireScripts
-
-    {{-- @fluxScripts --}}
 </body>
 
 </html>

@@ -1,0 +1,31 @@
+<div class="landing-page-root">
+    <!-- HERO SECTION: THE MASTHEAD -->
+    @include('livewire.main.profil')
+
+    <!-- COMBAT RECORD (EXPERIENCE) -->
+    @include('livewire.main.experience')
+
+    <!-- THE ARSENAL (SKILLS) -->
+    @include('livewire.main.skill')
+
+    <!-- LATEST ISSUES (PROJECTS) -->
+    @include('livewire.main.projects')
+
+    <!-- WANTED: EDUCATION SECTION -->
+    @include('livewire.main.education')
+
+    <!-- TOP SECRET CREDENTIALS SECTION -->
+    @include('livewire.main.credentials')
+
+    <!-- NEWSPAPER INTERVIEW (TESTIMONIALS) -->
+    @include('livewire.main.testimonials')
+
+    <!-- CLASSIFIED ADS (PRICING) SECTION -->
+    @include('livewire.main.pricing')
+
+    <!-- CLASSIFIED INQUIRY (CONTACT) -->
+    @include('livewire.main.contacts')
+
+    <!-- ARCHIVE (CLASSIFIED MISSIONS) -->
+    @include('livewire.main.missions')
+</div>
