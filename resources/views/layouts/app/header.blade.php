@@ -7,7 +7,8 @@
             data-sidebar-open aria-label="Open navigation menu">
             <span class="material-symbols-outlined">menu</span>
         </button>
-        <span class="font-headline-lg text-lg md:text-headline-lg font-black text-on-surface italic uppercase leading-none truncate">
+        <span
+            class="font-headline-lg text-lg md:text-headline-lg font-black text-on-surface italic uppercase leading-none truncate">
             The Comic Chronicle
         </span>
         <div class="relative hidden xl:block">

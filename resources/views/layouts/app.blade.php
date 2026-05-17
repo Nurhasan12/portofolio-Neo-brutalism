@@ -181,7 +181,9 @@
         </main>
     </div>
 
-    <div data-sidebar-overlay class="fixed inset-0 z-40 bg-black/50 opacity-0 pointer-events-none transition-opacity duration-200 md:hidden"></div>
+    <div data-sidebar-overlay
+        class="fixed inset-0 z-40 bg-black/50 opacity-0 pointer-events-none transition-opacity duration-200 md:hidden">
+    </div>
 
     <script>
         (() => {

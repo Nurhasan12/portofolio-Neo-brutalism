@@ -1,15 +1,15 @@
 <!-- Sidebar Navigation -->
-<aside
-    data-sidebar
+<aside data-sidebar
     class="fixed inset-y-0 left-0 z-50 flex flex-col w-72 max-w-[calc(100vw-3rem)] border-r-4 border-on-background bg-surface shadow-[8px_0px_0px_0px_rgba(0,0,0,1)] transform -translate-x-full transition-transform duration-200 ease-out md:sticky md:top-0 md:z-20 md:h-screen md:w-64 md:max-w-none md:translate-x-0">
     <div class="p-stack-md flex flex-col h-full gap-stack-sm overflow-y-auto">
         <div class="mb-stack-lg flex items-start justify-between gap-4">
             <div>
-            <span
-                class="font-headline-md text-headline-md font-black text-on-surface uppercase tracking-tighter block">Chronicle
-                Admin</span>
-            <span class="font-body-md text-on-surface-variant uppercase tracking-widest text-[10px] font-bold">Management
-                Hub</span>
+                <span
+                    class="font-headline-md text-headline-md font-black text-on-surface uppercase tracking-tighter block">Chronicle
+                    Admin</span>
+                <span
+                    class="font-body-md text-on-surface-variant uppercase tracking-widest text-[10px] font-bold">Management
+                    Hub</span>
             </div>
             <button type="button"
                 class="md:hidden w-10 h-10 flex items-center justify-center border-2 border-on-background bg-secondary-container comic-shadow-sm btn-interact shrink-0"

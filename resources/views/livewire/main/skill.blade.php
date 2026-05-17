@@ -3,8 +3,10 @@
     <div class="relative z-10">
         <div class="flex items-center gap-3 md:gap-4 mb-10 md:mb-20">
             <div class="h-2 md:h-4 bg-black flex-grow"></div>
-            <h2 class="font-headline-lg text-black uppercase italic text-2xl md:text-5xl font-black tracking-tighter text-center leading-none">
-                POWER-UP <span class="bg-primary-container px-2 md:px-4 text-black not-italic inline-block">ARSENAL</span>
+            <h2
+                class="font-headline-lg text-black uppercase italic text-2xl md:text-5xl font-black tracking-tighter text-center leading-none">
+                POWER-UP <span
+                    class="bg-primary-container px-2 md:px-4 text-black not-italic inline-block">ARSENAL</span>
             </h2>
             <div class="h-2 md:h-4 bg-black flex-grow"></div>
         </div>
@@ -18,9 +20,12 @@
                 <div class="flex items-center gap-3 md:gap-4 mb-4 md:mb-8">
                     <div
                         class="w-11 h-11 md:w-14 md:h-14 bg-primary-container border-2 md:border-4 border-on-background flex items-center justify-center -rotate-3 md:-rotate-6 [box-shadow:3px_3px_0px_0px_#1c1b1b] shrink-0">
-                        <span class="material-symbols-outlined font-black text-lg md:text-xl" data-icon="token">token</span>
+                        <span class="material-symbols-outlined font-black text-lg md:text-xl"
+                            data-icon="token">token</span>
                     </div>
-                    <h4 class="font-headline-lg text-base md:text-2xl font-black uppercase tracking-tighter leading-tight">Frontend Core
+                    <h4
+                        class="font-headline-lg text-base md:text-2xl font-black uppercase tracking-tighter leading-tight">
+                        Frontend Core
                     </h4>
                 </div>
 
@@ -77,9 +82,11 @@
                 <div class="flex items-center gap-3 md:gap-4 mb-4 md:mb-8">
                     <div
                         class="w-11 h-11 bg-surface text-on-background border-2 border-surface flex items-center justify-center rotate-3 md:rotate-6 [box-shadow:2px_2px_0px_0px_#ffffff] shrink-0">
-                        <span class="material-symbols-outlined font-bold text-lg md:text-xl" data-icon="database">database</span>
+                        <span class="material-symbols-outlined font-bold text-lg md:text-xl"
+                            data-icon="database">database</span>
                     </div>
-                    <h4 class="font-headline-md text-base md:text-xl font-black uppercase text-surface tracking-tight leading-tight">
+                    <h4
+                        class="font-headline-md text-base md:text-xl font-black uppercase text-surface tracking-tight leading-tight">
                         Backend Dev</h4>
                 </div>
 
@@ -117,7 +124,8 @@
             <!-- Category: Design Ops -->
             <div
                 class="w-full bg-primary border-4 border-on-background [box-shadow:6px_6px_0px_0px_#1c1b1b] md:[box-shadow:14px_14px_0px_0px_#1c1b1b] p-4 md:p-8 md:mt-4 rotate-0 md:-rotate-1 hover:rotate-0 hover:[box-shadow:8px_8px_0px_0px_#1c1b1b] transition-all duration-300 ease-out z-10">
-                <h4 class="font-headline-md text-base md:text-xl font-black uppercase text-surface mb-4 md:mb-6 tracking-tight leading-tight">
+                <h4
+                    class="font-headline-md text-base md:text-xl font-black uppercase text-surface mb-4 md:mb-6 tracking-tight leading-tight">
                     Design Ops</h4>
 
                 <div class="space-y-2.5 md:space-y-4">
