@@ -158,25 +158,64 @@
     </style>
 </head>
 
-<body class="bg-background text-on-surface font-body-md min-h-screen flex">
+<body class="bg-background text-on-surface font-body-md min-h-screen overflow-x-hidden">
     <!-- Halftone Texture Layer -->
     <div class="fixed inset-0 halftone-bg pointer-events-none z-0"></div>
 
-    <!-- SIDEBAR -->
-    <x-layouts::app.sidebar />
+    <div class="relative min-h-screen flex w-full">
 
-    <!-- Main Content Area -->
-    <main class="flex-1 flex flex-col relative z-10 min-h-screen">
+        <!-- SIDEBAR -->
+        <x-layouts::app.sidebar />
 
-        <!-- HEADER -->
-        <x-layouts::app.header />
+        <!-- Main Content Area -->
+        <main class="flex-1 flex flex-col relative z-10 min-h-screen min-w-0">
 
-        <!-- KONTEN HALAMAN -->
-        <div class="flex-1">
-            {{ $slot }}
-        </div>
+            <!-- HEADER -->
+            <x-layouts::app.header />
 
-    </main>
+            <!-- KONTEN HALAMAN -->
+            <div class="flex-1">
+                {{ $slot }}
+            </div>
+
+        </main>
+    </div>
+
+    <div data-sidebar-overlay class="fixed inset-0 z-40 bg-black/50 opacity-0 pointer-events-none transition-opacity duration-200 md:hidden"></div>
+
+    <script>
+        (() => {
+            const sidebar = document.querySelector('[data-sidebar]');
+            const overlay = document.querySelector('[data-sidebar-overlay]');
+            const openButtons = document.querySelectorAll('[data-sidebar-open]');
+            const closeButtons = document.querySelectorAll('[data-sidebar-close]');
+
+            if (!sidebar || !overlay) return;
+
+            const openSidebar = () => {
+                sidebar.classList.remove('-translate-x-full');
+                sidebar.classList.add('translate-x-0');
+                overlay.classList.remove('opacity-0', 'pointer-events-none');
+                overlay.classList.add('opacity-100', 'pointer-events-auto');
+            };
+
+            const closeSidebar = () => {
+                sidebar.classList.add('-translate-x-full');
+                sidebar.classList.remove('translate-x-0');
+                overlay.classList.add('opacity-0', 'pointer-events-none');
+                overlay.classList.remove('opacity-100', 'pointer-events-auto');
+            };
+
+            openButtons.forEach((button) => button.addEventListener('click', openSidebar));
+            closeButtons.forEach((button) => button.addEventListener('click', closeSidebar));
+            overlay.addEventListener('click', closeSidebar);
+
+            document.addEventListener('keydown', (event) => {
+                if (event.key === 'Escape') closeSidebar();
+            });
+        })();
+    </script>
+
     @livewireScripts
 </body>
 

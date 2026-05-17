@@ -1,38 +1,46 @@
 <!-- Sidebar Navigation -->
 <aside
-    class="hidden md:flex flex-col h-screen w-64 border-r-4 border-on-background bg-surface z-20 shadow-[8px_0px_0px_0px_rgba(0,0,0,1)] sticky top-0">
-    <div class="p-stack-md flex flex-col h-full gap-stack-sm">
-        <div class="mb-stack-lg">
+    data-sidebar
+    class="fixed inset-y-0 left-0 z-50 flex flex-col w-72 max-w-[calc(100vw-3rem)] border-r-4 border-on-background bg-surface shadow-[8px_0px_0px_0px_rgba(0,0,0,1)] transform -translate-x-full transition-transform duration-200 ease-out md:sticky md:top-0 md:z-20 md:h-screen md:w-64 md:max-w-none md:translate-x-0">
+    <div class="p-stack-md flex flex-col h-full gap-stack-sm overflow-y-auto">
+        <div class="mb-stack-lg flex items-start justify-between gap-4">
+            <div>
             <span
                 class="font-headline-md text-headline-md font-black text-on-surface uppercase tracking-tighter block">Chronicle
                 Admin</span>
             <span class="font-body-md text-on-surface-variant uppercase tracking-widest text-[10px] font-bold">Management
                 Hub</span>
+            </div>
+            <button type="button"
+                class="md:hidden w-10 h-10 flex items-center justify-center border-2 border-on-background bg-secondary-container comic-shadow-sm btn-interact shrink-0"
+                data-sidebar-close aria-label="Close navigation menu">
+                <span class="material-symbols-outlined">close</span>
+            </button>
         </div>
         <nav class="flex flex-col gap-unit">
             <!-- Dashboard (Active Checking) -->
             <a class="flex items-center gap-3 px-4 py-3 {{ request()->routeIs('admin.dashboard') ? 'bg-primary-container text-on-primary-container font-bold border-2 border-on-background shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] translate-x-1' : 'text-on-surface-variant hover:text-on-surface hover:bg-secondary-container hover:translate-x-1 hover:shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] border-2 border-transparent hover:border-on-background' }} group"
-                href="{{ route('admin.dashboard') }}">
+                href="{{ route('admin.dashboard') }}" wire:navigate data-sidebar-close>
                 <span class="material-symbols-outlined">dashboard</span>
                 <span class="uppercase tracking-tight">Dashboard</span>
             </a>
             <a class="flex items-center gap-3 px-4 py-3 {{ request()->routeIs('admin.projects') ? 'bg-primary-container text-on-primary-container font-bold border-2 border-on-background shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] translate-x-1' : 'text-on-surface-variant hover:text-on-surface hover:bg-secondary-container hover:translate-x-1 hover:shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] border-2 border-transparent hover:border-on-background' }} group"
-                href="{{ route('admin.projects') }}">
+                href="{{ route('admin.projects') }}" wire:navigate data-sidebar-close>
                 <span class="material-symbols-outlined">work</span>
                 <span class="uppercase tracking-tight">Projects</span>
             </a>
             <a class="flex items-center gap-3 px-4 py-3 {{ request()->routeIs('admin.certificates') ? 'bg-primary-container text-on-primary-container font-bold border-2 border-on-background shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] translate-x-1' : 'text-on-surface-variant hover:text-on-surface hover:bg-secondary-container hover:translate-x-1 hover:shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] border-2 border-transparent hover:border-on-background' }} group"
-                href="{{ route('admin.certificates') }}">
+                href="{{ route('admin.certificates') }}" wire:navigate data-sidebar-close>
                 <span class="material-symbols-outlined">verified</span>
                 <span class="uppercase tracking-tight">Certificates</span>
             </a>
             <a class="flex items-center gap-3 px-4 py-3 {{ request()->routeIs('admin.experience') ? 'bg-primary-container text-on-primary-container font-bold border-2 border-on-background shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] translate-x-1' : 'text-on-surface-variant hover:text-on-surface hover:bg-secondary-container hover:translate-x-1 hover:shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] border-2 border-transparent hover:border-on-background' }} group"
-                href="{{ route('admin.experience') }}">
+                href="{{ route('admin.experience') }}" wire:navigate data-sidebar-close>
                 <span class="material-symbols-outlined">school</span>
                 <span class="uppercase tracking-tight">Experience</span>
             </a>
             <a class="flex items-center gap-3 px-4 py-3 {{ request()->routeIs('admin.skills') ? 'bg-primary-container text-on-primary-container font-bold border-2 border-on-background shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] translate-x-1' : 'text-on-surface-variant hover:text-on-surface hover:bg-secondary-container hover:translate-x-1 hover:shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] border-2 border-transparent hover:border-on-background' }} group"
-                href="{{ route('admin.skills') }}">
+                href="{{ route('admin.skills') }}" wire:navigate data-sidebar-close>
                 <span class="material-symbols-outlined">bolt</span>
                 <span class="uppercase tracking-tight">Skills</span>
             </a>
