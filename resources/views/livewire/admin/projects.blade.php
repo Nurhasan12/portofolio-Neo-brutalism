@@ -11,7 +11,7 @@
             </div>
             <button
                 class="relative z-10 w-full sm:w-auto px-4 py-2.5 bg-primary-container border-2 md:border-4 border-on-background shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] flex items-center justify-center gap-2 active:translate-x-1 active:translate-y-1 active:shadow-none transition-all"
-                onclick="document.getElementById('add-modal').classList.remove('hidden')">
+                wire:click="openModal">
                 <span class="material-symbols-outlined font-bold text-sm" data-icon="add">add</span>
                 <span class="font-label-bold text-xs md:text-sm uppercase tracking-wider">Add Mission</span>
             </button>
@@ -22,8 +22,11 @@
             <div class="bg-on-background p-3 text-surface flex items-center justify-between flex-wrap gap-2">
                 <h3 class="text-sm md:text-base font-bold uppercase tracking-wider">Active Operations</h3>
                 <div class="flex gap-1.5 text-[10px] md:text-xs">
-                    <span class="bg-primary px-2 py-0.5 font-bold">LIVE: 12</span>
-                    <span class="bg-secondary-fixed text-on-secondary-fixed px-2 py-0.5 font-bold">ARCHIVED: 45</span>
+                    <span class="bg-primary px-2 py-0.5 font-bold">LIVE: {{ $activeCount }}</span>
+                    <span class="bg-primary-container text-on-primary-container px-2 py-0.5 font-bold">PENDING:
+                        {{ $pendingCount }}</span>
+                    <span class="bg-secondary-fixed text-on-secondary-fixed px-2 py-0.5 font-bold">ARCHIVED:
+                        {{ $doneCount }}</span>
                 </div>
             </div>
             <div class="overflow-x-auto w-full">
@@ -31,7 +34,8 @@
                     <thead
                         class="border-b-2 md:border-b-4 border-on-background bg-surface-container-high text-xs md:text-sm">
                         <tr>
-                            <th class="p-3 font-bold uppercase tracking-wider w-1/2">Mission Title</th>
+                            <th class="p-3 font-bold uppercase tracking-wider">Project Title</th>
+                            <th class="p-3 font-bold uppercase tracking-wider">Tech Stack</th>
                             <th class="p-3 font-bold uppercase tracking-wider">Deployment</th>
                             <th class="p-3 font-bold uppercase tracking-wider">Sector</th>
                             <th class="p-3 font-bold uppercase tracking-wider text-right">Actions</th>
@@ -39,116 +43,60 @@
                     </thead>
                     <tbody class="divide-y-2 divide-on-background text-xs md:text-sm">
                         <!-- Row 1 -->
-                        <tr class="hover:bg-primary-container/10 transition-colors group">
-                            <td class="p-3">
-                                <div class="flex items-center gap-3">
-                                    <div
-                                        class="w-8 h-8 md:w-10 md:h-10 border-2 border-on-background overflow-hidden flex-shrink-0">
-                                        <img class="w-full h-full object-cover" data-alt="Futuristic server room"
-                                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuAT8sx_S_n3zE5GeR0JE6s70WpK9Qw8M9nTUeXnMBJEvo7cRG24CpYcw6NvPF0_q5_17NwoKc1TK32jnKda1HOXJFo4lbROoncGONdvlBmy3frAPPmLJYyjzgekKVwu3radL6wvJoXbnqhufhsS8NHTDr2jXpSoHeVUtuD9GvFiEn_IUNK4U4wHvNz1xwC64do9nLn9bgkzyaEUda67_fRWm5U2zfXqHGUVRM6EvBnhUfYnG-Lr5wyGaLDLp4L8x2CtNtQq5gf8E42s" />
+                        @forelse ($projects as $project)
+                            <tr class="hover:bg-primary-container/10 transition-colors group">
+                                <td class="p-3">
+                                    <div class="flex items-center gap-3">
+                                        <div
+                                            class="w-8 h-8 md:w-10 md:h-10 border-2 border-on-background overflow-hidden flex-shrink-0">
+
+                                            @if ($project->asset)
+                                                <img class="w-full h-full object-cover"
+                                                    src="{{ asset('storage/' . $project->asset) }}"
+                                                    alt="{{ $project->title }}">
+                                            @else
+                                                <img class="w-full h-full object-cover"
+                                                    data-alt="Futuristic server room"
+                                                    src="https://lh3.googleusercontent.com/aida-public/AB6AXuAT8sx_S_n3zE5GeR0JE6s70WpK9Qw8M9nTUeXnMBJEvo7cRG24CpYcw6NvPF0_q5_17NwoKc1TK32jnKda1HOXJFo4lbROoncGONdvlBmy3frAPPmLJYyjzgekKVwu3radL6wvJoXbnqhufhsS8NHTDr2jXpSoHeVUtuD9GvFiEn_IUNK4U4wHvNz1xwC64do9nLn9bgkzyaEUda67_fRWm5U2zfXqHGUVRM6EvBnhUfYnG-Lr5wyGaLDLp4L8x2CtNtQq5gf8E42s" />
+                                            @endif
+                                        </div>
+                                        <span
+                                            class="font-bold underline decoration-2 decoration-primary underline-offset-2 tracking-tight">{{ $project->title }}</span>
                                     </div>
-                                    <span
-                                        class="font-bold underline decoration-2 decoration-primary underline-offset-2 tracking-tight">Cyber-Grid
-                                        Phoenix</span>
-                                </div>
-                            </td>
-                            <td class="p-3 font-mono text-on-surface-variant font-bold text-[11px] md:text-xs">OCT 24,
-                                2023</td>
-                            <td class="p-3">
-                                <span
-                                    class="px-2 py-0.5 bg-on-background text-surface text-[9px] font-black uppercase">Cybersecurity</span>
-                            </td>
-                            <td class="p-3 text-right">
-                                <div class="flex justify-end gap-1.5">
-                                    <button
-                                        class="p-1.5 border-2 border-on-background hover:bg-primary transition-all active:translate-y-0.5"><span
-                                            class="material-symbols-outlined text-sm"
-                                            data-icon="visibility">visibility</span></button>
-                                    <button
-                                        class="p-1.5 border-2 border-on-background hover:bg-secondary-fixed transition-all active:translate-y-0.5"><span
-                                            class="material-symbols-outlined text-sm"
-                                            data-icon="edit">edit</span></button>
-                                    <button
-                                        class="p-1.5 border-2 border-on-background hover:bg-error hover:text-on-error transition-all active:translate-y-0.5"><span
-                                            class="material-symbols-outlined text-sm"
-                                            data-icon="delete">delete</span></button>
-                                </div>
-                            </td>
-                        </tr>
-                        <!-- Row 2 -->
-                        <tr class="hover:bg-primary-container/10 transition-colors group">
-                            <td class="p-3">
-                                <div class="flex items-center gap-3">
-                                    <div
-                                        class="w-8 h-8 md:w-10 md:h-10 border-2 border-on-background overflow-hidden flex-shrink-0">
-                                        <img class="w-full h-full object-cover" data-alt="Financial data viz"
-                                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuAQ1DAxRFLos0f6pgO_Ufwc4LIOeqEnaZpunWv5aIKJWC1wKwV_kds4k5auyZb0-bjX4A-wIIKFAycTpU20eWGR8EDctsdebpG4ryGrQPCdwuEPiGV2ejJwwUPB9XH6ryQywobZisA_Ny60NFEeT_jigeSjMipM_c-MaSJMr2WCTb-9Qb_vfEw7ha3RvjFfL_JUW4WNkFlfwye__IVUNkvfwqBy4YQpgTJ_AcrRjLC9NAn8vtR-rsDNgScWwSHXJH8LP-pNEceZrlNg" />
+                                </td>
+                                <td class="p-3">
+                                    <div class="flex flex-wrap gap-1">
+                                        @foreach ($project->tech_stack as $tech)
+                                            <span
+                                                class="px-2 py-0.5 bg-on-background text-surface text-[9px] font-bold uppercase">{{ $tech }}</span>
+                                        @endforeach
                                     </div>
+                                </td>
+                                <td class="p-3 font-mono text-on-surface-variant font-bold text-[11px] md:text-xs">
+                                    {{ $project->deployment_date }}</td>
+                                <td class="p-3">
                                     <span
-                                        class="font-bold underline decoration-2 decoration-primary underline-offset-2 tracking-tight">Liquid
-                                        Asset Oracle</span>
-                                </div>
-                            </td>
-                            <td class="p-3 font-mono text-on-surface-variant font-bold text-[11px] md:text-xs">SEP 12,
-                                2023</td>
-                            <td class="p-3">
-                                <span
-                                    class="px-2 py-0.5 bg-on-background text-surface text-[9px] font-black uppercase">FinTech</span>
-                            </td>
-                            <td class="p-3 text-right">
-                                <div class="flex justify-end gap-1.5">
-                                    <button
-                                        class="p-1.5 border-2 border-on-background hover:bg-primary transition-all active:translate-y-0.5"><span
-                                            class="material-symbols-outlined text-sm"
-                                            data-icon="visibility">visibility</span></button>
-                                    <button
-                                        class="p-1.5 border-2 border-on-background hover:bg-secondary-fixed transition-all active:translate-y-0.5"><span
-                                            class="material-symbols-outlined text-sm"
-                                            data-icon="edit">edit</span></button>
-                                    <button
-                                        class="p-1.5 border-2 border-on-background hover:bg-error hover:text-on-error transition-all active:translate-y-0.5"><span
-                                            class="material-symbols-outlined text-sm"
-                                            data-icon="delete">delete</span></button>
-                                </div>
-                            </td>
-                        </tr>
-                        <!-- Row 3 -->
-                        <tr class="hover:bg-primary-container/10 transition-colors group">
-                            <td class="p-3">
-                                <div class="flex items-center gap-3">
-                                    <div
-                                        class="w-8 h-8 md:w-10 md:h-10 border-2 border-on-background overflow-hidden flex-shrink-0">
-                                        <img class="w-full h-full object-cover" data-alt="Industrial machinery"
-                                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuAfEzuKKtGSN7cjRvBrpB21sZj18l_LmFq3TwlVntDDNWwCfRbaF7Y-YlIe2vN7HKYgyfrUu5cMLnTMG8qntrskRAdHZ3mBXcFzFVM9BunVQ4l--fVdS76kI6x76w7m1KaUN74TVjOwKqZpY3ASvc0hL1cM-YERA63M5dpO46MFxaZ0BqPdgNJkfN1EkDf28EKIG4aw4dn3FKvkqEA7gRSO5J9hH8rcJn31E1gGXidSz-1Nai1X1HDuDumpBVbSe4Avl5x7pO2uioNY" />
+                                        class="px-2 py-0.5 bg-on-background text-surface text-[9px] font-black uppercase">{{ $project->sector }}</span>
+                                </td>
+                                <td class="p-3 text-right">
+                                    <div class="flex justify-end gap-1.5">
+                                        <button
+                                            class="p-1.5 border-2 border-on-background hover:bg-primary transition-all active:translate-y-0.5"><span
+                                                class="material-symbols-outlined text-sm"
+                                                data-icon="visibility">visibility</span></button>
+                                        <button
+                                            class="p-1.5 border-2 border-on-background hover:bg-secondary-fixed transition-all active:translate-y-0.5"><span
+                                                class="material-symbols-outlined text-sm"
+                                                data-icon="edit">edit</span></button>
+                                        <button
+                                            class="p-1.5 border-2 border-on-background hover:bg-error hover:text-on-error transition-all active:translate-y-0.5"><span
+                                                class="material-symbols-outlined text-sm"
+                                                data-icon="delete">delete</span></button>
                                     </div>
-                                    <span
-                                        class="font-bold underline decoration-2 decoration-primary underline-offset-2 tracking-tight">Titan
-                                        Core Upgrade</span>
-                                </div>
-                            </td>
-                            <td class="p-3 font-mono text-on-surface-variant font-bold text-[11px] md:text-xs">AUG 05,
-                                2023</td>
-                            <td class="p-3">
-                                <span
-                                    class="px-2 py-0.5 bg-on-background text-surface text-[9px] font-black uppercase">Infrastructure</span>
-                            </td>
-                            <td class="p-3 text-right">
-                                <div class="flex justify-end gap-1.5">
-                                    <button
-                                        class="p-1.5 border-2 border-on-background hover:bg-primary transition-all active:translate-y-0.5"><span
-                                            class="material-symbols-outlined text-sm"
-                                            data-icon="visibility">visibility</span></button>
-                                    <button
-                                        class="p-1.5 border-2 border-on-background hover:bg-secondary-fixed transition-all active:translate-y-0.5"><span
-                                            class="material-symbols-outlined text-sm"
-                                            data-icon="edit">edit</span></button>
-                                    <button
-                                        class="p-1.5 border-2 border-on-background hover:bg-error hover:text-on-error transition-all active:translate-y-0.5"><span
-                                            class="material-symbols-outlined text-sm"
-                                            data-icon="delete">delete</span></button>
-                                </div>
-                            </td>
-                        </tr>
+                                </td>
+                            </tr>
+                        @empty
+                        @endforelse
                     </tbody>
                 </table>
             </div>
@@ -178,97 +126,199 @@
     </div>
 
     <!-- Modal: Add New Mission - Highly Optimized for Layout and Screens -->
-    <div class="hidden fixed inset-0 z-[60] flex items-center justify-center p-4 md:p-8 bg-on-background/60 backdrop-blur-sm"
-        id="add-modal">
+    <!-- Modal -->
+    <div class="fixed inset-0 z-[60] items-center justify-center p-4 md:p-8 bg-on-background/60 backdrop-blur-sm transition-all"
+        style="display: {{ $showModal ? 'flex' : 'none' }}; pointer-events: {{ $showModal ? 'auto' : 'none' }}">
         <div
             class="neo-card w-full max-w-2xl bg-surface relative overflow-hidden flex flex-col max-h-[85vh] border-4 border-on-background shadow-[8px_8px_0px_0px_rgba(0,0,0,1)]">
+
+            <!-- Header -->
             <div
                 class="bg-primary-container border-b-2 md:border-b-4 border-on-background p-4 flex justify-between items-center">
-                <h3 class="text-base md:text-lg font-black uppercase tracking-tight">Deploy New Mission</h3>
-                <button class="hover:rotate-90 transition-transform"
-                    onclick="document.getElementById('add-modal').classList.add('hidden')">
-                    <span class="material-symbols-outlined text-2xl" data-icon="close">close</span>
+                <h3 class="text-base md:text-lg font-black uppercase tracking-tight">
+                    Deploy New Project
+                </h3>
+
+                <button type="button" wire:click="closeModal" class="hover:rotate-90 transition-transform">
+
+                    <span class="material-symbols-outlined text-2xl" data-icon="close">
+                        close
+                    </span>
                 </button>
             </div>
-            <form class="p-4 md:p-6 space-y-4 overflow-y-auto">
+
+            <!-- Form -->
+            <form wire:submit.prevent="save" class="p-4 md:p-6 space-y-4 overflow-y-auto">
+
+                <!-- Grid -->
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+
+                    <!-- Title -->
                     <div class="space-y-1">
-                        <label class="text-xs font-bold uppercase">Project Title</label>
-                        <input
-                            class="w-full p-2.5 border-2 border-on-background focus:bg-primary-container/10 text-xs md:text-sm"
-                            placeholder="e.g. Operation Darkstar" type="text" />
+                        <label class="text-xs font-bold uppercase">
+                            Project Title
+                        </label>
+
+                        <input wire:model="title" type="text" placeholder="e.g. Operation Darkstar"
+                            class="w-full p-2.5 border-2 border-on-background focus:bg-primary-container/10 text-xs md:text-sm">
+
+                        @error('title')
+                            <p class="text-red-500 text-xs font-bold">
+                                {{ $message }}
+                            </p>
+                        @enderror
                     </div>
+
+                    <!-- Sector -->
                     <div class="space-y-1">
-                        <label class="text-xs font-bold uppercase">Sector</label>
-                        <select class="w-full p-2.5 border-2 border-on-background text-xs md:text-sm bg-surface">
-                            <option>Cybersecurity</option>
-                            <option>FinTech</option>
-                            <option>Infrastructure</option>
-                            <option>AI Research</option>
+                        <label class="text-xs font-bold uppercase">
+                            Sector
+                        </label>
+
+                        <select wire:model="sector"
+                            class="w-full p-2.5 border-2 border-on-background text-xs md:text-sm bg-surface">
+
+                            <option value="">Select Sector</option>
+                            <option value="Cybersecurity">Cybersecurity</option>
+                            <option value="FinTech">FinTech</option>
+                            <option value="Infrastructure">Infrastructure</option>
+                            <option value="AI Research">AI Research</option>
                         </select>
+
+                        @error('sector')
+                            <p class="text-red-500 text-xs font-bold">
+                                {{ $message }}
+                            </p>
+                        @enderror
                     </div>
                 </div>
-                <div class="space-y-1">
-                    <label class="text-xs font-bold uppercase">Mission Brief</label>
-                    <textarea class="w-full p-2.5 border-2 border-on-background text-xs md:text-sm"
-                        placeholder="Define core objectives..." rows="2"></textarea>
+
+                <!-- Brief + Deployment Date -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <!-- Brief -->
+                    <div class="md:col-span-2 space-y-1">
+                        <label class="text-xs font-bold uppercase">Project Brief</label>
+                        <textarea wire:model="brief" rows="3" placeholder="Define core objectives..."
+                            class="w-full p-2.5 border-2 border-on-background text-xs md:text-sm"></textarea>
+                        @error('brief')
+                            <p class="text-red-500 text-xs font-bold">{{ $message }}</p>
+                        @enderror
+                    </div>
+                    <!-- Deployment Date -->
+                    <div class="space-y-1">
+                        <label class="text-xs font-bold uppercase">Deployment Date</label>
+                        <input type="date" wire:model="deployment_date"
+                            class="w-full p-2.5 border-2 border-on-background text-xs md:text-sm bg-surface">
+                        @error('deployment_date')
+                            <p class="text-red-500 text-xs font-bold">{{ $message }}</p>
+                        @enderror
+                    </div>
                 </div>
+
+                <!-- Tech Stack -->
                 <div class="space-y-2">
-                    <label class="text-xs font-bold uppercase block">Tech Stack Deployment</label>
+                    <label class="text-xs font-bold uppercase block">
+                        Tech Stack Deployment
+                    </label>
+
                     <div class="flex flex-wrap gap-2">
-                        <!-- Standardized smaller badges -->
-                        <label
-                            class="flex items-center gap-1.5 px-2.5 py-1 border-2 border-on-background cursor-pointer hover:bg-primary-container text-xs font-bold has-[:checked]:bg-primary-container">
-                            <input checked class="hidden" type="checkbox" /><span>TypeScript</span>
-                        </label>
-                        <label
-                            class="flex items-center gap-1.5 px-2.5 py-1 border-2 border-on-background cursor-pointer hover:bg-primary-container text-xs font-bold has-[:checked]:bg-primary-container">
-                            <input checked class="hidden" type="checkbox" /><span>Next.js</span>
-                        </label>
-                        <label
-                            class="flex items-center gap-1.5 px-2.5 py-1 border-2 border-on-background cursor-pointer hover:bg-primary-container text-xs font-bold has-[:checked]:bg-primary-container">
-                            <input class="hidden" type="checkbox" /><span>PostgreSQL</span>
-                        </label>
-                        <label
-                            class="flex items-center gap-1.5 px-2.5 py-1 border-2 border-on-background cursor-pointer hover:bg-primary-container text-xs font-bold has-[:checked]:bg-primary-container">
-                            <input class="hidden" type="checkbox" /><span>Rust</span>
-                        </label>
+                        @foreach ($availableStacks as $stack)
+                            <label
+                                class="flex items-center gap-1.5 px-2.5 py-1 border-2 border-on-background cursor-pointer hover:bg-primary-container text-xs font-bold has-[:checked]:bg-primary-container transition-colors">
+
+                                <input type="checkbox" value="{{ $stack }}" wire:model="tech_stack"
+                                    class="hidden">
+
+                                <span>{{ $stack }}</span>
+                            </label>
+                        @endforeach
                     </div>
+
+                    @error('tech_stack')
+                        <p class="text-red-500 text-xs font-bold">
+                            {{ $message }}
+                        </p>
+                    @enderror
                 </div>
-                <div class="space-y-1">
-                    <label class="text-xs font-bold uppercase">Visual Asset</label>
-                    <div
-                        class="border-2 border-dashed border-on-background p-4 text-center hover:bg-surface-container-high cursor-pointer transition-colors">
-                        <span class="material-symbols-outlined text-2xl mb-1"
-                            data-icon="cloud_upload">cloud_upload</span>
-                        <p class="text-xs font-bold">DRAG ASSET OR CLICK TO BROWSE</p>
+
+                <!-- Upload + Status -->
+                <div class="grid grid-cols-3 gap-4">
+
+                    <!-- Upload -->
+                    <div class="col-span-2 space-y-1">
+                        <label class="text-xs font-bold uppercase">Visual Asset</label>
+                        <label
+                            class="border-2 border-dashed border-on-background p-3 text-center hover:bg-surface-container-high cursor-pointer transition-colors flex flex-col items-center justify-center gap-1 h-[120px]">
+                            <input type="file" wire:model="asset" class="hidden">
+                            <span class="material-symbols-outlined text-xl"
+                                data-icon="cloud_upload">cloud_upload</span>
+                            <p class="text-[10px] font-bold">CLICK TO UPLOAD</p>
+                            @if ($asset)
+                                <p class="text-[10px] break-all text-on-surface-variant">
+                                    {{ $asset->getClientOriginalName() }}</p>
+                            @endif
+                        </label>
+                        @error('asset')
+                            <p class="text-red-500 text-xs font-bold">{{ $message }}</p>
+                        @enderror
                     </div>
+
+                    <!-- Status -->
+                    <div class="col-span-1 space-y-1">
+                        <label class="text-xs font-bold uppercase">Status</label>
+                        <div
+                            class="flex flex-col border-2 border-on-background divide-y-2 divide-on-background h-[120px]">
+                            @foreach ([
+        'active' => ['icon' => 'play_arrow', 'label' => 'Active'],
+        'pending' => ['icon' => 'schedule', 'label' => 'Pending'],
+        'done' => ['icon' => 'check_circle', 'label' => 'Done'],
+    ] as $value => $opt)
+                                <label
+                                    class="flex items-center gap-1.5 px-2 flex-1 cursor-pointer transition-colors
+                has-[:checked]:bg-on-background has-[:checked]:text-surface hover:bg-surface-container-high">
+                                    <input type="radio" wire:model="status" name="status"
+                                        value="{{ $value }}" class="hidden">
+                                    <span class="material-symbols-outlined text-sm">{{ $opt['icon'] }}</span>
+                                    <span class="text-[10px] font-bold uppercase">{{ $opt['label'] }}</span>
+                                </label>
+                            @endforeach
+                        </div>
+                        @error('status')
+                            <p class="text-red-500 text-xs font-bold">{{ $message }}</p>
+                        @enderror
+                    </div>
+
                 </div>
+
+
+                <!-- Action -->
                 <div class="pt-2 flex gap-3">
-                    <button
-                        class="flex-1 py-3 bg-primary-container border-2 border-on-background shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] text-xs md:text-sm font-bold uppercase active:translate-x-0.5 active:translate-y-0.5 active:shadow-none transition-all"
-                        type="submit">Confirm Deployment</button>
-                    <button
-                        class="px-4 py-3 border-2 border-on-background text-xs md:text-sm font-bold uppercase hover:bg-error hover:text-on-error transition-all"
-                        onclick="document.getElementById('add-modal').classList.add('hidden')"
-                        type="button">Cancel</button>
+                    <button type="submit"
+                        class="flex-1 py-3 bg-primary-container border-2 border-on-background shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] text-xs md:text-sm font-bold uppercase active:translate-x-0.5 active:translate-y-0.5 active:shadow-none transition-all">
+
+                        Confirm Deployment
+                    </button>
+
+                    <button type="button" wire:click="closeModal"
+                        class="px-4 py-3 border-2 border-on-background text-xs md:text-sm font-bold uppercase hover:bg-error hover:text-on-error transition-all">
+
+                        Cancel
+                    </button>
                 </div>
+
             </form>
         </div>
     </div>
 </div>
 
 @script
-    <!-- Micro-interaction Scripts -->
     <script>
-        // Simple Esc key to close modal
         window.addEventListener('keydown', (e) => {
             if (e.key === 'Escape') {
-                document.getElementById('add-modal').classList.add('hidden');
+                @this.closeModal()
             }
         });
 
-        // Add some "staircase" offset logic to the table rows on scroll
         const observerOptions = {
             threshold: 0.1
         };
@@ -286,6 +336,7 @@
             tr.style.opacity = '0';
             tr.style.transform = `translateX(${i * 20}px)`;
             tr.style.transition = 'all 0.4s ease-out';
+
             observer.observe(tr);
         });
     </script>

@@ -1,4 +1,11 @@
 <section class="mb-20">
+    <div class="flex items-center gap-4 mb-4">
+        <div class="h-4 bg-black flex-grow"></div>
+        <h2 class="font-headline-lg text-black uppercase italic text-5xl font-black tracking-tighter">
+            POWER-UP <span class="bg-primary-container px-4 text-black not-italic">Education</span>
+        </h2>
+        <div class="h-4 bg-black flex-grow"></div>
+    </div>
     <div
         class="wanted-border bg-[#f1e6d2] p-8 md:p-12 shadow-[16px_16px_0px_0px_rgba(0,0,0,1)] relative overflow-hidden">
         <div class="absolute inset-0 halftone opacity-20 pointer-events-none"></div>
