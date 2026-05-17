@@ -341,6 +341,7 @@
         }
 
         @media (prefers-reduced-motion: reduce) {
+
             .comic-page-shell,
             .comic-page-shell.is-exiting,
             .comic-page-shell.is-entering,
@@ -406,25 +407,34 @@
         </main>
     </div>
 
-    <div data-route-transition
-        class="comic-route-transition fixed inset-0 z-[60]" data-direction="down">
+    <div data-route-transition class="comic-route-transition fixed inset-0 z-[60]" data-direction="down">
         <div class="comic-route-transition__backdrop absolute inset-0"></div>
         <div class="comic-route-transition__grid absolute inset-0 opacity-70"></div>
-        <div class="comic-route-transition__orb absolute left-[12%] top-[18%] h-44 w-44 rounded-full bg-primary-container/60"></div>
-        <div class="comic-route-transition__orb comic-route-transition__orb--alt absolute right-[8%] bottom-[16%] h-56 w-56 rounded-full bg-primary/40"></div>
+        <div
+            class="comic-route-transition__orb absolute left-[12%] top-[18%] h-44 w-44 rounded-full bg-primary-container/60">
+        </div>
+        <div
+            class="comic-route-transition__orb comic-route-transition__orb--alt absolute right-[8%] bottom-[16%] h-56 w-56 rounded-full bg-primary/40">
+        </div>
         <div class="absolute inset-x-0 top-0 h-1 bg-on-background/10">
             <div class="comic-route-transition__loader h-full w-full bg-primary"></div>
         </div>
         <div class="absolute inset-0 flex items-center justify-center px-6" data-route-transition-body>
-            <div class="comic-route-transition__card relative w-full max-w-md rounded-[28px] border border-white/60 bg-white/55 px-6 py-8 text-center text-on-surface shadow-[0_20px_70px_rgba(28,27,27,0.14)]">
-                <div class="comic-route-transition__pulse absolute inset-[-14px] rounded-[34px] border border-primary/20"></div>
-                <div class="mb-4 inline-flex items-center gap-2 rounded-full border border-on-background/10 bg-white/60 px-4 py-2 text-[10px] font-bold uppercase tracking-[0.35em] text-on-surface-variant">
+            <div
+                class="comic-route-transition__card relative w-full max-w-md rounded-[28px] border border-white/60 bg-white/55 px-6 py-8 text-center text-on-surface shadow-[0_20px_70px_rgba(28,27,27,0.14)]">
+                <div
+                    class="comic-route-transition__pulse absolute inset-[-14px] rounded-[34px] border border-primary/20">
+                </div>
+                <div
+                    class="mb-4 inline-flex items-center gap-2 rounded-full border border-on-background/10 bg-white/60 px-4 py-2 text-[10px] font-bold uppercase tracking-[0.35em] text-on-surface-variant">
                     Switching page
                 </div>
-                <div class="comic-route-transition__title text-2xl md:text-3xl font-black uppercase tracking-[0.28em] leading-none">
+                <div
+                    class="comic-route-transition__title text-2xl md:text-3xl font-black uppercase tracking-[0.28em] leading-none">
                     Loading
                 </div>
-                <div class="comic-route-transition__sub mt-3 text-[11px] md:text-xs font-semibold uppercase text-on-surface-variant">
+                <div
+                    class="comic-route-transition__sub mt-3 text-[11px] md:text-xs font-semibold uppercase text-on-surface-variant">
                     Please wait while the next screen is being prepared
                 </div>
             </div>
