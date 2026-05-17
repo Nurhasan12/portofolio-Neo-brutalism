@@ -132,6 +132,230 @@
             opacity: 0.05;
         }
 
+        .comic-page-shell {
+            animation: modernPageIn 560ms cubic-bezier(0.2, 0.85, 0.2, 1) both;
+            transform-origin: top center;
+            will-change: transform, opacity, filter;
+        }
+
+        .comic-page-shell.is-exiting {
+            animation: modernPageOut 220ms ease both;
+        }
+
+        .comic-page-shell.is-entering {
+            animation: modernPageIn 560ms cubic-bezier(0.2, 0.85, 0.2, 1) both;
+        }
+
+        .comic-page-shell[data-direction="down"].is-entering {
+            animation: modernPageInDown 560ms cubic-bezier(0.2, 0.85, 0.2, 1) both;
+        }
+
+        .comic-page-shell[data-direction="up"].is-entering {
+            animation: modernPageInUp 560ms cubic-bezier(0.2, 0.85, 0.2, 1) both;
+        }
+
+        .comic-page-shell[data-direction="down"].is-exiting {
+            animation: modernPageOutUp 220ms ease both;
+        }
+
+        .comic-page-shell[data-direction="up"].is-exiting {
+            animation: modernPageOutDown 220ms ease both;
+        }
+
+        .comic-route-transition {
+            pointer-events: none;
+            opacity: 0;
+            transform: scale(1.03);
+            backdrop-filter: blur(14px) saturate(140%);
+            transition: opacity 180ms ease, transform 180ms ease;
+        }
+
+        .comic-route-transition.is-active {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        .comic-route-transition__backdrop {
+            background:
+                radial-gradient(circle at 20% 20%, rgba(171, 214, 0, 0.28), transparent 26%),
+                radial-gradient(circle at 80% 22%, rgba(80, 102, 0, 0.18), transparent 22%),
+                linear-gradient(135deg, rgba(252, 249, 248, 0.94), rgba(234, 231, 231, 0.82));
+        }
+
+        .comic-route-transition__grid {
+            background-image:
+                linear-gradient(rgba(28, 27, 27, 0.04) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(28, 27, 27, 0.04) 1px, transparent 1px);
+            background-size: 32px 32px;
+            mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.85), transparent 80%);
+        }
+
+        .comic-route-transition__orb {
+            filter: blur(20px);
+            opacity: 0.9;
+            animation: orbFloat 1.8s ease-in-out infinite alternate;
+        }
+
+        .comic-route-transition__orb--alt {
+            animation-delay: 180ms;
+            animation-duration: 2.2s;
+        }
+
+        .comic-route-transition__loader {
+            transform-origin: left center;
+            transform: scaleX(0.2);
+            animation: loaderSweep 1.4s ease-in-out infinite;
+        }
+
+        .comic-route-transition__card {
+            box-shadow: 0 18px 60px rgba(28, 27, 27, 0.16);
+            backdrop-filter: blur(18px) saturate(160%);
+        }
+
+        .comic-route-transition__pulse {
+            animation: pulseRing 1.2s ease-in-out infinite;
+        }
+
+        .comic-route-transition__title {
+            letter-spacing: 0.24em;
+        }
+
+        .comic-route-transition__sub {
+            letter-spacing: 0.12em;
+        }
+
+        @keyframes modernPageIn {
+            from {
+                opacity: 0;
+                transform: translateY(18px) scale(0.97);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        @keyframes modernPageInDown {
+            from {
+                opacity: 0;
+                transform: translateY(34px) scale(0.965);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        @keyframes modernPageInUp {
+            from {
+                opacity: 0;
+                transform: translateY(-34px) scale(0.965);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        @keyframes modernPageOut {
+            from {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+
+            to {
+                opacity: 0;
+                transform: translateY(-12px) scale(0.985);
+            }
+        }
+
+        @keyframes modernPageOutUp {
+            from {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+
+            to {
+                opacity: 0;
+                transform: translateY(-28px) scale(0.98);
+            }
+        }
+
+        @keyframes modernPageOutDown {
+            from {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+
+            to {
+                opacity: 0;
+                transform: translateY(28px) scale(0.98);
+            }
+        }
+
+        @keyframes loaderSweep {
+            0% {
+                transform: scaleX(0.18);
+                opacity: 0.5;
+            }
+
+            50% {
+                transform: scaleX(1);
+                opacity: 1;
+            }
+
+            100% {
+                transform: scaleX(0.18);
+                opacity: 0.5;
+            }
+        }
+
+        @keyframes orbFloat {
+            from {
+                transform: translateY(0) scale(1);
+            }
+
+            to {
+                transform: translateY(-12px) scale(1.04);
+            }
+        }
+
+        @keyframes pulseRing {
+            0% {
+                transform: scale(0.96);
+                opacity: 0.22;
+            }
+
+            70% {
+                transform: scale(1.03);
+                opacity: 0.08;
+            }
+
+            100% {
+                transform: scale(1.06);
+                opacity: 0;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .comic-page-shell,
+            .comic-page-shell.is-exiting,
+            .comic-page-shell.is-entering,
+            .comic-route-transition,
+            .comic-route-transition.is-active,
+            .comic-route-transition__backdrop,
+            .comic-route-transition__grid,
+            .comic-route-transition__orb,
+            .comic-route-transition__loader,
+            .comic-route-transition__pulse {
+                animation: none !important;
+                transition: none !important;
+            }
+        }
+
         .comic-shadow {
             box-shadow: 8px 8px 0px 0px #1c1b1b;
         }
@@ -158,7 +382,8 @@
     </style>
 </head>
 
-<body class="bg-background text-on-surface font-body-md min-h-screen overflow-x-hidden">
+<body class="bg-background text-on-surface font-body-md min-h-screen overflow-x-hidden"
+    data-admin-route="{{ request()->route()?->getName() }}">
     <!-- Halftone Texture Layer -->
     <div class="fixed inset-0 halftone-bg pointer-events-none z-0"></div>
 
@@ -174,11 +399,36 @@
             <x-layouts::app.header />
 
             <!-- KONTEN HALAMAN -->
-            <div class="flex-1">
+            <div data-page-shell class="flex-1 comic-page-shell">
                 {{ $slot }}
             </div>
 
         </main>
+    </div>
+
+    <div data-route-transition
+        class="comic-route-transition fixed inset-0 z-[60]" data-direction="down">
+        <div class="comic-route-transition__backdrop absolute inset-0"></div>
+        <div class="comic-route-transition__grid absolute inset-0 opacity-70"></div>
+        <div class="comic-route-transition__orb absolute left-[12%] top-[18%] h-44 w-44 rounded-full bg-primary-container/60"></div>
+        <div class="comic-route-transition__orb comic-route-transition__orb--alt absolute right-[8%] bottom-[16%] h-56 w-56 rounded-full bg-primary/40"></div>
+        <div class="absolute inset-x-0 top-0 h-1 bg-on-background/10">
+            <div class="comic-route-transition__loader h-full w-full bg-primary"></div>
+        </div>
+        <div class="absolute inset-0 flex items-center justify-center px-6" data-route-transition-body>
+            <div class="comic-route-transition__card relative w-full max-w-md rounded-[28px] border border-white/60 bg-white/55 px-6 py-8 text-center text-on-surface shadow-[0_20px_70px_rgba(28,27,27,0.14)]">
+                <div class="comic-route-transition__pulse absolute inset-[-14px] rounded-[34px] border border-primary/20"></div>
+                <div class="mb-4 inline-flex items-center gap-2 rounded-full border border-on-background/10 bg-white/60 px-4 py-2 text-[10px] font-bold uppercase tracking-[0.35em] text-on-surface-variant">
+                    Switching page
+                </div>
+                <div class="comic-route-transition__title text-2xl md:text-3xl font-black uppercase tracking-[0.28em] leading-none">
+                    Loading
+                </div>
+                <div class="comic-route-transition__sub mt-3 text-[11px] md:text-xs font-semibold uppercase text-on-surface-variant">
+                    Please wait while the next screen is being prepared
+                </div>
+            </div>
+        </div>
     </div>
 
     <div data-sidebar-overlay
