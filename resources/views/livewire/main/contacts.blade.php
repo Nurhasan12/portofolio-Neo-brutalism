@@ -13,12 +13,14 @@
                 <p class="flex items-center gap-4"><span
                         class="material-symbols-outlined text-primary-container">location_on</span> JAKARTA
                     SECTOR, INDONESIA</p>
-                <p class="flex items-center gap-4"><span
+                <a href="mailto:hello.nurhasansz@gmail.com"
+                    class="flex items-center gap-4 hover:text-primary-container transition-colors"><span
                         class="material-symbols-outlined text-primary-container">mail</span>
-                    CONTACT@NURHASAN.DEV</p>
-                <p class="flex items-center gap-4"><span
+                    hello.nurhasansz@gmail.com</a>
+                <a href="https://linkedin.com/in/nurhasans/" target="_blank"
+                    class="flex items-center gap-4 hover:text-primary-container transition-colors"><span
                         class="material-symbols-outlined text-primary-container">share</span>
-                    @NURHASAN_ARCHITECT</p>
+                    @linkedin.com/in/nurhasans/</a>
             </div>
         </div>
         <div class="bg-white p-12">

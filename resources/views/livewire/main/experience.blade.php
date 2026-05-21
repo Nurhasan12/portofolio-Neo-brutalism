@@ -8,7 +8,7 @@
                     <span class="material-symbols-outlined text-4xl font-black">military_tech</span>
                 </div>
                 <h2 class="font-headline-lg text-black uppercase italic font-black text-6xl tracking-tighter">
-                    COMBAT <span class="bg-primary-container px-4 text-black not-italic">RECORD</span></h2>
+                    EXPERIENCE <span class="bg-primary-container px-4 text-black not-italic">RECORD</span></h2>
             </div>
             <div class="mt-4 md:mt-0 flex items-center gap-4">
                 <div
@@ -17,83 +17,101 @@
             </div>
         </div>
     </div>
-    <div class="flex overflow-x-auto gap-12 pb-12 snap-x hide-scrollbar scroll-smooth px-2">
-        <!-- Experience Card 1 -->
-        <div class="flex-none w-[350px] md:w-[450px] snap-center group">
+    <div class="flex overflow-x-auto gap-6 pb-6 snap-x hide-scrollbar scroll-smooth">
+        <!-- Card: PT. Nihon Seiki Indonesia -->
+        <div class="flex-none w-[300px] md:w-[420px] snap-center">
             <div
-                class="bg-white border-8 border-black p-8 shadow-[16px_16px_0px_0px_rgba(0,0,0,1)] hover:-translate-y-2 transition-all relative h-full flex flex-col justify-between overflow-hidden">
-                <div class="absolute top-0 right-0 w-32 h-32 halftone opacity-20"></div>
-                <div>
-                    <div class="flex justify-between items-start mb-8">
-                        <div class="bg-black text-white px-4 py-1 text-sm font-black uppercase tracking-widest">
-                            2023 — PRES</div>
-                        <div
-                            class="bg-red-600 text-white font-black px-4 py-1 border-2 border-black transform rotate-6">
-                            ACTIVE</div>
+                class="group bg-white border-4 md:border-5 border-black p-4 md:p-6 shadow-[8px_8px_0px_0px_rgba(0,0,0,1)] hover:-translate-y-1 hover:-translate-x-1 hover:shadow-[12px_12px_0px_0px_rgba(0,0,0,1)] transition-all duration-300 relative overflow-hidden h-full flex flex-col">
+                <div class="absolute top-0 right-0 w-24 h-24 halftone opacity-10 pointer-events-none"></div>
+
+                <!-- Top Row -->
+                <div class="flex flex-wrap justify-between items-start mb-4 gap-2">
+                    <div
+                        class="bg-black text-white px-3 py-1 text-[10px] font-black uppercase tracking-widest border-2 border-black">
+                        JAN 2025 — JUN 2025
                     </div>
-                    <h3 class="font-headline-xl uppercase text-3xl mb-4 leading-none">SENIOR UI COMMANDER
-                        <br><span class="text-primary">@ TECH-NOIR INC.</span>
-                    </h3>
-                    <p class="font-label-bold uppercase tracking-widest text-zinc-500 mb-6">MISSION:
-                        INFRASTRUCTURE REBUILD</p>
-                    <ul class="space-y-4 mb-8">
-                        <li class="flex gap-4 items-start font-body-lg font-bold">
-                            <span
-                                class="material-symbols-outlined text-primary-container bg-black p-1 text-sm rounded-full">star</span>
-                            <span class="">Leading squad of 15 devs to success.</span>
-                        </li>
-                    </ul>
-                </div>
-                <div
-                    class="bg-primary-container border-4 border-black p-4 shadow-[8px_8px_0px_0px_rgba(0,0,0,1)] transform -rotate-2">
-                    <span class="font-black text-xl">45% LATENCY DROP</span>
-                </div>
-            </div>
-        </div>
-        <!-- Card 2 -->
-        <div class="flex-none w-[350px] md:w-[450px] snap-center group">
-            <div
-                class="bg-zinc-100 border-8 border-black p-8 shadow-[16px_16px_0px_0px_rgba(0,0,0,1)] hover:-translate-y-2 transition-all relative h-full flex flex-col justify-between">
-                <div>
-                    <div class="flex justify-between items-start mb-8">
-                        <div class="bg-black text-white px-4 py-1 text-sm font-black uppercase tracking-widest">
-                            2021 — 2023</div>
+                    <div
+                        class="bg-red-600 text-white font-black px-3 py-1 text-xs border-2 border-black transform rotate-3 shadow-[3px_3px_0px_0px_rgba(0,0,0,1)]">
+                        INTERN
                     </div>
-                    <h3 class="font-headline-xl uppercase text-3xl mb-4 leading-none">FULLSTACK OPERATIVE
-                        <br><span class="text-secondary">@ GRID SYSTEMS</span>
+                </div>
+
+                <!-- Title -->
+                <div class="mb-4">
+                    <h3 class="font-headline-xl uppercase text-xl md:text-2xl mb-1 leading-none">
+                        FULLSTACK WEB DEVELOPER
+                        <br><span class="text-primary-container border border-black bg-black px-1">PT. NIHON SEIKI
+                            INDONESIA</span>
                     </h3>
-                    <p class="font-label-bold uppercase tracking-widest text-zinc-500 mb-6">MISSION: LEGACY
-                        NEUTRALIZATION</p>
-                    <p class="font-body-lg font-bold mb-6">Refactored massive architectures into scalable
-                        micro-frontends.</p>
+                    <p
+                        class="font-label-bold uppercase tracking-widest text-zinc-500 mt-2 text-[9px] flex items-center gap-2">
+                        <span class="w-5 h-0.5 bg-primary-container"></span>
+                        MISSION: INFRA REBUILD
+                    </p>
                 </div>
-                <div class="flex flex-wrap gap-2">
-                    <span class="bg-white border-2 border-black px-2 py-1 text-[10px] font-black uppercase">SCALABLE
-                        ARCH</span>
+
+                <!-- Bullets -->
+                <ul class="space-y-2 mb-4 flex-grow">
+                    <li class="flex gap-2 items-start">
+                        <span
+                            class="material-symbols-outlined text-black bg-primary-container p-0.5 text-sm border-2 border-black leading-none">deployed_code</span>
+                        <p class="font-bold text-[10px] md:text-xs leading-tight uppercase">Legacy PHP → Laravel 11 +
+                            React, ~500 txn/day</p>
+                    </li>
+                    <li class="flex gap-2 items-start">
+                        <span
+                            class="material-symbols-outlined text-black bg-primary-container p-0.5 text-sm border-2 border-black leading-none">speed</span>
+                        <p class="font-bold text-[10px] md:text-xs leading-tight uppercase">DB indexing + caching —
+                            latency −45% (800ms → 440ms)</p>
+                    </li>
+                    <li class="flex gap-2 items-start">
+                        <span
+                            class="material-symbols-outlined text-black bg-primary-container p-0.5 text-sm border-2 border-black leading-none">groups</span>
+                        <p class="font-bold text-[10px] md:text-xs leading-tight uppercase">Agile sprints dengan 3
+                            junior devs</p>
+                    </li>
+                    <li class="flex gap-2 items-start">
+                        <span
+                            class="material-symbols-outlined text-black bg-primary-container p-0.5 text-sm border-2 border-black leading-none">monitoring</span>
+                        <p class="font-bold text-[10px] md:text-xs leading-tight uppercase">Real-time production
+                            monitoring dashboard</p>
+                    </li>
+                </ul>
+
+                <!-- Stack -->
+                <div class="flex flex-wrap gap-1.5 mb-4">
+                    <span
+                        class="bg-black text-primary-container px-2 py-0.5 text-[9px] font-black uppercase border-2 border-black">Laravel</span>
+                    <span
+                        class="bg-black text-primary-container px-2 py-0.5 text-[9px] font-black uppercase border-2 border-black">React</span>
+                    <span
+                        class="bg-black text-primary-container px-2 py-0.5 text-[9px] font-black uppercase border-2 border-black">MySQL</span>
+                    <span
+                        class="bg-black text-primary-container px-2 py-0.5 text-[9px] font-black uppercase border-2 border-black">Docker</span>
+                    <span
+                        class="bg-black text-primary-container px-2 py-0.5 text-[9px] font-black uppercase border-2 border-black">Git</span>
                 </div>
-            </div>
-        </div>
-        <!-- Card 3 -->
-        <div class="flex-none w-[350px] md:w-[450px] snap-center group">
-            <div
-                class="bg-white border-8 border-black p-8 shadow-[16px_16px_0px_0px_rgba(0,0,0,1)] hover:-translate-y-2 transition-all h-full flex flex-col justify-between">
-                <div>
-                    <div class="flex justify-between items-start mb-8">
-                        <div class="bg-black text-white px-4 py-1 text-sm font-black uppercase tracking-widest">
-                            2018 — 2021</div>
-                        <div class="bg-zinc-400 text-black font-black px-4 py-1 border-2 border-black">ARCHIVED
-                        </div>
+
+                <!-- Bottom -->
+                <div class="flex flex-col sm:flex-row justify-between items-center gap-3 border-t-2 border-black pt-3">
+                    <div
+                        class="bg-primary-container border-2 border-black p-2 shadow-[5px_5px_0px_0px_rgba(0,0,0,1)] transform -rotate-2">
+                        <div class="font-black text-xs md:text-sm uppercase tracking-tighter leading-none">45% LATENCY
+                            DROP</div>
+                        <div class="font-bold text-[9px] text-zinc-600 uppercase">800ms → 440ms</div>
                     </div>
-                    <h3 class="font-headline-xl uppercase text-3xl mb-4 leading-none">INTERFACE MECHANIC
-                        <br><span class="text-primary">@ ORBITAL DYNAMICS</span>
-                    </h3>
-                    <p class="font-label-bold uppercase tracking-widest text-zinc-500 mb-6">MISSION: SYSTEMS
-                        MAINTENANCE</p>
+                    <div class="flex gap-2">
+                        <button
+                            class="px-3 py-1.5 border-2 border-black bg-black text-white font-black text-[10px] uppercase shadow-[3px_3px_0px_0px_rgba(204,255,0,1)] hover:shadow-none hover:translate-x-0.5 hover:translate-y-0.5 transition-all flex items-center gap-1">
+                            <span class="material-symbols-outlined text-xs">code</span> SOURCE
+                        </button>
+                        <button
+                            class="px-3 py-1.5 border-2 border-black bg-white text-black font-black text-[10px] uppercase shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] hover:shadow-none hover:translate-x-0.5 hover:translate-y-0.5 transition-all flex items-center gap-1">
+                            <span class="material-symbols-outlined text-xs">visibility</span> INTEL
+                        </button>
+                    </div>
                 </div>
-                <div
-                    class="bg-white border-4 border-black p-4 shadow-[8px_8px_0px_0px_rgba(0,0,0,1)] transform rotate-2">
-                    <span class="font-black text-xl">99.9% UPTIME SECURED</span>
-                </div>
+
             </div>
         </div>
     </div>

@@ -51,12 +51,12 @@
                         <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-2">
                             <div>
                                 <p class="font-label-bold text-xs uppercase text-zinc-600">CHARGE (DEGREE):</p>
-                                <p class="font-body-lg font-bold uppercase">B.S. INFORMATICS ENGINEERING</p>
+                                <p class="font-body-lg font-bold uppercase">Bachelor Of COMPUTER SCIENCE</p>
                             </div>
                             <div>
                                 <p class="font-label-bold text-xs uppercase text-zinc-600">DATE OF OFFENSE (ENROLLED):
                                 </p>
-                                <p class="font-body-lg font-bold uppercase text-primary">SEPT 2022 - PRESENT · GPA 3.63
+                                <p class="font-body-lg font-bold uppercase text-primary">2022 - 2026 · GPA 3.80
                                 </p>
                             </div>
                         </div>

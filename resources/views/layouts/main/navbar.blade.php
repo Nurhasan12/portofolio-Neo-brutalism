@@ -10,13 +10,15 @@
 
     <!-- Desktop Nav -->
     <nav class="hidden md:flex gap-4">
-        <a class="text-black bg-primary-container border-2 border-black px-3 py-1 font-epilogue font-black uppercase tracking-tighter hover:translate-x-1 hover:translate-y-1 hover:shadow-none transition-all active:scale-95"
+        <a class="nav-link text-black font-epilogue font-black uppercase tracking-tighter px-3 py-1 border-2 transition-all duration-150 active:scale-95 active-nav"
             href="#home">INDEX</a>
-        <a class="text-black dark:text-white hover:bg-primary-container hover:border-2 hover:border-black font-epilogue font-black uppercase tracking-tighter px-3 py-1 hover:translate-x-1 hover:translate-y-1 hover:shadow-none transition-all active:scale-95"
-            href="#projects">WORKS</a>
-        <a class="text-black dark:text-white hover:bg-primary-container hover:border-2 hover:border-black font-epilogue font-black uppercase tracking-tighter px-3 py-1 hover:translate-x-1 hover:translate-y-1 hover:shadow-none transition-all active:scale-95"
-            href="#experience">ARCHIVE</a>
-        <a class="text-black dark:text-white hover:bg-primary-container hover:border-2 hover:border-black font-epilogue font-black uppercase tracking-tighter px-3 py-1 hover:translate-x-1 hover:translate-y-1 hover:shadow-none transition-all active:scale-95"
+        <a class="nav-link text-black dark:text-white font-epilogue font-black uppercase tracking-tighter px-3 py-1 border-2 border-transparent transition-all duration-150 active:scale-95"
+            href="#experience">EXPERIENCE</a>
+        <a class="nav-link text-black dark:text-white font-epilogue font-black uppercase tracking-tighter px-3 py-1 border-2 border-transparent transition-all duration-150 active:scale-95"
+            href="#projects">PROJECTS</a>
+        <a class="nav-link text-black dark:text-white font-epilogue font-black uppercase tracking-tighter px-3 py-1 border-2 border-transparent transition-all duration-150 active:scale-95"
+            href="#skills">SKILLS</a>
+        <a class="nav-link text-black dark:text-white font-epilogue font-black uppercase tracking-tighter px-3 py-1 border-2 border-transparent transition-all duration-150 active:scale-95"
             href="#contact">CONTACT</a>
     </nav>
 
@@ -41,8 +43,7 @@
 </header>
 
 <!-- Mobile Menu Drawer -->
-<div id="mobile-menu"
-    class="md:hidden fixed top-0 left-0 w-full h-full z-40 pointer-events-none">
+<div id="mobile-menu" class="md:hidden fixed top-0 left-0 w-full h-full z-40 pointer-events-none">
     <!-- Backdrop -->
     <div id="mobile-menu-backdrop"
         class="absolute inset-0 bg-black/50 opacity-0 transition-opacity duration-300 pointer-events-none">
@@ -54,7 +55,8 @@
         <!-- Drawer Header -->
         <div class="flex items-center justify-between px-6 py-4 border-b-4 border-black bg-primary-container">
             <span class="font-headline-md font-black uppercase text-black tracking-tighter">NAVIGATION</span>
-            <button id="mobile-menu-close" class="w-8 h-8 border-2 border-black bg-white flex items-center justify-center hover:bg-black hover:text-white transition-colors">
+            <button id="mobile-menu-close"
+                class="w-8 h-8 border-2 border-black bg-white flex items-center justify-center hover:bg-black hover:text-white transition-colors">
                 <span class="font-black text-lg leading-none">&times;</span>
             </button>
         </div>
@@ -66,17 +68,17 @@
                 <span class="text-primary font-black text-sm">#01</span>
                 INDEX
             </a>
-            <a href="#projects"
-                class="mobile-nav-link font-epilogue font-black uppercase tracking-tighter text-xl px-6 py-5 border-b-2 border-black/10 text-black hover:bg-primary-container hover:border-black transition-colors flex items-center gap-3">
-                <span class="text-primary font-black text-sm">#02</span>
-                WORKS
-            </a>
             <a href="#experience"
                 class="mobile-nav-link font-epilogue font-black uppercase tracking-tighter text-xl px-6 py-5 border-b-2 border-black/10 text-black hover:bg-primary-container hover:border-black transition-colors flex items-center gap-3">
-                <span class="text-primary font-black text-sm">#03</span>
-                ARCHIVE
+                <span class="text-primary font-black text-sm">#02</span>
+                EXPERIENCE
             </a>
-            <a href="#skills"
+            <a href="#projects"
+                class="mobile-nav-link font-epilogue font-black uppercase tracking-tighter text-xl px-6 py-5 border-b-2 border-black/10 text-black hover:bg-primary-container hover:border-black transition-colors flex items-center gap-3">
+                <span class="text-primary font-black text-sm">#03</span>
+                PROJECTS
+            </a>
+            <a href="#SKILLS"
                 class="mobile-nav-link font-epilogue font-black uppercase tracking-tighter text-xl px-6 py-5 border-b-2 border-black/10 text-black hover:bg-primary-container hover:border-black transition-colors flex items-center gap-3">
                 <span class="text-primary font-black text-sm">#04</span>
                 SKILLS
@@ -99,7 +101,7 @@
 </div>
 
 <script>
-    (function () {
+    (function() {
         const btn = document.getElementById('mobile-menu-btn');
         const menu = document.getElementById('mobile-menu');
         const panel = document.getElementById('mobile-menu-panel');
@@ -140,7 +142,10 @@
                     const target = document.querySelector(href);
                     if (target) {
                         setTimeout(() => {
-                            target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                            target.scrollIntoView({
+                                behavior: 'smooth',
+                                block: 'start'
+                            });
                         }, 320);
                     }
                 }
@@ -149,12 +154,15 @@
 
         // Smooth scroll for desktop nav links too
         document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-            anchor.addEventListener('click', function (e) {
+            anchor.addEventListener('click', function(e) {
                 const href = this.getAttribute('href');
                 const target = document.querySelector(href);
                 if (target) {
                     e.preventDefault();
-                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
                 }
             });
         });

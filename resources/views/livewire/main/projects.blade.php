@@ -1,100 +1,196 @@
-<section class="reveal mb-32 relative active" id="projects">
+<section class="reveal mb-20 relative active" id="projects">
     <div class="absolute inset-0 halftone opacity-10 pointer-events-none"></div>
-    <div class="border-b-8 border-black mb-16 pb-4 relative z-10">
-        <h2 class="font-headline-lg text-black uppercase italic font-black text-6xl tracking-tighter">LATEST <span
-                class="bg-primary-container px-4 text-black not-italic">ISSUES</span></h2>
-        <div class="flex justify-between items-center mt-2">
-            <span class="text-xs font-black uppercase tracking-[0.3em]">CITY EDITION • VOL. 88 • NO. 402</span>
-            <span class="text-xs font-black uppercase tracking-widest">SCROLL FOR INTEL ———&gt;</span>
+
+    <!-- Header Section (Lebih Rapat) -->
+    <div class="border-b-4 border-black mb-10 pb-3 relative z-10">
+        <h2 class="font-headline-lg text-black uppercase italic font-black text-4xl md:text-5xl tracking-tighter">
+            LATEST <span class="bg-primary-container px-3 text-black not-italic">ISSUES</span>
+        </h2>
+        <div class="flex justify-between items-center mt-1.5">
+            <span class="text-[10px] font-black uppercase tracking-[0.2em] text-zinc-600">CITY EDITION • VOL. 88 • NO.
+                402</span>
+            <span class="text-[10px] font-black uppercase tracking-wider text-zinc-600">SCROLL FOR INTEL ———&gt;</span>
         </div>
     </div>
-    <div class="flex overflow-x-auto snap-x snap-mandatory gap-8 pb-12 hide-scrollbar scroll-smooth">
-        <!-- Project 1 -->
-        <div class="flex-none w-full md:w-[calc(33.333%-1.33rem)] snap-start">
-            <div class="group cursor-pointer relative z-10 aspect-video">
-                <div
-                    class="border-8 border-black bg-white overflow-hidden shadow-[16px_16px_0px_0px_rgba(0,0,0,1)] group-hover:translate-x-2 group-hover:translate-y-2 group-hover:shadow-none transition-all">
-                    <div class="relative overflow-hidden border-b-8 border-black aspect-video">
-                        <img alt="Project 1" class="w-full h-full object-cover grayscale contrast-150"
-                            src="https://www.gstatic.com/labs-code/stitch/stitch-placeholder-300x300.svg">
+
+    <!-- Container Grid/Scroll -->
+    <div class="flex overflow-x-auto snap-x snap-mandatory gap-5 pb-6 hide-scrollbar scroll-smooth">
+
+        <!-- Project 01: Neo-Bank Ops -->
+        <div class="flex-none w-[290px] md:w-[360px] snap-start">
+            <div class="border-4 border-black bg-white shadow-[8px_8px_0px_0px_rgba(0,0,0,1)] flex flex-col h-full">
+                <!-- Top Badge Bar -->
+                <div class="relative bg-white border-b-4 border-black p-3 overflow-hidden">
+                    <div class="absolute inset-0 halftone opacity-20"></div>
+                    <div class="relative flex justify-between items-center z-10">
                         <div
-                            class="absolute top-0 right-0 bg-red-600 text-white font-black px-4 py-2 text-xl transform rotate-12 translate-x-4 -translate-y-2 border-4 border-black">
-                            CLASSIFIED</div>
+                            class="bg-red-600 text-white font-black px-2.5 py-0.5 text-xs transform -rotate-6 border-2 border-black">
+                            CLASSIFIED
+                        </div>
                         <div
-                            class="absolute bottom-4 left-4 bg-primary-container border-4 border-black px-4 py-1 font-black text-xl italic shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]">
-                            $0.25 ISSUE #01</div>
-                    </div>
-                    <div class="p-8">
-                        <h3 class="font-headline-xl italic uppercase text-3xl mb-4 leading-none">NEO-BANK OPS</h3>
-                        <p class="font-body-md mb-6 text-zinc-800 font-bold leading-tight">A financial dashboard built
-                            for the year 2099. Extreme speed meets raw brutalism.</p>
-                        <div class="flex gap-2">
-                            <span
-                                class="bg-black text-primary-container px-3 py-1 text-xs font-black uppercase">REACT</span>
-                            <span
-                                class="bg-black text-primary-container px-3 py-1 text-xs font-black uppercase">FRAMER</span>
+                            class="bg-primary-container border-2 border-black px-2 py-0.5 font-black text-xs italic shadow-[2px_2px_0px_0px_rgba(0,0,0,1)]">
+                            $0.25 ISSUE #01
                         </div>
                     </div>
+                </div>
+                <!-- Image Area (Scaled Down) -->
+                <div class="h-40 md:h-44 border-b-4 border-black relative">
+                    <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuANFbz66hdekBMn7NaK_Kpio5wnYY4LJmYn66OzOVBuNHhKnc4YE8BTKwtkXyBI43crI7W-fO3zxEH1Jr3fVncf5_5f6mwE_06X4vrl7iXHXhJ3rGFZU5kQhlGrAUxp4IDklB_sMKjp79lht5fjsWPIE-CF6jkv6fw4_ViGU4xOcndAdFlTziz7nU6D8wa2QlDQzXlhS-lEOyHkMBHSAfSEzGa58nNeh1TmFndmAYiMW92WWLU81tsVSENz0ZS73SRd-d1e7K0taLIm"
+                        alt="Neo-Bank Ops" class="w-full h-full object-cover grayscale contrast-125">
+                </div>
+                <!-- Content Area (More Compact) -->
+                <div class="p-5 flex-grow flex flex-col">
+                    <h3 class="text-xl font-black uppercase mb-2 leading-none text-black">NEO-BANK OPS</h3>
+                    <p class="text-xs text-zinc-800 font-bold leading-tight flex-grow mb-4">
+                        A high-performance financial dashboard built for the decentralized economy of 2099. Extreme
+                        speed meets raw brutalist aesthetics.
+                    </p>
+                    <!-- Tech Stack -->
+                    <div class="mb-5">
+                        <p class="text-[9px] font-black uppercase mb-1.5 tracking-widest text-zinc-400">TECH STACK</p>
+                        <div class="flex flex-wrap gap-1.5">
+                            <span
+                                class="border-2 border-black px-2 py-0.5 text-[9px] font-black uppercase bg-zinc-50">REACT</span>
+                            <span
+                                class="border-2 border-black px-2 py-0.5 text-[9px] font-black uppercase bg-zinc-50">FRAMER
+                                MOTION</span>
+                            <span
+                                class="border-2 border-black px-2 py-0.5 text-[9px] font-black uppercase bg-zinc-50">ZUSTAND</span>
+                        </div>
+                    </div>
+                    <!-- Action Button -->
+                    <button
+                        class="w-full bg-black text-primary-container text-xs font-black uppercase py-3 border-2 border-black shadow-[3px_3px_0px_0px_rgba(204,255,0,1)] hover:translate-x-[1px] hover:translate-y-[1px] hover:shadow-none transition-all">
+                        VIEW DOCUMENTATION
+                    </button>
                 </div>
             </div>
         </div>
-        <!-- Project 2 -->
-        <div class="flex-none w-full md:w-[calc(33.333%-1.33rem)] snap-start">
-            <div class="group cursor-pointer relative z-10 aspect-video">
-                <div
-                    class="border-8 border-black bg-white overflow-hidden shadow-[16px_16px_0px_0px_rgba(0,0,0,1)] group-hover:-translate-x-2 group-hover:translate-y-2 group-hover:shadow-none transition-all">
-                    <div class="relative overflow-hidden border-b-8 border-black aspect-video">
-                        <img alt="Project 2" class="w-full h-full object-cover grayscale contrast-150"
-                            src="https://www.gstatic.com/labs-code/stitch/stitch-placeholder-300x300.svg">
+
+        <!-- Project 02: Void Portal -->
+        <div class="flex-none w-[290px] md:w-[360px] snap-start">
+            <div class="border-4 border-black bg-white shadow-[8px_8px_0px_0px_rgba(0,0,0,1)] flex flex-col h-full">
+                <div class="relative bg-white border-b-4 border-black p-3 overflow-hidden">
+                    <div class="absolute inset-0 halftone opacity-20"></div>
+                    <div class="relative flex justify-between items-center z-10">
                         <div
-                            class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 border-8 border-red-600 text-red-600 font-black px-6 py-2 text-3xl uppercase opacity-40 transform -rotate-45 pointer-events-none">
-                            TOP SECRET</div>
+                            class="bg-black text-primary-container font-black px-2.5 py-0.5 text-xs transform rotate-3 border-2 border-primary-container">
+                            TOP SECRET
+                        </div>
                         <div
-                            class="absolute bottom-4 left-4 bg-primary-container border-4 border-black px-4 py-1 font-black text-xl italic shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]">
-                            $0.25 ISSUE #02</div>
-                    </div>
-                    <div class="p-8">
-                        <h3 class="font-headline-xl italic uppercase text-3xl mb-4 leading-none">VOID PORTAL</h3>
-                        <p class="font-body-md mb-6 text-zinc-800 font-bold leading-tight">Experimental e-commerce for
-                            high-end digital assets.</p>
-                        <div class="flex gap-2">
-                            <span
-                                class="bg-black text-primary-container px-3 py-1 text-xs font-black uppercase">NEXT.JS</span>
-                            <span
-                                class="bg-black text-primary-container px-3 py-1 text-xs font-black uppercase">GSAP</span>
+                            class="bg-primary-container border-2 border-black px-2 py-0.5 font-black text-xs italic shadow-[2px_2px_0px_0px_rgba(0,0,0,1)]">
+                            $0.25 ISSUE #02
                         </div>
                     </div>
+                </div>
+                <div class="h-40 md:h-44 border-b-4 border-black relative">
+                    <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuDCCOduwRfvuiZpEvqNfcSu5IgKfQudJFbwWgCoWsDJp1kDL1byTeyaElisu6_Yhd_de8yudM5eDYxkb_qI_KFb9LPnxrwWTgalE8AYyie4kzpjmYaC94yMs1y8yrvSDZxobtcLmueQggsYRGSo-xPwD3TKuJSoKa4wCnMNcZ19z1vsB9Q4joAMChnjAD4dl0c8fiNYQs_NVQ0MNYYPgsjJzJpCVgHoGavXs5O19nM6pHxrooNKQenXC9sHV9QM5zQ7Xydgrw-nZIkP"
+                        alt="Void Portal" class="w-full h-full object-cover grayscale contrast-125">
+                </div>
+                <div class="p-5 flex-grow flex flex-col">
+                    <h3 class="text-xl font-black uppercase mb-2 leading-none text-black">VOID PORTAL</h3>
+                    <p class="text-xs text-zinc-800 font-bold leading-tight flex-grow mb-4">
+                        Experimental e-commerce gateway for high-end digital assets. Implements custom WebGL transitions
+                        and avant-garde motion design.
+                    </p>
+                    <div class="mb-5">
+                        <p class="text-[9px] font-black uppercase mb-1.5 tracking-widest text-zinc-400">TECH STACK</p>
+                        <div class="flex flex-wrap gap-1.5">
+                            <span
+                                class="border-2 border-black px-2 py-0.5 text-[9px] font-black uppercase bg-zinc-50">NEXT.JS</span>
+                            <span
+                                class="border-2 border-black px-2 py-0.5 text-[9px] font-black uppercase bg-zinc-50">GSAP</span>
+                            <span
+                                class="border-2 border-black px-2 py-0.5 text-[9px] font-black uppercase bg-zinc-50">THREE.JS</span>
+                        </div>
+                    </div>
+                    <button
+                        class="w-full bg-black text-primary-container text-xs font-black uppercase py-3 border-2 border-black shadow-[3px_3px_0px_0px_rgba(204,255,0,1)] hover:translate-x-[1px] hover:translate-y-[1px] hover:shadow-none transition-all">
+                        VIEW DOCUMENTATION
+                    </button>
                 </div>
             </div>
         </div>
-        <!-- Project 3 -->
-        <div class="flex-none w-full md:w-[calc(33.333%-1.33rem)] snap-start">
-            <div class="group cursor-pointer relative z-10 aspect-video">
-                <div
-                    class="border-8 border-black bg-white overflow-hidden shadow-[16px_16px_0px_0px_rgba(0,0,0,1)] group-hover:translate-x-2 group-hover:translate-y-2 group-hover:shadow-none transition-all">
-                    <div class="relative overflow-hidden border-b-8 border-black aspect-video">
-                        <img alt="Project 3" class="w-full h-full object-cover grayscale contrast-150"
-                            src="https://www.gstatic.com/labs-code/stitch/stitch-placeholder-300x300.svg">
+
+        <!-- Project 03: Signal Burst -->
+        <div class="flex-none w-[290px] md:w-[360px] snap-start">
+            <div class="border-4 border-black bg-white shadow-[8px_8px_0px_0px_rgba(0,0,0,1)] flex flex-col h-full">
+                <div class="relative bg-white border-b-4 border-black p-3 overflow-hidden">
+                    <div class="absolute inset-0 halftone opacity-20"></div>
+                    <div class="relative flex justify-between items-center z-10">
                         <div
-                            class="absolute top-4 right-4 bg-black text-primary-container font-black px-4 py-2 border-2 border-white transform rotate-6">
-                            EYES ONLY</div>
+                            class="bg-zinc-800 text-white font-black px-2.5 py-0.5 text-xs transform -rotate-3 border-2 border-black">
+                            EYES ONLY
+                        </div>
                         <div
-                            class="absolute bottom-4 left-4 bg-primary-container border-4 border-black px-4 py-1 font-black text-xl italic shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]">
-                            $0.25 ISSUE #03</div>
-                    </div>
-                    <div class="p-8">
-                        <h3 class="font-headline-xl italic uppercase text-3xl mb-4 leading-none">SIGNAL BURST</h3>
-                        <p class="font-body-md mb-6 text-zinc-800 font-bold leading-tight">A real-time messaging
-                            protocol with heavy encryption.</p>
-                        <div class="flex gap-2">
-                            <span
-                                class="bg-black text-primary-container px-3 py-1 text-xs font-black uppercase">TAILWIND</span>
-                            <span
-                                class="bg-black text-primary-container px-3 py-1 text-xs font-black uppercase">NODE</span>
+                            class="bg-primary-container border-2 border-black px-2 py-0.5 font-black text-xs italic shadow-[2px_2px_0px_0px_rgba(0,0,0,1)]">
+                            $0.25 ISSUE #03
                         </div>
                     </div>
                 </div>
+                <div class="h-40 md:h-44 border-b-4 border-black relative">
+                    <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuB99iRzj58GwjJTIqP6dgfpdqpN43h2mbqzRl7sHDXhVXJEPk8V_6wsc3EnSjTRDEIWhInogc_5VcnXLjUCiIQY-s-Oev5DNSBIq5my3S5z3WdYwf6U9FNuGT3yawBR_kx6rg-Pd6040Dpy7mcyIV_dDFSvzmb2ZjfDc45g_GOSPycBjo4kvSNzbfIYgFYB8b2fP8i-zBVRPHhzzgwZlAWfNgsn4Xe_g8VsIRuTts8RZRo1jhvr6FO3gzc3YyTwt3_xZ8l4BY_68ePr"
+                        alt="Signal Burst" class="w-full h-full object-cover grayscale contrast-125">
+                </div>
+                <div class="p-5 flex-grow flex flex-col">
+                    <h3 class="text-xl font-black uppercase mb-2 leading-none text-black">SIGNAL BURST</h3>
+                    <p class="text-xs text-zinc-800 font-bold leading-tight flex-grow mb-4">
+                        A real-time, end-to-end encrypted messaging protocol designed for high-stakes digital
+                        communication in adversarial networks.
+                    </p>
+                    <div class="mb-5">
+                        <p class="text-[9px] font-black uppercase mb-1.5 tracking-widest text-zinc-400">TECH STACK</p>
+                        <div class="flex flex-wrap gap-1.5">
+                            <span
+                                class="border-2 border-black px-2 py-0.5 text-[9px] font-black uppercase bg-zinc-50">NODE.JS</span>
+                            <span
+                                class="border-2 border-black px-2 py-0.5 text-[9px] font-black uppercase bg-zinc-50">TAILWIND</span>
+                            <span
+                                class="border-2 border-black px-2 py-0.5 text-[9px] font-black uppercase bg-zinc-50">WEB-SOCKETS</span>
+                        </div>
+                    </div>
+                    <button
+                        class="w-full bg-black text-primary-container text-xs font-black uppercase py-3 border-2 border-black shadow-[3px_3px_0px_0px_rgba(204,255,0,1)] hover:translate-x-[1px] hover:translate-y-[1px] hover:shadow-none transition-all">
+                        VIEW DOCUMENTATION
+                    </button>
+                </div>
+            </div>
+        </div>
+
+    </div>
+    <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mt-8 relative z-10">
+        <div class="bg-white border-4 border-black p-4 shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] relative overflow-hidden">
+            <div class="absolute inset-0 halftone opacity-10 pointer-events-none"></div>
+            <div class="relative flex flex-col">
+                <span class="text-[10px] font-black uppercase tracking-tighter text-zinc-500">TOTAL MISSIONS</span>
+                <span class="text-3xl font-black italic text-black">42</span>
+                <div class="h-1 w-8 bg-primary-container mt-1"></div>
+            </div>
+        </div>
+        <div class="bg-white border-4 border-black p-4 shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] relative overflow-hidden">
+            <div class="absolute inset-0 halftone opacity-10 pointer-events-none"></div>
+            <div class="relative flex flex-col">
+                <span class="text-[10px] font-black uppercase tracking-tighter text-zinc-500">WEB OPERATIONS</span>
+                <span class="text-3xl font-black italic text-black">18</span>
+                <div class="h-1 w-8 bg-primary-container mt-1"></div>
+            </div>
+        </div>
+        <div class="bg-white border-4 border-black p-4 shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] relative overflow-hidden">
+            <div class="absolute inset-0 halftone opacity-10 pointer-events-none"></div>
+            <div class="relative flex flex-col">
+                <span class="text-[10px] font-black uppercase tracking-tighter text-zinc-500">MOBILE PROTOCOLS</span>
+                <span class="text-3xl font-black italic text-black">12</span>
+                <div class="h-1 w-8 bg-primary-container mt-1"></div>
+            </div>
+        </div>
+        <div class="bg-white border-4 border-black p-4 shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] relative overflow-hidden">
+            <div class="absolute inset-0 halftone opacity-10 pointer-events-none"></div>
+            <div class="relative flex flex-col">
+                <span class="text-[10px] font-black uppercase tracking-tighter text-zinc-500">GROUP ASSIGNMENTS</span>
+                <span class="text-3xl font-black italic text-black">06</span>
+                <div class="h-1 w-8 bg-primary-container mt-1"></div>
             </div>
         </div>
     </div>
+
 </section>

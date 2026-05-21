@@ -15,6 +15,26 @@
     @vite(['resources/css/app.css', 'resources/js/app.js'])
     @livewireStyles
 
+    <style>
+        /* Styling state hover sebelum aktif */
+        .nav-link:not(.active-nav):hover {
+            background-color: var(--primary-container, #ccff00);
+            /* sesuaikan kode warna primary kamu */
+            border-color: #000000;
+            color: #000000;
+        }
+
+        /* Styling khusus ketika menu ACTIVE */
+        .active-nav {
+            background-color: var(--primary-container, #ccff00);
+            /* sesuaikan kode warna primary kamu */
+            border-color: #000000 !important;
+            color: #000000 !important;
+            box-shadow: 4px 4px 0px 0px rgba(0, 0, 0, 1);
+            transform: translate(-2px, -2px);
+        }
+    </style>
+
     <script id="tailwind-config">
         tailwind.config = {
             darkMode: "class",
@@ -106,5 +126,46 @@
     @include('layouts.main.footer')
     @livewireScripts
 </body>
+
+<script>
+    document.addEventListener("DOMContentLoaded", () => {
+        const navLinks = document.querySelectorAll(".nav-link");
+        // Ambil ID target dari href masing-masing nav-link
+        const sections = Array.from(navLinks).map(link => {
+            const id = link.getAttribute("href");
+            return document.querySelector(id);
+        }).filter(section => section !== null);
+
+        // Konfigurasi deteksi: Seksi dianggap aktif jika memenuhi 40% dari viewport
+        const options = {
+            root: null,
+            rootMargin: "-20% 0px -40% 0px",
+            threshold: 0
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const activeId = entry.target.getAttribute("id");
+
+                    navLinks.forEach(link => {
+                        if (link.getAttribute("href") === `#${activeId}`) {
+                            // Tambahkan kelas active dan hapus border transparan
+                            link.classList.add("active-nav");
+                            link.classList.remove("border-transparent");
+                        } else {
+                            // Kembalikan ke state normal jika tidak aktif
+                            link.classList.remove("active-nav");
+                            link.classList.add("border-transparent");
+                        }
+                    });
+                }
+            });
+        }, options);
+
+        // Daftarkan semua seksi ke observer
+        sections.forEach(section => observer.observe(section));
+    });
+</script>
 
 </html>

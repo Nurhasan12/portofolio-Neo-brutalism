@@ -64,6 +64,8 @@ class Projects extends Component
             'asset' => $path,
         ]);
 
+        $this->dispatch('project-created');
+
         $this->resetForm();
 
         $this->showModal = false;
@@ -108,5 +110,6 @@ class Projects extends Component
 
         'doneCount' => $statusCounts['done'] ?? 0,
     ]);
-}
+    }
+    
 }

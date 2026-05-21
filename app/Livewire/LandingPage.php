@@ -3,11 +3,19 @@
 namespace App\Livewire;
 
 use Livewire\Component;
+use App\Models\Project;
 
 class LandingPage extends Component
 {
     public function render()
     {
-        return view('livewire.main.index')->layout('layouts.main');
+        $projects = Project::latest()->take(6)->get();
+        return view('livewire.main.index', compact('projects'))->layout('layouts.main');
+    }
+
+    public function refreshProjects()
+    {
+         //
     }
 }
+

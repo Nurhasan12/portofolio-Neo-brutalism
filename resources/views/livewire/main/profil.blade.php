@@ -4,18 +4,21 @@
             class="inline-block bg-black text-primary-container px-2 py-1 text-xs md:px-4 md:py-2 font-headline-md uppercase mb-3 md:mb-4 w-fit border-2 border-black shadow-[4px_4px_0px_0px_rgba(204,255,0,1)]">
             EXTRA! EXTRA!
         </div>
-        <h1 class="font-headline-xl text-black uppercase mb-4 md:mb-6 leading-[0.85] break-words text-5xl md:text-7xl lg:text-8xl">
+        <h1
+            class="font-headline-xl text-black uppercase mb-4 md:mb-6 leading-[0.85] break-words text-5xl md:text-7xl lg:text-8xl">
             THE <br /> NURHASAN <br /> <span class="bg-primary-container px-2">CHRONICLE</span>
         </h1>
-        <p class="font-body-lg text-black max-w-2xl mb-6 md:mb-8 border-l-4 md:border-l-8 border-black pl-4 md:pl-6 text-sm md:text-base">
-            LATEST ISSUE: LOCAL ARCHITECT REDEFINES THE DIGITAL SKYLINE. Nurhasan blends neo-brutalist structure
-            with vintage comic energy to build websites that don't just function they fight for attention.
+        <p
+            class="font-body-lg text-black max-w-2xl mb-6 md:mb-8 border-l-4 md:border-l-8 border-black pl-4 md:pl-6 text-sm md:text-base">
+            LATEST ISSUE: LOCAL DEVELOPER TURNS LOGIC INTO LIVING INTERFACES.
+            Nurhasan crafts fullstack solutions from database to pixel that are
+            fast, functional, and impossible to ignore.
         </p>
         <div class="flex gap-4">
             <div
                 class="bg-white border-2 md:border-4 border-black p-3 md:p-4 shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] md:shadow-[8px_8px_0px_0px_rgba(0,0,0,1)] hover:translate-x-1 hover:translate-y-1 hover:shadow-none transition-all cursor-pointer">
                 <span class="font-label-bold uppercase text-xs md:text-sm">MISSION STATUS:</span>
-                <span class="text-primary font-black ml-1 md:ml-2 text-xs md:text-sm">ACCEPTING NEW MISSIONS</span>
+                <span class="text-primary font-black ml-1 md:ml-2 text-xs md:text-sm">OPEN TO WORK</span>
             </div>
         </div>
     </div>
@@ -76,14 +79,14 @@
             </div>
             <h3 class="font-headline-md mb-6 uppercase">THE JOURNEY SO FAR</h3>
             <p class="font-body-lg text-black mb-6 leading-relaxed">
-                Born from the fusion of engineering logic and artistic chaos, Nurhasan emerged into the tech
-                scene with a singular mission: to eradicate boring layouts. Using a toolkit of React, Tailwind,
-                and pure imagination, he constructs digital experiences that feel like high-stakes graphic
-                novels.
+                Born from a passion for building modern digital experiences, Nurhasan works as a web developer focused
+                on creating clean, functional, and scalable web applications. Using Laravel, JavaScript, MySQL, and
+                modern development tools, he builds systems that balance performance, usability, and maintainable
+                architecture.
             </p>
             <p class="font-body-lg text-black italic">
-                "Every line of code is a brushstroke. Every div is a panel. The web isn't just a place for data;
-                it's a place for stories."
+                Good web development is not just about visuals. It's about creating experiences that work seamlessly,
+                scale efficiently, and solve real problems
             </p>
         </div>
     </div>

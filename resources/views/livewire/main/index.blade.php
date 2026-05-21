@@ -1,15 +1,15 @@
-<div class="landing-page-root">
+<div class="landing-page-root" wire:poll.5000ms>
     <!-- HERO SECTION: THE MASTHEAD -->
     @include('livewire.main.profil')
 
     <!-- COMBAT RECORD (EXPERIENCE) -->
     @include('livewire.main.experience')
 
-    <!-- THE ARSENAL (SKILLS) -->
-    @include('livewire.main.skill')
-
     <!-- LATEST ISSUES (PROJECTS) -->
     @include('livewire.main.projects')
+
+    <!-- THE ARSENAL (SKILLS) -->
+    @include('livewire.main.skill')
 
     <!-- WANTED: EDUCATION SECTION -->
     @include('livewire.main.education')
