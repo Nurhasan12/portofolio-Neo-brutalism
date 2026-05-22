@@ -19,6 +19,8 @@
         <a class="nav-link text-black dark:text-white font-epilogue font-black uppercase tracking-tighter px-3 py-1 border-2 border-transparent transition-all duration-150 active:scale-95"
             href="#skills">SKILLS</a>
         <a class="nav-link text-black dark:text-white font-epilogue font-black uppercase tracking-tighter px-3 py-1 border-2 border-transparent transition-all duration-150 active:scale-95"
+            href="#education">EDUCATION</a>
+        <a class="nav-link text-black dark:text-white font-epilogue font-black uppercase tracking-tighter px-3 py-1 border-2 border-transparent transition-all duration-150 active:scale-95"
             href="#contact">CONTACT</a>
     </nav>
 
@@ -83,9 +85,14 @@
                 <span class="text-primary font-black text-sm">#04</span>
                 SKILLS
             </a>
-            <a href="#contact"
+            <a href="#education"
                 class="mobile-nav-link font-epilogue font-black uppercase tracking-tighter text-xl px-6 py-5 border-b-2 border-black/10 text-black hover:bg-primary-container hover:border-black transition-colors flex items-center gap-3">
                 <span class="text-primary font-black text-sm">#05</span>
+                EDUCATION
+            </a>
+            <a href="#contact"
+                class="mobile-nav-link font-epilogue font-black uppercase tracking-tighter text-xl px-6 py-5 border-b-2 border-black/10 text-black hover:bg-primary-container hover:border-black transition-colors flex items-center gap-3">
+                <span class="text-primary font-black text-sm">#06</span>
                 CONTACT
             </a>
         </nav>

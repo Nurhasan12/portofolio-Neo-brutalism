@@ -80,7 +80,8 @@
             <h3 class="font-headline-md mb-6 uppercase">THE JOURNEY SO FAR</h3>
             <p class="font-body-lg text-black mb-6 leading-relaxed">
                 Born from a passion for building modern digital experiences, Nurhasan works as a web developer focused
-                on creating clean, functional, and scalable web applications. Using Laravel, JavaScript, MySQL, and
+                on creating clean, functional, and scalable web applications. Using PHP, Python, Laravel, CodeIgniter,
+                JavaScript, MySQL, and
                 modern development tools, he builds systems that balance performance, usability, and maintainable
                 architecture.
             </p>

@@ -1,4 +1,4 @@
-<section class="mb-20">
+<section class="mb-20" id="education">
     <div class="flex items-center gap-4 mb-4">
         <div class="h-4 bg-black flex-grow"></div>
         <h2 class="font-headline-lg text-black uppercase italic text-5xl font-black tracking-tighter">

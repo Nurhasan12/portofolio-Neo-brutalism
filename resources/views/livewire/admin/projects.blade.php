@@ -175,15 +175,8 @@
                             Sector
                         </label>
 
-                        <select wire:model="sector"
-                            class="w-full p-2.5 border-2 border-on-background text-xs md:text-sm bg-surface">
-
-                            <option value="">Select Sector</option>
-                            <option value="Cybersecurity">Cybersecurity</option>
-                            <option value="FinTech">FinTech</option>
-                            <option value="Infrastructure">Infrastructure</option>
-                            <option value="AI Research">AI Research</option>
-                        </select>
+                        <input wire:model="sector" type="text" placeholder="e.g. Cybersecurity"
+                            class="w-full p-2.5 border-2 border-on-background focus:bg-primary-container/10 text-xs md:text-sm">
 
                         @error('sector')
                             <p class="text-red-500 text-xs font-bold">
