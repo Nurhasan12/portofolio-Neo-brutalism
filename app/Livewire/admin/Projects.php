@@ -23,9 +23,18 @@ class Projects extends Component
 
     public $availableStacks = [
         'Laravel',
+        'CodeIgniter',
+        'Python',
+        'Django',
+        'Node.js',
+        'Swift',
+        'SwiftUI',
+        'Flutter',
+        'React',
         'Livewire',
         'Tailwind',
         'MySQL',
+        'SQLServer',
         'AlpineJS',
     ];
 

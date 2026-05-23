@@ -1,377 +1,441 @@
 <div class="relative min-h-screen">
-    <!-- actual content -->
     <div class="relative z-10">
-        <!-- Content Body -->
         <main class="max-w-7xl mx-auto px-4 py-5 space-y-6">
 
-            <!-- Hero Section -->
+            {{-- ===== HERO SECTION ===== --}}
             <section class="flex flex-col md:flex-row gap-5">
 
+                {{-- Info --}}
                 <div class="md:w-2/3 bg-surface-container-lowest neo-border neo-shadow p-5 relative overflow-hidden">
-
                     <div
                         class="absolute top-0 right-0 px-3 py-1 bg-on-background text-primary-container font-black uppercase tracking-widest text-[10px]">
                         Access: Restricted
                     </div>
-
                     <h1 class="text-4xl font-black uppercase mb-3 leading-none">
-                        CERTIFICATES <br />
-                        MANAGEMENT
+                        CERTIFICATES <br /> MANAGEMENT
                     </h1>
-
                     <p class="text-sm leading-relaxed max-w-2xl text-on-tertiary-container mb-5">
                         Secure archival system for professional credentials, top-secret clearances,
                         and verified technical expertise certificates.
                     </p>
-
                     <div class="flex flex-wrap gap-3">
-
                         <div
                             class="px-4 py-2 neo-border bg-on-background text-primary-container font-label-bold text-xs flex items-center gap-2">
-
                             <span class="material-symbols-outlined text-base"
-                                style="font-variation-settings: 'FILL' 1;">
-                                verified
-                            </span>
+                                style="font-variation-settings: 'FILL' 1;">verified</span>
+                            {{ $valid }} Valid
+                        </div>
 
-                            24 Total Valid
+                        <div
+                            class="px-4 py-2 neo-border bg-tertiary text-on-tertiary font-label-bold text-xs flex items-center gap-2">
+                            <span class="material-symbols-outlined text-base"
+                                style="font-variation-settings: 'FILL' 1;">schedule</span>
+                            {{ $expiringSoon }} Expiring Soon
                         </div>
 
                         <div
                             class="px-4 py-2 neo-border bg-error text-on-error font-label-bold text-xs flex items-center gap-2">
-
                             <span class="material-symbols-outlined text-base"
-                                style="font-variation-settings: 'FILL' 1;">
-                                warning
-                            </span>
-
-                            2 Expiring Soon
+                                style="font-variation-settings: 'FILL' 1;">dangerous</span>
+                            {{ $expired }} Expired
                         </div>
 
+                        <div class="px-4 py-2 neo-border bg-surface font-label-bold text-xs flex items-center gap-2">
+                            <span class="material-symbols-outlined text-base">inventory_2</span>
+                            {{ $total }} Total
+                        </div>
                     </div>
-
                 </div>
 
-                <!-- Upload -->
-                <div class="md:w-1/3 bg-primary-container neo-border neo-shadow p-5 flex flex-col items-center justify-center text-center group cursor-pointer transition-colors duration-300"
-                    id="drop-zone">
+                {{-- ===== DROP ZONE / REVIEW / CONFIRM ===== --}}
+                <div class="md:w-1/3">
 
-                    <div
-                        class="mb-3 p-4 border-4 border-dashed border-on-background bg-surface-container-lowest rounded-xl flex flex-col items-center group-hover:scale-105 transition-transform">
+                    {{-- IDLE: Drop zone --}}
+                    @if ($step === 'idle')
+                        <div class="bg-primary-container neo-border neo-shadow p-5 h-full flex flex-col gap-4">
+                            <div class="flex gap-2">
+                                <button type="button" wire:click="setEntryMode('auto')"
+                                    class="flex-1 border-4 border-black py-2 font-black uppercase text-xs neo-shadow transition-transform {{ $entryMode === 'auto' ? 'bg-black text-primary-container' : 'bg-white' }}">
+                                    Upload & AI Extract
+                                </button>
+                                <button type="button" wire:click="setEntryMode('manual')"
+                                    class="flex-1 border-4 border-black py-2 font-black uppercase text-xs neo-shadow transition-transform {{ $entryMode === 'manual' ? 'bg-black text-primary-container' : 'bg-white' }}">
+                                    Manual Entry
+                                </button>
+                            </div>
 
-                        <span class="material-symbols-outlined text-4xl mb-2">
-                            cloud_upload
-                        </span>
+                            @if ($entryMode === 'manual')
+                                <div class="space-y-3 flex-1">
+                                    <div>
+                                        <label class="text-[10px] font-black uppercase opacity-50">Upload
+                                            Sertifikat</label>
+                                        <input type="file" wire:model="file"
+                                            class="w-full mt-1 border-4 border-black p-2 font-mono text-xs focus:outline-none bg-white neo-shadow"
+                                            accept=".pdf,image/*" />
+                                        @error('file')
+                                            <p class="text-red-600 text-[10px] mt-1 font-mono">{{ $message }}</p>
+                                        @enderror
+                                    </div>
 
-                        <p class="text-xl font-black leading-none uppercase">
-                            Secure Upload
-                        </p>
+                                    <div>
+                                        <label class="text-[10px] font-black uppercase opacity-50">Nama Sertifikat
+                                            *</label>
+                                        <input type="text" wire:model="name"
+                                            class="w-full mt-1 border-4 border-black p-2 font-mono text-xs focus:outline-none bg-white neo-shadow" />
+                                        @error('name')
+                                            <p class="text-red-600 text-[10px] mt-1 font-mono">{{ $message }}</p>
+                                        @enderror
+                                    </div>
 
-                    </div>
+                                    <div>
+                                        <label class="text-[10px] font-black uppercase opacity-50">Nama Pemilik</label>
+                                        <input type="text" wire:model="holder_name"
+                                            class="w-full mt-1 border-4 border-black p-2 font-mono text-xs focus:outline-none bg-white neo-shadow" />
+                                    </div>
 
-                    <p class="font-label-bold text-xs uppercase tracking-tighter">
-                        Drag and drop PDF/Images
-                    </p>
+                                    <div>
+                                        <label class="text-[10px] font-black uppercase opacity-50">Penyelenggara</label>
+                                        <input type="text" wire:model="organizer_name"
+                                            class="w-full mt-1 border-4 border-black p-2 font-mono text-xs focus:outline-none bg-white neo-shadow" />
+                                    </div>
 
-                    <p class="text-[10px] mt-3 opacity-70">
-                        MAX FILE SIZE: 25MB
-                    </p>
+                                    <div>
+                                        <label class="text-[10px] font-black uppercase opacity-50">Credential ID</label>
+                                        <input type="text" wire:model="credential_id"
+                                            class="w-full mt-1 border-4 border-black p-2 font-mono text-xs focus:outline-none bg-white neo-shadow" />
+                                    </div>
 
-                    <input class="hidden" id="file-input" type="file" />
+                                    <div class="grid grid-cols-2 gap-2">
+                                        <div>
+                                            <label class="text-[10px] font-black uppercase opacity-50">Issued</label>
+                                            <input type="date" wire:model="issued_at"
+                                                class="w-full mt-1 border-4 border-black p-2 font-mono text-xs focus:outline-none bg-white neo-shadow" />
+                                        </div>
+                                        <div>
+                                            <label class="text-[10px] font-black uppercase opacity-50">Expired</label>
+                                            <input type="date" wire:model="expired_at"
+                                                class="w-full mt-1 border-4 border-black p-2 font-mono text-xs focus:outline-none bg-white neo-shadow" />
+                                        </div>
+                                    </div>
 
+                                    @if ($error)
+                                        <div
+                                            class="w-full border-2 border-red-600 bg-red-50 p-3 text-red-700 text-[10px] font-mono text-left">
+                                            ⚠ {{ $error }}
+                                        </div>
+                                    @endif
+                                </div>
+
+                                <div class="flex gap-2">
+                                    <button wire:click="saveManual"
+                                        class="flex-1 bg-black text-primary-container px-6 py-2 font-black uppercase text-sm neo-shadow hover:translate-y-1 transition-transform">
+                                        Simpan Manual
+                                    </button>
+                                    <button wire:click="resetForm"
+                                        class="px-4 border-4 border-black bg-white font-black uppercase text-xs neo-shadow hover:translate-y-1 transition-transform">
+                                        Batal
+                                    </button>
+                                </div>
+                            @else
+                                <div class="flex flex-col items-center justify-center text-center flex-1 cursor-pointer transition-all duration-300"
+                                    id="drop-zone" wire:click="$dispatch('open-picker')">
+
+                                    @if ($loading)
+                                        <span
+                                            class="material-symbols-outlined text-5xl mb-3 animate-spin">autorenew</span>
+                                        <p class="font-black uppercase text-lg">Menganalisis...</p>
+                                        <p class="text-[10px] font-mono opacity-60 mt-1">Groq sedang membaca sertifikat
+                                        </p>
+                                    @elseif ($file)
+                                        <span class="material-symbols-outlined text-4xl mb-2">task</span>
+                                        <p class="font-black uppercase text-base leading-none">
+                                            {{ $file->getClientOriginalName() }}</p>
+                                        <p class="text-[10px] font-mono opacity-60 mt-1">
+                                            {{ number_format($file->getSize() / 1024, 1) }} KB</p>
+                                        <button wire:click.stop="extract"
+                                            class="mt-4 bg-black text-primary-container px-6 py-2 font-black uppercase text-sm neo-shadow hover:translate-y-1 transition-transform">
+                                            Ekstrak →
+                                        </button>
+                                        <button wire:click.stop="$set('file', null)"
+                                            class="mt-2 text-[10px] font-mono opacity-50 hover:opacity-100 underline">
+                                            Ganti file
+                                        </button>
+                                    @else
+                                        <div
+                                            class="mb-3 p-4 border-4 border-dashed border-on-background bg-surface-container-lowest rounded-xl flex flex-col items-center group-hover:scale-105 transition-transform">
+                                            <span class="material-symbols-outlined text-4xl mb-2">cloud_upload</span>
+                                            <p class="text-xl font-black leading-none uppercase">Secure Upload</p>
+                                        </div>
+                                        <p class="font-label-bold text-xs uppercase tracking-tighter">Drag and drop
+                                            PDF/Images
+                                        </p>
+                                        <p class="text-[10px] mt-3 opacity-70">MAX FILE SIZE: 25MB</p>
+                                    @endif
+
+                                    @if ($error)
+                                        <div
+                                            class="mt-4 w-full border-2 border-red-600 bg-red-50 p-3 text-red-700 text-[10px] font-mono text-left">
+                                            ⚠ {{ $error }}</div>
+                                    @endif
+                                </div>
+
+                                <input type="file" id="file-input" class="hidden" wire:model="file"
+                                    accept=".pdf,image/*" />
+                            @endif
+
+                            {{-- REVIEW: Edit form --}}
+                        @elseif ($step === 'review')
+                            <div class="bg-surface-container-lowest neo-border neo-shadow p-5 h-full flex flex-col">
+                                <p class="text-[10px] font-black uppercase tracking-widest opacity-60 mb-4">
+                                    ✦ Review Hasil AI — Edit jika perlu
+                                </p>
+
+                                <div class="space-y-3 flex-1">
+                                    <div>
+                                        <label class="text-[10px] font-black uppercase opacity-50">Nama Sertifikat
+                                            *</label>
+                                        <input type="text" wire:model="name"
+                                            class="w-full mt-1 border-4 border-black p-2 font-mono text-xs focus:outline-none bg-white neo-shadow"
+                                            required />
+                                        @error('name')
+                                            <p class="text-red-600 text-[10px] mt-1 font-mono">{{ $message }}</p>
+                                        @enderror
+                                    </div>
+                                    <div>
+                                        <label class="text-[10px] font-black uppercase opacity-50">Nama Pemilik</label>
+                                        <input type="text" wire:model="holder_name"
+                                            class="w-full mt-1 border-4 border-black p-2 font-mono text-xs focus:outline-none bg-white neo-shadow" />
+                                    </div>
+                                    <div>
+                                        <label
+                                            class="text-[10px] font-black uppercase opacity-50">Penyelenggara</label>
+                                        <input type="text" wire:model="organizer_name"
+                                            class="w-full mt-1 border-4 border-black p-2 font-mono text-xs focus:outline-none bg-white neo-shadow" />
+                                    </div>
+                                    <div>
+                                        <label class="text-[10px] font-black uppercase opacity-50">Credential
+                                            ID</label>
+                                        <input type="text" wire:model="credential_id"
+                                            class="w-full mt-1 border-4 border-black p-2 font-mono text-xs focus:outline-none bg-white neo-shadow" />
+                                    </div>
+                                    <div class="grid grid-cols-2 gap-2">
+                                        <div>
+                                            <label class="text-[10px] font-black uppercase opacity-50">Issued</label>
+                                            <input type="date" wire:model="issued_at"
+                                                class="w-full mt-1 border-4 border-black p-2 font-mono text-xs focus:outline-none bg-white neo-shadow" />
+                                        </div>
+                                        <div>
+                                            <label class="text-[10px] font-black uppercase opacity-50">Expired</label>
+                                            <input type="date" wire:model="expired_at"
+                                                class="w-full mt-1 border-4 border-black p-2 font-mono text-xs focus:outline-none bg-white neo-shadow" />
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="flex gap-2 mt-4">
+                                    <button wire:click="confirm"
+                                        class="flex-1 bg-primary-container border-4 border-black py-2 font-black uppercase text-xs neo-shadow hover:translate-y-1 transition-transform">
+                                        Konfirmasi →
+                                    </button>
+                                    <button wire:click="resetForm"
+                                        class="px-3 border-4 border-black py-2 font-black uppercase text-xs neo-shadow hover:translate-y-1 transition-transform">
+                                        ✕
+                                    </button>
+                                </div>
+                            </div>
+
+                            {{-- CONFIRM --}}
+                        @elseif ($step === 'confirm')
+                            <div class="bg-surface-container-lowest neo-border neo-shadow p-5 h-full flex flex-col">
+                                <p class="text-[10px] font-black uppercase tracking-widest opacity-60 mb-4">
+                                    ✦ Konfirmasi — Siap disimpan?
+                                </p>
+
+                                <div class="border-4 border-black divide-y-4 divide-black flex-1 text-xs font-mono">
+                                    @foreach ([
+        'Nama' => $name,
+        'Pemilik' => $holder_name,
+        'Penyelenggara' => $organizer_name,
+        'Credential' => $credential_id,
+        'Issued' => $issued_at,
+        'Expired' => $expired_at,
+    ] as $label => $value)
+                                        <div class="flex gap-2 p-2">
+                                            <span
+                                                class="opacity-50 w-20 shrink-0 font-black uppercase text-[9px] pt-0.5">{{ $label }}</span>
+                                            <span>{{ $value ?: '—' }}</span>
+                                        </div>
+                                    @endforeach
+                                </div>
+
+                                <div class="flex gap-2 mt-4">
+                                    <button wire:click="save"
+                                        class="flex-1 bg-black text-primary-container border-4 border-black py-2 font-black uppercase text-xs neo-shadow hover:translate-y-1 transition-transform">
+                                        ✓ Simpan
+                                    </button>
+                                    <button wire:click="$set('step', 'review')"
+                                        class="px-3 border-4 border-black py-2 font-black uppercase text-xs neo-shadow hover:translate-y-1 transition-transform">
+                                        ← Edit
+                                    </button>
+                                </div>
+                            </div>
+                    @endif
                 </div>
-
             </section>
 
-            <!-- Certificate Grid -->
-            <section>
-
-                <div class="flex justify-between items-end mb-5">
-
-                    <h2 class="text-xl font-black uppercase">
-                        Credential Archive
-                    </h2>
-
-                    <div class="flex gap-3">
-
-                        <button
-                            class="neo-border bg-surface px-3 py-1.5 text-xs font-bold flex items-center gap-2 hover:bg-secondary-fixed transition-colors">
-
-                            <span class="material-symbols-outlined text-base">
-                                filter_list
-                            </span>
-
-                            Filter
-                        </button>
-
-                        <button
-                            class="neo-border bg-surface px-3 py-1.5 text-xs font-bold flex items-center gap-2 hover:bg-secondary-fixed transition-colors">
-
-                            <span class="material-symbols-outlined text-base"
-                                style="font-variation-settings: 'FILL' 1;">
-                                grid_view
-                            </span>
-
-                            Grid
-                        </button>
-
-                    </div>
-
-                </div>
-
-                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-
-                    <!-- Card -->
+            {{-- ===== CERTIFICATE GRID ===== --}}
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
+                @foreach ($certificates as $cert)
                     <div
-                        class="group relative bg-surface-container-lowest neo-border shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] transition-all">
+                        class="group bg-surface-container-lowest neo-border shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] hover:shadow-[6px_6px_0px_0px_rgba(0,0,0,1)] hover:-translate-y-1 transition-all duration-200 p-3 flex flex-col gap-2">
 
-                        <div class="h-36 bg-on-background relative flex items-center justify-center overflow-hidden">
+                        {{-- Header --}}
+                        <div class="flex justify-between items-start gap-2">
+                            {{-- Status badge --}}
+                            @if ($cert->isExpired())
+                                <span
+                                    class="text-[9px] font-black uppercase bg-red-500 text-white px-2 py-0.5 neo-border border-2 shrink-0">Expired</span>
+                            @elseif ($cert->isExpiringSoon())
+                                <span
+                                    class="text-[9px] font-black uppercase bg-yellow-400 text-black px-2 py-0.5 neo-border border-2 shrink-0">Soon</span>
+                            @else
+                                <span
+                                    class="text-[9px] font-black uppercase bg-primary-container text-black px-2 py-0.5 neo-border border-2 shrink-0">Valid</span>
+                            @endif
 
-                            <div class="absolute inset-0 halftone opacity-30"></div>
-
-                            <span
-                                class="material-symbols-outlined text-5xl text-primary-container group-hover:scale-110 transition-transform"
-                                style="font-variation-settings: 'FILL' 1;">
-                                folder_special
-                            </span>
-
-                            <div
-                                class="absolute bottom-3 left-3 bg-error text-on-error px-2 py-1 text-[9px] font-black uppercase neo-border border-2">
-                                Top Secret
-                            </div>
-
+                            {{-- Delete --}}
+                            <button onclick="if(!confirm('Hapus sertifikat ini?')) return false;"
+                                wire:click="deleteCertificate({{ $cert->id }})"
+                                class="material-symbols-outlined text-sm text-on-tertiary-container opacity-0 group-hover:opacity-100 hover:text-red-600 transition-all shrink-0">
+                                delete
+                            </button>
                         </div>
 
-                        <div class="p-4 space-y-3">
+                        {{-- Nama --}}
+                        <h3 class="text-sm font-black uppercase leading-tight line-clamp-2 flex-1">{{ $cert->name }}
+                        </h3>
 
-                            <div class="flex justify-between items-start">
-
-                                <h3 class="text-xl font-black uppercase leading-tight">
-                                    Advanced Systems Security
-                                </h3>
-
-                                <button
-                                    class="material-symbols-outlined text-on-tertiary-container hover:text-on-background text-base">
-                                    more_vert
-                                </button>
-
-                            </div>
-
-                            <div class="space-y-1">
-
-                                <div class="flex items-center gap-2 text-on-tertiary-container">
-
-                                    <span class="material-symbols-outlined text-sm">
-                                        corporate_fare
-                                    </span>
-
-                                    <p class="font-label-bold text-[10px] uppercase">
-                                        Global Defense Acad.
+                        {{-- Meta --}}
+                        <div class="space-y-0.5">
+                            @if ($cert->organizer_name)
+                                <div class="flex items-center gap-1.5 text-on-tertiary-container">
+                                    <span class="material-symbols-outlined text-xs">business</span>
+                                    <p class="font-label-bold text-[10px] uppercase truncate">
+                                        {{ $cert->organizer_name }}
                                     </p>
-
                                 </div>
-
-                                <div class="flex items-center gap-2 text-on-tertiary-container">
-
-                                    <span class="material-symbols-outlined text-sm">
-                                        calendar_today
-                                    </span>
-
-                                    <p class="font-label-bold text-[10px] uppercase">
-                                        Issued: Oct 2023
+                            @endif
+                            @if ($cert->holder_name)
+                                <div class="flex items-center gap-1.5 text-on-tertiary-container">
+                                    <span class="material-symbols-outlined text-xs">person</span>
+                                    <p class="font-label-bold text-[10px] uppercase truncate">{{ $cert->holder_name }}
                                     </p>
-
                                 </div>
-
-                            </div>
-
-                            <div class="pt-2 flex gap-2">
-
-                                <button
-                                    class="flex-1 neo-border bg-primary-container py-2 text-xs font-bold hover:bg-primary-fixed transition-colors">
-                                    VIEW
-                                </button>
-
-                                <button class="p-2 neo-border bg-surface hover:bg-secondary-fixed transition-colors">
-
-                                    <span class="material-symbols-outlined text-base">
-                                        download
-                                    </span>
-
-                                </button>
-
-                            </div>
-
+                            @endif
+                            @if ($cert->issued_at)
+                                <div class="flex items-center gap-1.5 text-on-tertiary-container">
+                                    <span class="material-symbols-outlined text-xs">calendar_today</span>
+                                    <p class="font-label-bold text-[10px] uppercase">
+                                        {{ $cert->issued_at->format('M Y') }}</p>
+                                </div>
+                            @endif
+                            @if ($cert->credential_id)
+                                <div class="flex items-center gap-1.5 text-on-tertiary-container">
+                                    <span class="material-symbols-outlined text-xs">tag</span>
+                                    <p class="font-label-bold text-[10px] uppercase truncate">
+                                        {{ $cert->credential_id }}</p>
+                                </div>
+                            @endif
                         </div>
 
-                    </div>
-                    <div
-                        class="group relative bg-surface-container-lowest neo-border shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] transition-all">
-
-                        <div class="h-36 bg-on-background relative flex items-center justify-center overflow-hidden">
-
-                            <div class="absolute inset-0 halftone opacity-30"></div>
-
-                            <span
-                                class="material-symbols-outlined text-5xl text-primary-container group-hover:scale-110 transition-transform"
-                                style="font-variation-settings: 'FILL' 1;">
-                                folder_special
-                            </span>
-
-                            <div
-                                class="absolute bottom-3 left-3 bg-error text-on-error px-2 py-1 text-[9px] font-black uppercase neo-border border-2">
-                                Top Secret
-                            </div>
-
-                        </div>
-
-                        <div class="p-4 space-y-3">
-
-                            <div class="flex justify-between items-start">
-
-                                <h3 class="text-xl font-black uppercase leading-tight">
-                                    Advanced Systems Security
-                                </h3>
-
-                                <button
-                                    class="material-symbols-outlined text-on-tertiary-container hover:text-on-background text-base">
-                                    more_vert
-                                </button>
-
-                            </div>
-
-                            <div class="space-y-1">
-
-                                <div class="flex items-center gap-2 text-on-tertiary-container">
-
-                                    <span class="material-symbols-outlined text-sm">
-                                        corporate_fare
-                                    </span>
-
-                                    <p class="font-label-bold text-[10px] uppercase">
-                                        Global Defense Acad.
-                                    </p>
-
+                        {{-- Actions --}}
+                        <div class="pt-1 border-t-2 border-black">
+                            @if ($cert->file_path)
+                                <div class="flex gap-1.5">
+                                    <a href="{{ Storage::url($cert->file_path) }}" target="_blank"
+                                        class="flex-1 neo-border bg-primary-container py-1.5 text-[10px] font-black text-center hover:bg-black hover:text-primary-container transition-colors">
+                                        VIEW
+                                    </a>
+                                    <a href="{{ Storage::url($cert->file_path) }}" download
+                                        class="neo-border bg-surface p-1.5 hover:bg-secondary-fixed transition-colors">
+                                        <span class="material-symbols-outlined text-sm">download</span>
+                                    </a>
                                 </div>
-
-                                <div class="flex items-center gap-2 text-on-tertiary-container">
-
-                                    <span class="material-symbols-outlined text-sm">
-                                        calendar_today
-                                    </span>
-
-                                    <p class="font-label-bold text-[10px] uppercase">
-                                        Issued: Oct 2023
-                                    </p>
-
-                                </div>
-
-                            </div>
-
-                            <div class="pt-2 flex gap-2">
-
-                                <button
-                                    class="flex-1 neo-border bg-primary-container py-2 text-xs font-bold hover:bg-primary-fixed transition-colors">
-                                    VIEW
-                                </button>
-
-                                <button class="p-2 neo-border bg-surface hover:bg-secondary-fixed transition-colors">
-
-                                    <span class="material-symbols-outlined text-base">
-                                        download
-                                    </span>
-
-                                </button>
-
-                            </div>
-
+                            @else
+                                <div class="text-[10px] font-bold text-center opacity-40 py-1">NO FILE</div>
+                            @endif
                         </div>
 
                     </div>
+                @endforeach
+            </div>
 
-                </div>
-
-            </section>
-
-            <!-- Bottom -->
+            {{-- ===== BOTTOM ===== --}}
             <section class="relative">
-
                 <div
                     class="bg-surface-container-lowest neo-border shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] p-5 md:w-2/3 border-l-[10px] border-l-primary-container">
-
                     <div class="flex items-center gap-3 mb-3">
-
-                        <span class="material-symbols-outlined text-3xl">
-                            verified_user
-                        </span>
-
-                        <h4 class="text-xl font-black uppercase">
-                            Integrity Verification
-                        </h4>
-
+                        <span class="material-symbols-outlined text-3xl">verified_user</span>
+                        <h4 class="text-xl font-black uppercase">Integrity Verification</h4>
                     </div>
-
                     <p class="text-sm leading-relaxed text-on-tertiary-container mb-3">
                         All documents in the Chronicle Archive are cross-referenced
                         with cryptographic hashing.
                     </p>
-
                     <div class="flex gap-2">
-
-                        <span class="bg-secondary-container px-2 py-1 text-[9px] font-black neo-border border-2">
-                            SHA-256
-                        </span>
-
-                        <span class="bg-secondary-container px-2 py-1 text-[9px] font-black neo-border border-2">
-                            AES-2048
-                        </span>
-
+                        <span
+                            class="bg-secondary-container px-2 py-1 text-[9px] font-black neo-border border-2">SHA-256</span>
+                        <span
+                            class="bg-secondary-container px-2 py-1 text-[9px] font-black neo-border border-2">AES-2048</span>
                     </div>
-
                 </div>
-
             </section>
 
         </main>
     </div>
-</div>
-<!-- Micro-interaction Scripts -->
-@script
-    <script>
-        // Drop Zone Interaction
-        const dropZone = document.getElementById('drop-zone');
-        const fileInput = document.getElementById('file-input');
 
-        dropZone.addEventListener('click', () => fileInput.click());
-
-        ['dragenter', 'dragover'].forEach(eventName => {
-            dropZone.addEventListener(eventName, (e) => {
-                e.preventDefault();
-                dropZone.classList.add('drag-over');
-            }, false);
-        });
-
-        ['dragleave', 'drop'].forEach(eventName => {
-            dropZone.addEventListener(eventName, (e) => {
-                e.preventDefault();
-                dropZone.classList.remove('drag-over');
-            }, false);
-        });
-
-        dropZone.addEventListener('drop', (e) => {
-            const files = e.dataTransfer.files;
-            if (files.length > 0) {
-                alert('Uploading ' + files[0].name + ' to secure archives...');
+    @script
+        <script>
+            // Search bar focus
+            const searchInput = document.querySelector('input[type="text"]');
+            if (searchInput) {
+                searchInput.addEventListener('focus', () => searchInput.parentElement.classList.add('neo-shadow-sm'));
+                searchInput.addEventListener('blur', () => searchInput.parentElement.classList.remove('neo-shadow-sm'));
             }
-        });
 
-        // Search Bar Focus Effect
-        const searchInput = document.querySelector('input[type="text"]');
-        searchInput.addEventListener('focus', () => {
-            searchInput.parentElement.classList.add('neo-shadow-sm');
-        });
-        searchInput.addEventListener('blur', () => {
-            searchInput.parentElement.classList.remove('neo-shadow-sm');
-        });
-    </script>
-@endscript
+            // Drop zone drag & drop
+            $wire.on('open-picker', () => {
+                document.getElementById('file-input')?.click();
+            });
+
+            const dropZone = document.getElementById('drop-zone');
+            if (dropZone) {
+                ['dragenter', 'dragover'].forEach(ev => {
+                    dropZone.addEventListener(ev, e => {
+                        e.preventDefault();
+                        dropZone.classList.add('opacity-75');
+                    });
+                });
+
+                ['dragleave', 'drop'].forEach(ev => {
+                    dropZone.addEventListener(ev, e => {
+                        e.preventDefault();
+                        dropZone.classList.remove('opacity-75');
+                    });
+                });
+
+                dropZone.addEventListener('drop', e => {
+                    const file = e.dataTransfer.files[0];
+                    if (!file) return;
+                    const dt = new DataTransfer();
+                    dt.items.add(file);
+                    const input = document.getElementById('file-input');
+                    if (input) {
+                        input.files = dt.files;
+                        input.dispatchEvent(new Event('change'));
+                    }
+                });
+            }
+        </script>
+    @endscript
+</div>

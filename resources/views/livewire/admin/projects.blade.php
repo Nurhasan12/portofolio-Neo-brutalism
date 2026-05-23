@@ -175,7 +175,8 @@
                             Sector
                         </label>
 
-                        <input wire:model="sector" type="text" placeholder="e.g. Cybersecurity"
+                        <input wire:model="sector" type="text"
+                            placeholder="e.g. Website, Mobile App, Artificial Intelligence, etc."
                             class="w-full p-2.5 border-2 border-on-background focus:bg-primary-container/10 text-xs md:text-sm">
 
                         @error('sector')
