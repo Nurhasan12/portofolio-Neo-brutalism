@@ -1,7 +1,7 @@
-Development Guide
-=================
+# Development Guide
 
 Running the app locally
+
 - Jalankan server PHP built-in:
 
 ```
@@ -15,6 +15,7 @@ npm run dev
 ```
 
 Testing
+
 - Unit & feature tests menggunakan Pest/Laravel:
 
 ```
@@ -22,6 +23,7 @@ Testing
 ```
 
 Code style & linting
+
 - Gunakan `pint` untuk format kode PHP (tersedia dalam repo):
 
 ```
@@ -29,10 +31,12 @@ Code style & linting
 ```
 
 Livewire notes
+
 - Komponen utama admin ada di `app/Livewire/admin/Certificates.php`.
 - Blade view terkait di `resources/views/livewire/admin/certificates.blade.php`.
 - Perubahan state Livewire dimiliki di server-side; gunakan browser devtools dan Laravel logs untuk debug.
 
 Debugging
+
 - Periksa log Laravel: `storage/logs/laravel.log`
 - Untuk masalah dependensi Composer, jalankan `composer diagnose`.
