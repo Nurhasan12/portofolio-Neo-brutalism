@@ -17,11 +17,13 @@ class CertificatesModel extends Model
         'issued_at',
         'expired_at',
         'file_path',
+        'is_pinned',
     ];
 
     protected $casts = [
         'issued_at'  => 'date',
         'expired_at' => 'date',
+        'is_pinned'  => 'boolean',
     ];
 
     public function isExpired(): bool

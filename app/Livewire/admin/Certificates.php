@@ -30,6 +30,7 @@ class Certificates extends Component
     public ?string $issued_at     = null;
     public ?string $expired_at    = null;
     public ?string $file_path     = null;
+    public bool $is_pinned        = false;
 
     public function setEntryMode(string $mode): void
     {
@@ -106,6 +107,7 @@ class Certificates extends Component
             $this->credential_id  = $data['credential_id']  ?? null;
             $this->issued_at      = $data['issued_at']      ?? null;
             $this->expired_at     = $data['expired_at']     ?? null;
+            $this->is_pinned      = false;
 
             $this->step = 'review';
         } catch (\Exception $e) {
@@ -124,6 +126,7 @@ class Certificates extends Component
             'credential_id' => 'nullable|string',
             'issued_at'     => 'nullable|date',
             'expired_at'    => 'nullable|date',
+            'is_pinned'     => 'boolean',
         ]);
 
         $this->step = 'confirm';
@@ -139,6 +142,7 @@ class Certificates extends Component
             'issued_at'     => $this->issued_at,
             'expired_at'    => $this->expired_at,
             'file_path'     => $this->file_path,
+            'is_pinned'     => $this->is_pinned,
         ]);
 
         $this->resetForm();
@@ -179,6 +183,7 @@ class Certificates extends Component
             'credential_id'  => 'nullable|string',
             'issued_at'      => 'nullable|date',
             'expired_at'     => 'nullable|date',
+            'is_pinned'      => 'boolean',
         ]);
 
         $this->file_path = $this->file->store('certificates', 'public');
@@ -200,11 +205,27 @@ class Certificates extends Component
         $this->expired_at    = null;
         $this->file_path     = null;
         $this->loading       = false;
+        $this->is_pinned     = false;
+    }
+
+    public function togglePin(int $id): void
+    {
+        $cert = CertificatesModel::find($id);
+
+        if (! $cert) {
+            $this->error = 'Sertifikat tidak ditemukan.';
+            return;
+        }
+
+        $cert->is_pinned = ! $cert->is_pinned;
+        $cert->save();
+
+        $this->error = null;
     }
 
     public function render()
     {
-        $certificates = CertificatesModel::latest()->get();
+        $certificates = CertificatesModel::orderByDesc('is_pinned')->latest()->get();
         $total        = $certificates->count();
         $expiringSoon = $certificates->filter->isExpiringSoon()->count();
         $expired      = $certificates->filter->isExpired()->count();

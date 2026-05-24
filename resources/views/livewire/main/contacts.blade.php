@@ -1,4 +1,17 @@
-<section id="contact" class="mb-20">
+<section id="contact" class="mb-10">
+
+    <!-- Header Section (Lebih Rapat) -->
+    <div class="border-b-4 border-black mb-10 pb-3 relative z-10">
+        <h2 class="font-headline-lg text-black uppercase italic font-black text-4xl md:text-5xl tracking-tighter">
+            THE <span class="bg-primary-container px-3 text-black not-italic">CONTACT</span>
+        </h2>
+        <div class="flex justify-between items-center mt-1.5">
+            <span class="text-[10px] font-black uppercase tracking-[0.2em] text-zinc-600">CONTACT EDITION • VOL. 88 • NO.
+                200</span>
+            <span class="text-[10px] font-black uppercase tracking-wider text-zinc-600">Send SignaL;</span>
+        </div>
+    </div>
+
     <div
         class="grid grid-cols-1 lg:grid-cols-2 gap-0 border-8 border-black shadow-[16px_16px_0px_0px_rgba(0,0,0,1)] overflow-hidden">
         <div class="bg-black text-white p-12 flex flex-col justify-between relative">

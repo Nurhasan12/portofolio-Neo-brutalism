@@ -1,8 +1,8 @@
-<section class="reveal mb-20 md:mb-32 relative overflow-hidden" id="skills">
+<section class="reveal mb-10 md:mb-10 relative overflow-hidden" id="skills">
     <div class="absolute inset-0 halftone pointer-events-none opacity-10 md:opacity-20"></div>
     <div class="relative z-10">
 
-        <div class="flex items-center gap-3 md:gap-4 mb-10 md:mb-20">
+        <div class="flex items-center gap-3 md:gap-4 mb-10 md:mb-10">
             <div class="h-2 md:h-4 bg-black flex-grow"></div>
             <h2
                 class="font-headline-lg text-black uppercase italic text-2xl md:text-5xl font-black tracking-tighter text-center leading-none">

@@ -1,4 +1,4 @@
-<section class="reveal mb-32 relative active" id="experience">
+<section class="reveal mb-10 relative active" id="experience">
     <div class="absolute inset-0 halftone opacity-5 pointer-events-none"></div>
     <div class="relative z-10 mb-12">
         <div class="flex flex-col md:flex-row md:items-end justify-between border-b-8 border-black pb-6">

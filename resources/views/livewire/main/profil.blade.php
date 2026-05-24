@@ -1,4 +1,4 @@
-<section id="home" class="grid grid-cols-1 lg:grid-cols-12 gap-8 mb-20">
+<section id="home" class="grid grid-cols-1 lg:grid-cols-12 gap-8 mb-16">
     <div class="lg:col-span-8 flex flex-col justify-center">
         <div
             class="inline-block bg-black text-primary-container px-2 py-1 text-xs md:px-4 md:py-2 font-headline-md uppercase mb-3 md:mb-4 w-fit border-2 border-black shadow-[4px_4px_0px_0px_rgba(204,255,0,1)]">
@@ -46,8 +46,8 @@
     </div>
 </section>
 <!-- ORIGIN STORY & CHARACTER SHEET -->
-<section class="mb-20">
-    <div class="flex items-center gap-4 mb-10">
+<section class="mb-10">
+    <div class="flex items-center gap-4 mb-4">
         <div class="h-1 bg-black flex-grow"></div>
         <h2 class="font-headline-lg text-black uppercase italic">ORIGIN STORY</h2>
         <div class="h-1 bg-black flex-grow"></div>

@@ -78,7 +78,7 @@
                                     </div>
 
                                     <div>
-                                        <label class="text-[10px] font-black uppercase opacity-50">Nama Sertifikat
+                                        <label class="text-[10px] font-black uppercase opacity-50">Name Certificate
                                             *</label>
                                         <input type="text" wire:model="name"
                                             class="w-full mt-1 border-4 border-black p-2 font-mono text-xs focus:outline-none bg-white neo-shadow" />
@@ -88,13 +88,13 @@
                                     </div>
 
                                     <div>
-                                        <label class="text-[10px] font-black uppercase opacity-50">Nama Pemilik</label>
+                                        <label class="text-[10px] font-black uppercase opacity-50">Holder Name</label>
                                         <input type="text" wire:model="holder_name"
                                             class="w-full mt-1 border-4 border-black p-2 font-mono text-xs focus:outline-none bg-white neo-shadow" />
                                     </div>
 
                                     <div>
-                                        <label class="text-[10px] font-black uppercase opacity-50">Penyelenggara</label>
+                                        <label class="text-[10px] font-black uppercase opacity-50">Organizer</label>
                                         <input type="text" wire:model="organizer_name"
                                             class="w-full mt-1 border-4 border-black p-2 font-mono text-xs focus:outline-none bg-white neo-shadow" />
                                     </div>
@@ -129,11 +129,11 @@
                                 <div class="flex gap-2">
                                     <button wire:click="saveManual"
                                         class="flex-1 bg-black text-primary-container px-6 py-2 font-black uppercase text-sm neo-shadow hover:translate-y-1 transition-transform">
-                                        Simpan Manual
+                                        Save Manual Entry
                                     </button>
                                     <button wire:click="resetForm"
                                         class="px-4 border-4 border-black bg-white font-black uppercase text-xs neo-shadow hover:translate-y-1 transition-transform">
-                                        Batal
+                                        Cancel
                                     </button>
                                 </div>
                             @else
@@ -143,8 +143,8 @@
                                     @if ($loading)
                                         <span
                                             class="material-symbols-outlined text-5xl mb-3 animate-spin">autorenew</span>
-                                        <p class="font-black uppercase text-lg">Menganalisis...</p>
-                                        <p class="text-[10px] font-mono opacity-60 mt-1">Groq sedang membaca sertifikat
+                                        <p class="font-black uppercase text-lg">Analyzing...</p>
+                                        <p class="text-[10px] font-mono opacity-60 mt-1">AI is reading the certificate
                                         </p>
                                     @elseif ($file)
                                         <span class="material-symbols-outlined text-4xl mb-2">task</span>
@@ -158,7 +158,7 @@
                                         </button>
                                         <button wire:click.stop="$set('file', null)"
                                             class="mt-2 text-[10px] font-mono opacity-50 hover:opacity-100 underline">
-                                            Ganti file
+                                            change file
                                         </button>
                                     @else
                                         <div
@@ -167,7 +167,7 @@
                                             <p class="text-xl font-black leading-none uppercase">Secure Upload</p>
                                         </div>
                                         <p class="font-label-bold text-xs uppercase tracking-tighter">Drag and drop
-                                            PDF/Images
+                                            PDF
                                         </p>
                                         <p class="text-[10px] mt-3 opacity-70">MAX FILE SIZE: 25MB</p>
                                     @endif
@@ -187,12 +187,12 @@
                         @elseif ($step === 'review')
                             <div class="bg-surface-container-lowest neo-border neo-shadow p-5 h-full flex flex-col">
                                 <p class="text-[10px] font-black uppercase tracking-widest opacity-60 mb-4">
-                                    ✦ Review Hasil AI — Edit jika perlu
+                                    ✦ Review & Edit Extracted Data
                                 </p>
 
                                 <div class="space-y-3 flex-1">
                                     <div>
-                                        <label class="text-[10px] font-black uppercase opacity-50">Nama Sertifikat
+                                        <label class="text-[10px] font-black uppercase opacity-50">Name Certificate
                                             *</label>
                                         <input type="text" wire:model="name"
                                             class="w-full mt-1 border-4 border-black p-2 font-mono text-xs focus:outline-none bg-white neo-shadow"
@@ -202,13 +202,12 @@
                                         @enderror
                                     </div>
                                     <div>
-                                        <label class="text-[10px] font-black uppercase opacity-50">Nama Pemilik</label>
+                                        <label class="text-[10px] font-black uppercase opacity-50">Holder Name</label>
                                         <input type="text" wire:model="holder_name"
                                             class="w-full mt-1 border-4 border-black p-2 font-mono text-xs focus:outline-none bg-white neo-shadow" />
                                     </div>
                                     <div>
-                                        <label
-                                            class="text-[10px] font-black uppercase opacity-50">Penyelenggara</label>
+                                        <label class="text-[10px] font-black uppercase opacity-50">Organizer</label>
                                         <input type="text" wire:model="organizer_name"
                                             class="w-full mt-1 border-4 border-black p-2 font-mono text-xs focus:outline-none bg-white neo-shadow" />
                                     </div>
@@ -235,7 +234,7 @@
                                 <div class="flex gap-2 mt-4">
                                     <button wire:click="confirm"
                                         class="flex-1 bg-primary-container border-4 border-black py-2 font-black uppercase text-xs neo-shadow hover:translate-y-1 transition-transform">
-                                        Konfirmasi →
+                                        Confirm →
                                     </button>
                                     <button wire:click="resetForm"
                                         class="px-3 border-4 border-black py-2 font-black uppercase text-xs neo-shadow hover:translate-y-1 transition-transform">
@@ -248,14 +247,14 @@
                         @elseif ($step === 'confirm')
                             <div class="bg-surface-container-lowest neo-border neo-shadow p-5 h-full flex flex-col">
                                 <p class="text-[10px] font-black uppercase tracking-widest opacity-60 mb-4">
-                                    ✦ Konfirmasi — Siap disimpan?
+                                    ✦ Confirm — Ready to save?
                                 </p>
 
                                 <div class="border-4 border-black divide-y-4 divide-black flex-1 text-xs font-mono">
                                     @foreach ([
-        'Nama' => $name,
-        'Pemilik' => $holder_name,
-        'Penyelenggara' => $organizer_name,
+        'Name' => $name,
+        'Holder' => $holder_name,
+        'Organizer' => $organizer_name,
         'Credential' => $credential_id,
         'Issued' => $issued_at,
         'Expired' => $expired_at,
@@ -271,11 +270,11 @@
                                 <div class="flex gap-2 mt-4">
                                     <button wire:click="save"
                                         class="flex-1 bg-black text-primary-container border-4 border-black py-2 font-black uppercase text-xs neo-shadow hover:translate-y-1 transition-transform">
-                                        ✓ Simpan
+                                        ✓ Save
                                     </button>
                                     <button wire:click="$set('step', 'review')"
                                         class="px-3 border-4 border-black py-2 font-black uppercase text-xs neo-shadow hover:translate-y-1 transition-transform">
-                                        ← Edit
+                                        ← Back
                                     </button>
                                 </div>
                             </div>
@@ -303,17 +302,34 @@
                                     class="text-[9px] font-black uppercase bg-primary-container text-black px-2 py-0.5 neo-border border-2 shrink-0">Valid</span>
                             @endif
 
-                            {{-- Delete --}}
-                            <button onclick="if(!confirm('Hapus sertifikat ini?')) return false;"
-                                wire:click="deleteCertificate({{ $cert->id }})"
-                                class="material-symbols-outlined text-sm text-on-tertiary-container opacity-0 group-hover:opacity-100 hover:text-red-600 transition-all shrink-0">
-                                delete
-                            </button>
+                            <div class="flex items-center gap-1">
+                                <button type="button" wire:click="togglePin({{ $cert->id }})"
+                                    class="material-symbols-outlined text-sm transition-all shrink-0 {{ $cert->is_pinned ? 'text-primary-container' : 'text-on-tertiary-container opacity-60 group-hover:opacity-100' }}"
+                                    title="{{ $cert->is_pinned ? 'Unpin' : 'Pin' }}">
+                                    {{ $cert->is_pinned ? 'push_pin' : 'push_pin' }}
+                                </button>
+
+                                {{-- Delete --}}
+                                <button onclick="if(!confirm('Hapus sertifikat ini?')) return false;"
+                                    wire:click="deleteCertificate({{ $cert->id }})"
+                                    class="material-symbols-outlined text-sm text-on-tertiary-container opacity-0 group-hover:opacity-100 hover:text-red-600 transition-all shrink-0">
+                                    delete
+                                </button>
+                            </div>
                         </div>
 
                         {{-- Nama --}}
-                        <h3 class="text-sm font-black uppercase leading-tight line-clamp-2 flex-1">{{ $cert->name }}
+                        <h3 class="text-sm font-black uppercase leading-tight line-clamp-2 flex-1">
+                            {{ $cert->name }}
                         </h3>
+
+                        @if ($cert->is_pinned)
+                            <div
+                                class="inline-flex w-fit items-center gap-1 bg-primary-container text-black px-2 py-0.5 neo-border border-2 text-[9px] font-black uppercase">
+                                <span class="material-symbols-outlined text-xs">push_pin</span>
+                                Pinned
+                            </div>
+                        @endif
 
                         {{-- Meta --}}
                         <div class="space-y-0.5">

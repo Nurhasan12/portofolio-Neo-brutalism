@@ -4,6 +4,7 @@ namespace App\Livewire;
 
 use Livewire\Component;
 use App\Models\Project;
+use App\Models\CertificatesModel;;
 
 class LandingPage extends Component
 {
@@ -15,7 +16,12 @@ class LandingPage extends Component
         $aiProjects = Project::where('sector', 'Artificial Intelligence')->count();
         $otherProjects = Project::whereNotIn('sector', ['website', 'mobile', 'Artificial Intelligence'])->count();
 
-        return view('livewire.main.index', compact('projects', 'totalProjects', 'websiteMobileProjects', 'aiProjects', 'otherProjects'))->layout('layouts.main');
+        $certificates = CertificatesModel::where('is_pinned', true)
+            ->latest()
+            ->take(15)
+            ->get();
+
+        return view('livewire.main.index', compact('projects', 'totalProjects', 'websiteMobileProjects', 'aiProjects', 'otherProjects', 'certificates'))->layout('layouts.main');
         
     }
 

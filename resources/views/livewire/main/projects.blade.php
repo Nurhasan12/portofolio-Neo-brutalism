@@ -1,4 +1,4 @@
-<section class="reveal mb-20 relative active" id="projects">
+<section class="reveal mb-10 relative active" id="projects">
     <div class="absolute inset-0 halftone opacity-10 pointer-events-none"></div>
 
     <!-- Header Section (Lebih Rapat) -->

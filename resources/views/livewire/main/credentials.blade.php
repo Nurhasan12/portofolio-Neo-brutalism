@@ -1,120 +1,349 @@
-<section class="reveal mb-32 active" id="certificates">
-    <div class="flex items-center gap-4 mb-24">
-        <h2 class="font-headline-lg text-black uppercase italic whitespace-nowrap text-5xl md:text-6xl font-black">
-            TOP SECRET <span class="bg-primary-container px-4">DOSSIER</span></h2>
-        <div class="h-4 bg-black flex-grow"></div>
-    </div>
-    <div class="relative min-h-[600px] flex flex-wrap justify-center items-start gap-12 md:gap-0 mt-16 px-4">
-        <!-- Row 1: Triple Overlap -->
-        <div class="flex flex-wrap justify-center items-center gap-4 lg:gap-0 w-full mb-12">
-            <!-- Google UX -->
-            <div class="relative z-20 transform -rotate-2 hover:rotate-0 hover:scale-105 transition-all duration-300">
-                <div
-                    class="bg-white border-4 border-black p-8 w-[320px] shadow-[12px_12px_0px_0px_rgba(0,0,0,1)] relative">
-                    <div
-                        class="absolute top-0 right-0 bg-primary-container text-black text-[10px] font-black px-2 py-1 border-b-2 border-l-2 border-black">
-                        VERIFIED</div>
-                    <h3 class="font-headline-xl uppercase text-3xl leading-none mb-4">GOOGLE UX<br>DESIGN</h3>
-                    <p class="font-mono text-[10px] text-zinc-500 mb-8">CLEARANCE: ALPHA-9 // 2022</p>
-                    <div class="flex justify-between items-center">
-                        <span
-                            class="material-symbols-outlined text-4xl text-primary-container bg-black rounded-full p-1">verified</span>
-                        <div class="h-10 w-10 border-2 border-zinc-200 halftone"></div>
-                    </div>
-                </div>
-            </div>
-            <!-- AWS Cloud -->
-            <div
-                class="relative z-30 transform rotate-3 -ml-8 lg:-ml-12 hover:z-50 hover:scale-105 transition-all duration-300">
-                <div
-                    class="bg-zinc-50 border-4 border-black p-8 w-[320px] shadow-[12px_12px_0px_0px_rgba(204,255,0,1)] relative overflow-hidden">
-                    <div
-                        class="absolute -top-4 -right-4 w-16 h-16 border-2 border-black rotate-45 flex items-center justify-center bg-black text-primary-container font-black text-[8px]">
-                        SECRET</div>
-                    <h3 class="font-headline-xl uppercase text-3xl leading-none mb-4">AWS CLOUD<br>ARCHITECT
-                    </h3>
-                    <p class="font-mono text-[10px] text-zinc-500 mb-8">DEPLOYED: JAN 2023</p>
-                    <div class="flex justify-between items-center">
-                        <span class="material-symbols-outlined text-4xl text-black">cloud_done</span>
-                        <div class="text-right border-t-2 border-black pt-1">
-                            <p class="text-[8px] font-black uppercase">STATION</p>
-                            <p class="text-xs font-black">AWS-CENTRAL</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            <!-- Advanced React -->
-            <div
-                class="relative z-10 transform -rotate-1 -ml-8 lg:-ml-12 hover:z-50 hover:scale-105 transition-all duration-300">
-                <div
-                    class="bg-white border-4 border-black p-8 w-[320px] shadow-[12px_12px_0px_0px_rgba(0,0,0,1)] relative">
-                    <div
-                        class="absolute bottom-2 right-2 border-2 border-red-600 text-red-600 px-2 py-1 font-black text-xs rotate-12 opacity-50">
-                        CLASSIFIED</div>
-                    <h3 class="font-headline-xl uppercase text-3xl leading-none mb-4">ADVANCED<br>REACT
-                        PATTERNS</h3>
-                    <p class="font-mono text-[10px] text-zinc-500 mb-8">TECH LEVEL: EXPERT</p>
-                    <div class="flex justify-between items-center">
-                        <span class="material-symbols-outlined text-4xl text-primary-container">code_blocks</span>
-                        <div class="w-12 h-1 bg-black"></div>
-                    </div>
-                </div>
-            </div>
-        </div>
+<section class="reveal mb-5" id="certificates">
 
-        <!-- Row 2: Dynamic Grid -->
-        <div class="flex flex-wrap justify-center items-center gap-4 lg:gap-12 w-full">
-            <!-- Cybersecurity -->
-            <div class="relative transform rotate-2 hover:scale-105 transition-all duration-300">
+    {{-- HEADER: responsif mobile --}}
+    <div class="flex items-center gap-3 mb-10">
+        <h2 class="cert-section-title font-headline-lg text-black uppercase italic font-black whitespace-nowrap">
+            TOP SECRET <span class="bg-primary-container px-2 md:px-4">DOSSIER</span>
+        </h2>
+        <div class="h-3 md:h-4 bg-black flex-grow"></div>
+    </div>
+
+    <div class="cert-grid mt-10 px-2">
+        @forelse ($certificates as $index => $cert)
+            @php
+                // Desktop rotations
+                $rotations = [
+                    '-3deg',
+                    '4deg',
+                    '-1.5deg',
+                    '2.5deg',
+                    '-4deg',
+                    '1deg',
+                    '5deg',
+                    '-2deg',
+                    '3.5deg',
+                    '-0.5deg',
+                ];
+
+                // Mobile rotations
+                $rotMobile = [
+                    '-2deg',
+                    '2.5deg',
+                    '-1deg',
+                    '3deg',
+                    '-2.5deg',
+                    '1.5deg',
+                    '3.5deg',
+                    '-1.5deg',
+                    '2deg',
+                    '-0.5deg',
+                ];
+
+                $bgStyles = [
+                    ['card' => 'bg-white border-black', 'dark' => false],
+                    ['card' => 'bg-zinc-50 border-black', 'dark' => false],
+                    ['card' => 'bg-black border-white', 'dark' => true],
+                    ['card' => 'bg-zinc-100 border-black', 'dark' => false],
+                    ['card' => 'bg-white border-black', 'dark' => false],
+                ];
+                $shadows = [
+                    '6px 6px 0px 0px rgba(0,0,0,1)',
+                    '6px 6px 0px 0px rgba(204,255,0,1)',
+                    '5px 5px 0px 0px rgba(0,0,0,1)',
+                    '7px 7px 0px 0px rgba(204,255,0,1)',
+                ];
+                $badges = ['VERIFIED', 'SECRET', 'CLASSIFIED', 'TOP PRIORITY', 'CONFIRMED', 'SEALED'];
+                $icons = [
+                    'verified',
+                    'cloud_done',
+                    'code_blocks',
+                    'security',
+                    'layers',
+                    'view_in_ar',
+                    'workspace_premium',
+                    'military_tech',
+                ];
+
+                // Desktop offset acak
+                $offsetsY = ['0px', '-12px', '8px', '-18px', '5px', '-8px', '14px', '-5px', '10px', '-14px'];
+                $offsetsX = ['0px', '-6px', '4px', '-10px', '6px', '-4px', '8px', '-8px', '3px', '-3px'];
+
+                // Mobile offset — vertikal saja biar tetap 3 kolom tapi acak
+                $mobileOffY = ['0px', '-8px', '6px', '-10px', '4px', '-6px', '8px', '-4px', '5px', '-8px'];
+
+                $rot = $rotations[$index % count($rotations)];
+                $rotMob = $rotMobile[$index % count($rotMobile)];
+                $style = $bgStyles[$index % count($bgStyles)];
+                $shadow = $shadows[$index % count($shadows)];
+                $badge = $badges[$index % count($badges)];
+                $icon = $icons[$index % count($icons)];
+                $offsetY = $offsetsY[$index % count($offsetsY)];
+                $offsetX = $offsetsX[$index % count($offsetsX)];
+                $mobOffY = $mobileOffY[$index % count($mobileOffY)];
+                $isDark = $style['dark'];
+                $cardBg = $style['card'];
+                $delay = round($index * 0.07, 2);
+                $zBase = [15, 25, 12, 30, 18, 22, 10, 28][$index % 8];
+            @endphp
+
+            <div class="cert-slot"
+                style="
+                    --rot: {{ $rot }};
+                    --rot-mob: {{ $rotMob }};
+                    --shadow: {{ $shadow }};
+                    --mob-off-y: {{ $mobOffY }};
+                    animation-delay: {{ $delay }}s;
+                    z-index: {{ $zBase }};
+                    margin-top: {{ $offsetY }};
+                    margin-left: {{ $offsetX }};
+                 ">
+
                 <div
-                    class="bg-black text-white border-4 border-white p-8 w-[340px] shadow-[16px_16px_0px_0px_rgba(0,0,0,1)]">
+                    class="cert-card border-4 {{ $cardBg }} {{ $isDark ? 'text-white' : 'text-black' }} relative overflow-hidden">
+
+                    {{-- Badge --}}
                     <div
-                        class="bg-primary-container text-black inline-block px-2 py-0.5 text-[10px] font-black uppercase mb-4">
-                        TOP PRIORITY</div>
-                    <h3 class="font-headline-xl uppercase text-3xl leading-none mb-4">
-                        CYBERSECURITY<br>SPECIALIST</h3>
-                    <p class="font-mono text-[10px] text-primary-container mb-6">ENCRYPTION KEY: ████████</p>
-                    <div class="flex justify-between items-center">
-                        <span class="material-symbols-outlined text-4xl text-primary-container">security</span>
-                        <span class="text-[10px] font-mono">LVL: 99</span>
+                        class="cert-badge absolute top-0 right-0 bg-primary-container text-black font-black border-b-2 border-l-2 border-black uppercase tracking-widest">
+                        {{ $badge }}
                     </div>
-                </div>
-            </div>
-            <!-- Fullstack Architect -->
-            <div class="relative transform -rotate-3 hover:scale-105 transition-all duration-300">
-                <div class="bg-white border-8 border-black p-10 w-[360px] shadow-[20px_20px_0px_0px_rgba(204,255,0,1)]">
-                    <h3 class="font-headline-xl uppercase text-4xl leading-tight mb-2">FULLSTACK<br>ARCHITECT
+
+                    {{-- Nama --}}
+                    <h3
+                        class="cert-title font-headline-xl uppercase leading-tight {{ $isDark ? 'text-white' : 'text-black' }}">
+                        {{ $cert->name }}
                     </h3>
-                    <div class="h-1 bg-primary-container w-full mb-6"></div>
-                    <div class="flex items-end justify-between">
-                        <div class="font-mono text-[10px] space-y-1">
-                            <p class="">NODE.JS VERIFIED</p>
-                            <p class="">POSTGRES AUTH</p>
-                            <p class="">DOCKER READY</p>
+
+                    {{-- Organizer --}}
+                    <p
+                        class="cert-org font-mono uppercase tracking-wider {{ $isDark ? 'text-primary-container' : 'text-zinc-500' }}">
+                        {{ $cert->organizer_name }}
+                    </p>
+
+                    {{-- Holder --}}
+                    <p class="cert-holder font-mono uppercase text-zinc-400">
+                        Holder: {{ $cert->holder_name }}
+                    </p>
+
+                    {{-- Divider --}}
+                    <div class="cert-divider {{ $isDark ? 'bg-primary-container' : 'bg-black' }}"></div>
+
+                    {{-- Footer --}}
+                    <div class="cert-footer">
+                        <span
+                            class="material-symbols-outlined cert-icon {{ $isDark ? 'text-primary-container' : 'text-primary-container bg-black rounded-full' }}">
+                            {{ $icon }}
+                        </span>
+                        <div class="text-right">
+                            <p class="cert-cred-label font-black uppercase tracking-widest text-zinc-400">CREDENTIAL ID
+                            </p>
+                            <p class="cert-cred-val font-mono font-black {{ $isDark ? 'text-white' : 'text-black' }}">
+                                {{ $cert->credential_id }}
+                            </p>
                         </div>
-                        <span class="material-symbols-outlined text-6xl text-black">layers</span>
                     </div>
+
+                    <div class="absolute bottom-0 left-0 halftone opacity-10 pointer-events-none"
+                        style="width:28px;height:28px;"></div>
                 </div>
             </div>
-            <!-- Metaverse Developer -->
-            <div class="relative transform rotate-6 hover:scale-105 transition-all duration-300">
-                <div
-                    class="bg-zinc-100 border-4 border-black p-8 w-[320px] shadow-[12px_12px_0px_0px_rgba(0,0,0,1)] relative overflow-hidden">
-                    <div class="absolute inset-0 halftone opacity-20"></div>
-                    <div class="relative z-10">
-                        <h3 class="font-headline-xl uppercase text-3xl leading-none mb-4">
-                            METAVERSE<br>DEVELOPER</h3>
-                        <p class="font-mono text-[10px] text-zinc-500 mb-8">DIMENSION: WEB3.0</p>
-                        <div class="flex justify-between items-center">
-                            <span
-                                class="material-symbols-outlined text-4xl text-primary-container bg-black p-1">view_in_ar</span>
-                            <div
-                                class="w-12 h-12 border-2 border-black rounded-full flex items-center justify-center font-black text-[10px] uppercase">
-                                V.1</div>
-                        </div>
-                    </div>
-                </div>
+
+        @empty
+            <div class="text-center py-24 w-full">
+                <p class="font-mono text-zinc-400 text-sm uppercase tracking-widest">— No certificates found —</p>
             </div>
-        </div>
+        @endforelse
     </div>
 </section>
+
+<style>
+    /* header */
+    .cert-section-title {
+        font-size: clamp(1.4rem, 5vw, 3.75rem);
+        line-height: 1;
+    }
+
+    /* grid */
+    .cert-grid {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        justify-content: center;
+        align-items: flex-start;
+        overflow: visible;
+        position: relative;
+    }
+
+    /* slot */
+    .cert-slot {
+        width: 155px;
+        height: 135px;
+        flex-shrink: 0;
+        position: relative;
+        animation: slotDrop 0.5s ease both;
+    }
+
+    .cert-slot:hover {
+        z-index: 9999 !important;
+        transition: z-index 0s linear 0s;
+    }
+
+    .cert-slot:not(:hover) {
+        transition: z-index 0s linear 0.42s;
+    }
+
+    /* Card */
+    .cert-card {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        padding: 10px;
+        box-shadow: var(--shadow);
+        transform: rotate(var(--rot)) scale(1);
+        transform-origin: center center;
+        transition:
+            transform 0.42s cubic-bezier(0.34, 1.56, 0.64, 1),
+            box-shadow 0.42s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .cert-slot:hover .cert-card {
+        transform: rotate(0deg) scale(2.15) translateY(-14%);
+        box-shadow: 16px 16px 0px 0px rgba(0, 0, 0, 0.15);
+    }
+
+    /* typografi  */
+    .cert-title {
+        font-size: 9px;
+        line-height: 1.2;
+        margin-bottom: 3px;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    .cert-org {
+        font-size: 6px;
+        margin-bottom: 2px;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    .cert-holder {
+        font-size: 6px;
+        margin-bottom: 7px;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    .cert-divider {
+        height: 1.5px;
+        width: 100%;
+        margin-bottom: 6px;
+    }
+
+    .cert-footer {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .cert-icon {
+        font-size: 14px;
+        padding: 2px;
+        line-height: 1;
+    }
+
+    .cert-cred-label {
+        font-size: 5px;
+    }
+
+    .cert-cred-val {
+        font-size: 6px;
+    }
+
+    .cert-badge {
+        font-size: 5px;
+        padding: 2px 4px;
+    }
+
+    /* Mobile acak 3 kolom */
+    @media (max-width: 767px) {
+        .cert-grid {
+            /* Pakai grid supaya 3 kolom presisi */
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+            /* overflow visible supaya hover tetap timbul */
+            overflow: visible;
+            /* padding kanan kiri supaya tidak mentok */
+            padding: 20px 8px 40px;
+        }
+
+        .cert-slot {
+            width: 100%;
+            /* ikut lebar kolom grid */
+            height: 110px;
+            /* Reset margin offset desktop */
+            margin-top: 0 !important;
+            margin-left: 0 !important;
+            /* Terapkan offset vertikal acak via translateY di card-nya */
+        }
+
+        /* Mobile: rotasi pakai --rot-mob, offset Y via translateY */
+        .cert-card {
+            transform: rotate(var(--rot-mob)) translateY(var(--mob-off-y)) scale(1);
+        }
+
+        /* Mobile hover: ke atas, lebih kecil scale-nya biar tidak clip */
+        .cert-slot:hover .cert-card {
+            transform: rotate(0deg) translateY(0) scale(1.85) translateY(-12%);
+            box-shadow: 10px 10px 0px 0px rgba(0, 0, 0, 0.15);
+        }
+
+        /* Typography mobile */
+        .cert-title {
+            font-size: 7px;
+        }
+
+        .cert-org,
+        .cert-holder {
+            font-size: 5.5px;
+        }
+
+        .cert-cred-label {
+            font-size: 4.5px;
+        }
+
+        .cert-cred-val {
+            font-size: 5.5px;
+        }
+
+        .cert-icon {
+            font-size: 11px;
+        }
+
+        .cert-badge {
+            font-size: 4.5px;
+            padding: 1.5px 3px;
+        }
+    }
+
+    /* ENTRY ANIMATION*/
+    @keyframes slotDrop {
+        0% {
+            opacity: 0;
+            transform: translateY(-18px) scale(0.85);
+        }
+
+        65% {
+            opacity: 1;
+        }
+
+        100% {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+        }
+    }
+</style>
