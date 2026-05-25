@@ -39,4 +39,11 @@ return [
         'key' => env('GROQ_API_KEY', env('QROQ_API_KEY')),
     ],
 
+    'contact' => [
+        'inbox_email' => env('CONTACT_INBOX_EMAIL', env('MAIL_FROM_ADDRESS')),
+        'whatsapp_webhook_url' => env('WHATSAPP_NOTIFY_WEBHOOK_URL'),
+        'whatsapp_webhook_token' => env('WHATSAPP_NOTIFY_WEBHOOK_TOKEN'),
+        'whatsapp_target' => env('WHATSAPP_NOTIFY_TARGET'),
+    ],
+
 ];

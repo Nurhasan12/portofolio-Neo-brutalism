@@ -5,6 +5,7 @@ namespace App\Livewire\Admin;
 use App\Models\Project;
 use Livewire\Component;
 use Livewire\WithFileUploads;
+use Illuminate\Support\Facades\Storage;
 
 class Projects extends Component
 {
@@ -57,29 +58,73 @@ class Projects extends Component
     {
         $this->validate();
 
-        $path = null;
+        try {
+            $path = null;
 
-        if ($this->asset) {
-            $path = $this->asset->store('projects', 'public');
+            if ($this->asset) {
+                $path = $this->asset->store('projects', 'public');
+            }
+
+            Project::create([
+                'title' => $this->title,
+                'sector' => $this->sector,
+                'brief' => $this->brief,
+                'tech_stack' => $this->tech_stack,
+                'deployment_date' => $this->deployment_date,
+                'status' => $this->status,
+                'asset' => $path,
+            ]);
+
+            $this->dispatch('project-created');
+            $this->dispatch(
+                'portfolio-swal',
+                title: 'Project Saved',
+                text: 'Project has been added to the portfolio.',
+                icon: 'success'
+            );
+
+            $this->resetForm();
+
+            $this->showModal = false;
+
+            session()->flash('success', 'Project created successfully.');
+        } catch (\Throwable $e) {
+            $this->dispatch(
+                'portfolio-swal',
+                title: 'Project Failed',
+                text: $e->getMessage(),
+                icon: 'error'
+            );
+        }
+    }
+
+    public function deleteProject(int $projectId): void
+    {
+        $project = Project::find($projectId);
+
+        if (! $project) {
+            $this->dispatch(
+                'portfolio-swal',
+                title: 'Project Missing',
+                text: 'The selected project was not found.',
+                icon: 'error'
+            );
+
+            return;
         }
 
-        Project::create([
-            'title' => $this->title,
-            'sector' => $this->sector,
-            'brief' => $this->brief,
-            'tech_stack' => $this->tech_stack,
-            'deployment_date' => $this->deployment_date,
-            'status' => $this->status,
-            'asset' => $path,
-        ]);
+        if ($project->asset && Storage::disk('public')->exists($project->asset)) {
+            Storage::disk('public')->delete($project->asset);
+        }
 
-        $this->dispatch('project-created');
+        $project->delete();
 
-        $this->resetForm();
-
-        $this->showModal = false;
-
-        session()->flash('success', 'Project created successfully.');
+        $this->dispatch(
+            'portfolio-swal',
+            title: 'Project Deleted',
+            text: 'Project removed from the portfolio.',
+            icon: 'success'
+        );
     }
 
     public function resetForm()

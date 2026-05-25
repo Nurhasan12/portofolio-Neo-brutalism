@@ -1,4 +1,4 @@
-<section class="mb-20">
+{{-- <section class="mb-20">
     <div class="border-y-8 border-black py-4 mb-12 flex justify-between items-center px-4 bg-white">
         <span class="font-black uppercase tracking-widest text-sm">VOL. XXIX ... NO. 402</span>
         <h2 class="font-headline-lg text-black uppercase italic text-center mx-auto">EXCLUSIVE <span
@@ -87,4 +87,52 @@
                 COLLABORATOR</div>
         </div>
     </div>
+</section> --}}
+
+<section class="mb-20">
+    {{-- Comic Header --}}
+    <div class="border-y-8 border-black py-4 mb-0 flex justify-between items-center px-4 bg-white">
+        <span class="font-black uppercase tracking-widest text-sm">VOL. XXIX ... NO. 402</span>
+        <h2 class="font-headline-lg text-black uppercase italic text-center mx-auto">
+            GITHUB SNAKE <span class="bg-[#CCFF00] px-4 inline-block">ACTIVITY</span>
+        </h2>
+        <span class="font-black uppercase tracking-widest text-sm">FIELD DISPATCH</span>
+    </div>
+
+    {{-- Main Comic Container --}}
+    <div class="border-4 border-black bg-white shadow-[12px_12px_0px_0px_rgba(0,0,0,1)]">
+
+        {{-- Snake Panel --}}
+        <div
+            class="relative border-b-4 border-black bg-[#f0f4e8] overflow-hidden min-h-[180px] flex items-center justify-center">
+            <div class="absolute inset-0 pointer-events-none opacity-40"
+                style="background-image: radial-gradient(circle, #bbd46a 1px, transparent 1px); background-size: 14px 14px;">
+            </div>
+
+            <span class="absolute top-2 left-3 font-black text-black text-xs uppercase tracking-widest z-10">
+                [ NURHASAN12 · GITHUB CONTRIBUTIONS ]
+            </span>
+
+            <img src="https://raw.githubusercontent.com/Nurhasan12/Nurhasan12/output/snake.svg"
+                alt="GitHub Contribution Snake - Nurhasan12" class="w-full block"
+                onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+            <div
+                class="hidden w-full h-40 items-center justify-center text-red-600 font-black text-sm uppercase tracking-wider">
+                ⚠️ Snake lagi istirahat... coba refresh!
+            </div>
+        </div>
+
+        {{-- Speech Bubble Panels --}}
+        {{-- <div class="grid grid-cols-1 lg:grid-cols-3 divide-y-4 lg:divide-y-0 lg:divide-x-4 divide-black">
+
+
+        </div>end grid --}}
+
+        {{-- Bottom Banner --}}
+        {{-- <div
+            class="bg-black text-[#CCFF00] font-black uppercase tracking-[0.3em] text-center py-2 text-xs border-t-4 border-[#CCFF00]">
+            ★ POWERED BY GITHUB CONTRIBUTIONS · NURHASAN12 ★
+        </div> --}}
+
+    </div>{{-- end main container --}}
 </section>

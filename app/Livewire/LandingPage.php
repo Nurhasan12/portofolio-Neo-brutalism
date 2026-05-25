@@ -2,12 +2,24 @@
 
 namespace App\Livewire;
 
-use Livewire\Component;
+use App\Actions\StoreContactMessage;
 use App\Models\Project;
 use App\Models\CertificatesModel;;
+use Illuminate\Validation\ValidationException;
+use Livewire\Component;
 
 class LandingPage extends Component
 {
+    public string $name = '';
+
+    public string $contact = '';
+
+    public string $subject = '';
+
+    public string $message = '';
+
+    public string $contactSuccess = '';
+
     public function render()
     {
         $projects = Project::latest()->take(6)->get();
@@ -23,6 +35,27 @@ class LandingPage extends Component
 
         return view('livewire.main.index', compact('projects', 'totalProjects', 'websiteMobileProjects', 'aiProjects', 'otherProjects', 'certificates'))->layout('layouts.main');
         
+    }
+
+    public function submitContact(StoreContactMessage $storeContactMessage): void
+    {
+        $validated = $this->validate([
+            'name' => ['required', 'string', 'max:255'],
+            'contact' => ['required', 'string', 'max:255', 'regex:/^([a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}|\+?\d[\d\s().-]{7,}\d)$/'],
+            'subject' => ['nullable', 'string', 'max:255'],
+            'message' => ['required', 'string', 'min:10', 'max:5000'],
+        ]);
+
+        $storeContactMessage->handle($validated, request()->ip(), request()->userAgent());
+
+        $this->reset(['name', 'contact', 'subject', 'message']);
+        $this->contactSuccess = 'Message sent. I will reply as soon as possible via email or WhatsApp.';
+
+        $this->dispatch('portfolio-swal',
+            title: 'Message Sent',
+            text: 'Your inquiry has been saved and a response will follow soon.',
+            icon: 'success'
+        );
     }
 
     public function refreshProjects()

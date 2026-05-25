@@ -20,7 +20,8 @@
                 <h2 class="font-headline-xl uppercase italic leading-none mb-6">INITIATE <br /> TRANSMISSION
                 </h2>
                 <p class="font-body-lg mb-8 max-w-sm">Got a mission for the Architect? Submit your dossier
-                    below. All inquiries are encrypted and handled with tactical precision.</p>
+                    below. Every submission is saved to the admin inbox and triggers a notification.
+                </p>
             </div>
             <div class="space-y-4 font-label-bold uppercase">
                 <p class="flex items-center gap-4"><span
@@ -37,25 +38,54 @@
             </div>
         </div>
         <div class="bg-white p-12">
-            <form class="space-y-6">
+            @if ($contactSuccess)
+                <div class="mb-6 border-4 border-black bg-primary-container px-4 py-3 font-black uppercase text-sm">
+                    {{ $contactSuccess }}
+                </div>
+            @endif
+
+            <form class="space-y-6" method="POST" action="{{ route('contact.store') }}"
+                wire:submit.prevent="submitContact">
+                @csrf
                 <div>
                     <label class="block font-label-bold uppercase mb-2">OPERATIVE NAME</label>
                     <input
                         class="w-full border-4 border-black p-4 focus:ring-0 focus:border-primary-container outline-none font-body-md"
-                        placeholder="YOUR NAME" type="text" />
+                        name="name" wire:model.defer="name" value="{{ old('name') }}" placeholder="YOUR NAME"
+                        type="text" required />
+                    @error('name')
+                        <p class="text-red-600 text-xs font-bold mt-1">{{ $message }}</p>
+                    @enderror
                 </div>
                 <div>
-                    <label class="block font-label-bold uppercase mb-2">MISSION FREQUENCY (EMAIL)</label>
+                    <label class="block font-label-bold uppercase mb-2">MISSION FREQUENCY (EMAIL / WA)</label>
                     <input
                         class="w-full border-4 border-black p-4 focus:ring-0 focus:border-primary-container outline-none font-body-md"
-                        placeholder="YOUR@EMAIL.COM" type="email" />
+                        name="contact" wire:model.defer="contact" value="{{ old('contact') }}"
+                        placeholder="YOUR@EMAIL.COM / 08XXXXXXXXXX" type="text" required />
+                    @error('contact')
+                        <p class="text-red-600 text-xs font-bold mt-1">{{ $message }}</p>
+                    @enderror
+                </div>
+                <div>
+                    <label class="block font-label-bold uppercase mb-2">SUBJECT BRIEF</label>
+                    <input
+                        class="w-full border-4 border-black p-4 focus:ring-0 focus:border-primary-container outline-none font-body-md"
+                        name="subject" wire:model.defer="subject" value="{{ old('subject') }}"
+                        placeholder="PROJECT INQUIRY" type="text" />
+                    @error('subject')
+                        <p class="text-red-600 text-xs font-bold mt-1">{{ $message }}</p>
+                    @enderror
                 </div>
                 <div>
                     <label class="block font-label-bold uppercase mb-2">DOSSIER DETAILS</label>
                     <textarea class="w-full border-4 border-black p-4 focus:ring-0 focus:border-primary-container outline-none font-body-md"
-                        placeholder="DESCRIBE THE PROJECT..." rows="4"></textarea>
+                        name="message" wire:model.defer="message" placeholder="DESCRIBE THE PROJECT..." rows="4" required>{{ old('message') }}</textarea>
+                    @error('message')
+                        <p class="text-red-600 text-xs font-bold mt-1">{{ $message }}</p>
+                    @enderror
                 </div>
-                <button
+                <button type="submit"
                     class="w-full bg-primary-container text-black font-epilogue font-black uppercase tracking-tighter py-4 border-4 border-black shadow-[6px_6px_0px_0px_rgba(0,0,0,1)] hover:shadow-none hover:translate-x-1 hover:translate-y-1 transition-all text-xl">
                     SEND SIGNAL
                 </button>

@@ -17,12 +17,11 @@
             <div class="flex justify-between items-start mb-4">
                 <span class="bg-black text-white px-2 py-0.5 text-[10px] font-black uppercase">AD ID:
                     QS-001</span>
-                <span class="font-headline-md text-primary">$999+</span>
+                <span class="font-headline-md text-primary"></span>
             </div>
             <h4 class="font-headline-sm uppercase mb-2 font-black italic">THE QUICK STRIKE</h4>
             <p class="font-body-md text-sm uppercase leading-tight mb-4">
-                MVP / SINGLE PAGE OPS. FAST DEPLOY. CLEAN CODE. REACT/TAILWIND. 100% RESPONSIVE. SEO OPT. CALL
-                FOR INTEL.
+                MVP BUILDS. SINGLE-PAGE APPS. FAST DEPLOYMENT. CLEAN CODE. RESPONSIVE DESIGN. SEO-OPTIMIZED.
             </p>
             <div class="border-t-2 border-black/10 pt-2">
                 <span class="text-[10px] font-black text-zinc-400 uppercase">EST. TIMELINE: 7 DAYS</span>
@@ -36,12 +35,12 @@
             <div class="flex justify-between items-start mb-4">
                 <span class="bg-black text-white px-2 py-0.5 text-[10px] font-black uppercase">AD ID:
                     FI-042</span>
-                <span class="font-headline-md text-primary">$2,499+</span>
+                <span class="font-headline-md text-primary"></span>
             </div>
             <h4 class="font-headline-sm uppercase mb-2 font-black italic">THE FULL ISSUE</h4>
             <p class="font-body-md text-sm uppercase leading-tight mb-4">
-                MULTI-PAGE WEB APP. CUSTOM CMS. ANIMATION OVERLOAD. NEXT.JS POWERED. DB INTEGRATION. SCALABLE
-                ARCHITECTURE.
+                CUSTOM-BUILD APPS WITH SCALABLE ARCHITECTURE, SEAMLESS DATABASE INTEGRATION, INTERACTIVE UI/UX, AND
+                MODERN FULL-STACK TECHNOLOGIES.
             </p>
             <div class="border-t-2 border-black/10 pt-2">
                 <span class="text-[10px] font-black text-zinc-400 uppercase">EST. TIMELINE: 21 DAYS</span>
@@ -55,12 +54,12 @@
             <div class="flex justify-between items-start mb-4">
                 <span class="bg-black text-white px-2 py-0.5 text-[10px] font-black uppercase">AD ID:
                     FR-999</span>
-                <span class="font-headline-md text-primary">$4,999+</span>
+                <span class="font-headline-md text-primary"></span>
             </div>
             <h4 class="font-headline-sm uppercase mb-2 font-black italic">THE FRANCHISE</h4>
             <p class="font-body-md text-sm uppercase leading-tight mb-4">
-                FULL DESIGN SYSTEM + APP. BRAND IDENTITY. UI KIT. COMPONENT LIBRARY. PREMIUM SUPPORT. MISSION
-                CRITICAL.
+                DESIGN SYSTEMS. FULL-STACK APPS. BRAND IDENTITY. UI KITS. SCALABLE COMPONENT LIBRARIES. LONG-TERM
+                SUPPORT.
             </p>
             <div class="border-t-2 border-black/10 pt-2">
                 <span class="text-[10px] font-black text-zinc-400 uppercase">EST. TIMELINE: 45 DAYS</span>
@@ -73,7 +72,8 @@
     <div class="flex justify-center -mt-4 relative z-10">
         <div
             class="bg-white border-4 border-black px-6 py-2 shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] font-label-bold uppercase text-xs">
-            MISSING SOMETHING? <a class="text-primary underline" href="#">SUBMIT CUSTOM REQUEST</a>
+            MISSING SOMETHING? <a class="text-primary underline" href="https://wa.me/6285174120380" target="_blank"
+                rel="noopener noreferrer">SUBMIT CUSTOM REQUEST</a>
         </div>
     </div>
 </section>

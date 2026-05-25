@@ -110,8 +110,22 @@ class Certificates extends Component
             $this->is_pinned      = false;
 
             $this->step = 'review';
+
+            $this->dispatch(
+                'portfolio-swal',
+                title: 'Certificate Parsed',
+                text: 'Certificate data extracted successfully. Review the fields before saving.',
+                icon: 'success'
+            );
         } catch (\Exception $e) {
             $this->error = $e->getMessage();
+
+            $this->dispatch(
+                'portfolio-swal',
+                title: 'Extraction Failed',
+                text: $e->getMessage(),
+                icon: 'error'
+            );
         } finally {
             $this->loading = false;
         }
@@ -134,19 +148,34 @@ class Certificates extends Component
 
     public function save()
     {
-        CertificatesModel::create([
-            'name'          => $this->name,
-            'holder_name'   => $this->holder_name,
-            'organizer_name' => $this->organizer_name,
-            'credential_id' => $this->credential_id,
-            'issued_at'     => $this->issued_at,
-            'expired_at'    => $this->expired_at,
-            'file_path'     => $this->file_path,
-            'is_pinned'     => $this->is_pinned,
-        ]);
+        try {
+            CertificatesModel::create([
+                'name'          => $this->name,
+                'holder_name'   => $this->holder_name,
+                'organizer_name' => $this->organizer_name,
+                'credential_id' => $this->credential_id,
+                'issued_at'     => $this->issued_at,
+                'expired_at'    => $this->expired_at,
+                'file_path'     => $this->file_path,
+                'is_pinned'     => $this->is_pinned,
+            ]);
 
-        $this->resetForm();
-        $this->dispatch('certificate-saved');
+            $this->resetForm();
+            $this->dispatch('certificate-saved');
+            $this->dispatch(
+                'portfolio-swal',
+                title: 'Certificate Saved',
+                text: 'Certificate has been stored in the archive.',
+                icon: 'success'
+            );
+        } catch (\Throwable $e) {
+            $this->dispatch(
+                'portfolio-swal',
+                title: 'Save Failed',
+                text: $e->getMessage(),
+                icon: 'error'
+            );
+        }
     }
 
     public function deleteCertificate(int $id): void
@@ -155,6 +184,14 @@ class Certificates extends Component
 
         if (! $cert) {
             $this->error = 'Sertifikat tidak ditemukan.';
+
+                $this->dispatch(
+                    'portfolio-swal',
+                    title: 'Certificate Missing',
+                    text: 'The selected certificate was not found.',
+                    icon: 'error'
+                );
+
             return;
         }
 
@@ -168,8 +205,21 @@ class Certificates extends Component
             // clear any previous error and notify frontend
             $this->error = null;
             $this->dispatch('certificate-deleted');
+            $this->dispatch(
+                'portfolio-swal',
+                title: 'Certificate Deleted',
+                text: 'Certificate removed from the archive.',
+                icon: 'success'
+            );
         } catch (\Exception $e) {
             $this->error = 'Gagal menghapus sertifikat: ' . $e->getMessage();
+
+            $this->dispatch(
+                'portfolio-swal',
+                title: 'Delete Failed',
+                text: $this->error,
+                icon: 'error'
+            );
         }
     }
 
@@ -214,6 +264,14 @@ class Certificates extends Component
 
         if (! $cert) {
             $this->error = 'Sertifikat tidak ditemukan.';
+
+            $this->dispatch(
+                'portfolio-swal',
+                title: 'Certificate Missing',
+                text: 'The selected certificate was not found.',
+                icon: 'error'
+            );
+
             return;
         }
 
@@ -221,6 +279,15 @@ class Certificates extends Component
         $cert->save();
 
         $this->error = null;
+
+        $this->dispatch(
+            'portfolio-swal',
+            title: $cert->is_pinned ? 'Certificate Pinned' : 'Certificate Unpinned',
+            text: $cert->is_pinned
+                ? 'Certificate is now highlighted at the top.'
+                : 'Certificate removed from the highlighted list.',
+            icon: 'success'
+        );
     }
 
     public function render()

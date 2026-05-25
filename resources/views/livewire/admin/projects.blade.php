@@ -88,7 +88,8 @@
                                             class="p-1.5 border-2 border-on-background hover:bg-secondary-fixed transition-all active:translate-y-0.5"><span
                                                 class="material-symbols-outlined text-sm"
                                                 data-icon="edit">edit</span></button>
-                                        <button
+                                        <button type="button"
+                                            onclick="return portfolioConfirmLivewireAction(event, { title: 'Delete Project', text: 'Are you sure you want to delete this project?', confirmText: 'Yes, delete it' }, 'deleteProject', {{ $project->id }})"
                                             class="p-1.5 border-2 border-on-background hover:bg-error hover:text-on-error transition-all active:translate-y-0.5"><span
                                                 class="material-symbols-outlined text-sm"
                                                 data-icon="delete">delete</span></button>

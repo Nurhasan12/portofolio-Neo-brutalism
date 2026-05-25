@@ -2,6 +2,7 @@
 <aside data-sidebar
     class="fixed inset-y-0 left-0 z-50 flex flex-col w-72 max-w-[calc(100vw-3rem)] border-r-4 border-on-background bg-surface shadow-[8px_0px_0px_0px_rgba(0,0,0,1)] transform -translate-x-full transition-transform duration-200 ease-out md:sticky md:top-0 md:z-20 md:h-screen md:w-64 md:max-w-none md:translate-x-0">
     <div class="p-stack-md flex flex-col h-full gap-stack-sm overflow-y-auto">
+        @php($unreadMessages = \App\Models\ContactMessage::where('is_read', false)->count())
         <div class="mb-stack-lg flex items-start justify-between gap-4">
             <div>
                 <span
@@ -44,6 +45,15 @@
                 <span class="material-symbols-outlined">bolt</span>
                 <span class="uppercase tracking-tight">Skills</span>
             </a>
+            <a class="flex items-center gap-3 px-4 py-3 {{ request()->routeIs('admin.messages') ? 'bg-primary-container text-on-primary-container font-bold border-2 border-on-background shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] translate-x-1' : 'text-on-surface-variant hover:text-on-surface hover:bg-secondary-container hover:translate-x-1 hover:shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] border-2 border-transparent hover:border-on-background' }} group"
+                href="{{ route('admin.messages') }}" wire:navigate data-sidebar-close data-route-order="5">
+                <span class="material-symbols-outlined">mail</span>
+                <span class="uppercase tracking-tight">Messages</span>
+                @if ($unreadMessages > 0)
+                    <span
+                        class="ml-auto px-2 py-0.5 bg-error text-on-error text-[10px] font-black border-2 border-on-background">{{ $unreadMessages }}</span>
+                @endif
+            </a>
         </nav>
         <div class="mt-auto p-4 border-4 border-on-background bg-secondary-container comic-shadow-sm">
             <div class="flex items-center gap-3 mb-3">
@@ -52,7 +62,7 @@
                         src="https://lh3.googleusercontent.com/aida-public/AB6AXuDXF7-6YsBdPf86nqqN0aJ3TDoyzemTLIdBJymEepru4WRlhSP4eF64AY6YAE5GEDSEZdzi7Anrx5R-L6qaNhLhIMiSRJ6gMcLW_Uiuk5QXvCcJA1HMJZSSZyNLwRHtNfS_nU0AeZ3YIgRihc9Y-UlLeIdWf40lGLZn_bCLZojZLVXo5eOENb-KSSGugDduBGyRbdZelNk8UkDQW_pFKDVdgPj4OstYR5r0jc1ORnucXbSfpx709kjV0gVD7RVsxDpJEUjURQ68t3vr" />
                 </div>
                 <div>
-                    <p class="font-bold text-xs uppercase">{{ auth()->user()->name ?? 'Admin User' }}</p>
+                    <p class="font-bold text-xs uppercase">{{ auth()->user()?->name ?? 'Admin User' }}</p>
                     <p class="text-[10px] opacity-70">Super User</p>
                 </div>
             </div>

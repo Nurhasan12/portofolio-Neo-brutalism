@@ -310,8 +310,8 @@
                                 </button>
 
                                 {{-- Delete --}}
-                                <button onclick="if(!confirm('Hapus sertifikat ini?')) return false;"
-                                    wire:click="deleteCertificate({{ $cert->id }})"
+                                <button type="button"
+                                    onclick="return portfolioConfirmLivewireAction(event, { title: 'Delete Certificate', text: 'Hapus sertifikat ini dari arsip?', confirmText: 'Yes, delete it' }, 'deleteCertificate', {{ $cert->id }})"
                                     class="material-symbols-outlined text-sm text-on-tertiary-container opacity-0 group-hover:opacity-100 hover:text-red-600 transition-all shrink-0">
                                     delete
                                 </button>

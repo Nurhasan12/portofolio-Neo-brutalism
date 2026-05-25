@@ -12,9 +12,90 @@
         rel="stylesheet" />
     <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
         rel="stylesheet" />
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 
     @vite(['resources/css/app.css', 'resources/js/app.js'])
     @livewireStyles
+
+    <style>
+        .portfolio-swal-popup {
+            position: relative !important;
+            overflow: hidden !important;
+            border: 4px solid #000000 !important;
+            border-radius: 0 !important;
+            box-shadow: 18px 18px 0px 0px rgba(0, 0, 0, 1) !important;
+            background:
+                radial-gradient(circle at top right, rgba(204, 255, 0, 0.2), transparent 34%),
+                linear-gradient(135deg, rgba(255, 255, 255, 0.98), rgba(240, 237, 237, 0.96)) !important;
+            padding: 1.5rem 1.5rem 1.35rem !important;
+        }
+
+        .portfolio-swal-popup::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background-image: linear-gradient(rgba(28, 27, 27, 0.02) 1px, transparent 1px), linear-gradient(90deg, rgba(28, 27, 27, 0.02) 1px, transparent 1px);
+            background-size: 18px 18px;
+            pointer-events: none;
+            opacity: 0.65;
+        }
+
+        .portfolio-swal-title {
+            font-family: 'Epilogue', sans-serif !important;
+            font-weight: 900 !important;
+            text-transform: uppercase !important;
+            letter-spacing: -0.04em !important;
+            color: #1c1b1b !important;
+        }
+
+        .portfolio-swal-html {
+            font-family: 'Inter', sans-serif !important;
+            color: #444933 !important;
+            text-transform: uppercase !important;
+            font-weight: 700 !important;
+            letter-spacing: 0.08em !important;
+            font-size: 0.8rem !important;
+            line-height: 1.6 !important;
+            margin-top: 0.75rem !important;
+        }
+
+        .portfolio-swal-confirm {
+            border: 3px solid #000000 !important;
+            border-radius: 0 !important;
+            background: #ccff00 !important;
+            color: #000000 !important;
+            font-family: 'Inter', sans-serif !important;
+            font-weight: 900 !important;
+            text-transform: uppercase !important;
+            letter-spacing: 0.12em !important;
+            box-shadow: 6px 6px 0px 0px rgba(0, 0, 0, 1) !important;
+        }
+
+        .portfolio-swal-icon {
+            border: 3px solid #000000 !important;
+            border-radius: 18px !important;
+            box-shadow: 4px 4px 0px 0px rgba(0, 0, 0, 1) !important;
+            background: linear-gradient(135deg, #ccff00, #f6f3f2) !important;
+            margin: 0.5rem auto 0 !important;
+        }
+
+        .portfolio-swal-symbol {
+            font-size: 2.35rem !important;
+            line-height: 1 !important;
+            color: #1c1b1b !important;
+            font-variation-settings: 'FILL' 1;
+        }
+
+        .portfolio-swal-actions {
+            gap: 0.75rem !important;
+            margin-top: 1rem !important;
+        }
+
+        .portfolio-swal-close {
+            color: #1c1b1b !important;
+            font-size: 1.25rem !important;
+        }
+    </style>
 
     <script id="tailwind-config">
         tailwind.config = {
