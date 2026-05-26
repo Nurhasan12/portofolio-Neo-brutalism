@@ -14,6 +14,7 @@ class Project extends Model
         'deployment_date',
         'status',
         'asset',
+        'documentation',
     ];
 
     protected $casts = [

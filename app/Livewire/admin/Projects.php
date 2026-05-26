@@ -19,6 +19,7 @@ class Projects extends Component
     public $deployment_date = '';
     public $status = '';
     public $tech_stack = [];
+    public $documentation = '';
 
     public $asset;
 
@@ -49,6 +50,7 @@ class Projects extends Component
             'tech_stack' => 'nullable|array',
             'deployment_date' => 'nullable|date',
             'status' => 'nullable|string|max:255',
+            'documentation' => 'nullable|string',
 
             'asset' => 'nullable|image|max:2048',
         ];
@@ -73,6 +75,7 @@ class Projects extends Component
                 'deployment_date' => $this->deployment_date,
                 'status' => $this->status,
                 'asset' => $path,
+                'documentation' => $this->documentation,
             ]);
 
             $this->dispatch('project-created');
@@ -136,6 +139,7 @@ class Projects extends Component
         $this->tech_stack = [];
         $this->status = '';
         $this->asset = null;
+        $this->documentation = '';
     }
 
     public function openModal()

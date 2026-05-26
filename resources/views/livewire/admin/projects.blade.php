@@ -247,41 +247,60 @@
                     @enderror
                 </div>
 
-                <!-- Upload + Status -->
-                <div class="grid grid-cols-3 gap-4">
+                <!-- Upload + dokumentasi + Status  -->
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 items-stretch">
+                    <!-- Sisi Kiri: Upload & Documentation -->
+                    <div class="flex flex-col gap-4">
+                        <!-- Upload -->
+                        <div class="flex-1 flex flex-col space-y-1">
+                            <label class="text-xs font-bold uppercase">Visual Asset</label>
+                            <label
+                                class="flex-1 min-h-[100px] border-2 border-dashed border-on-background p-3 text-center hover:bg-surface-container-high cursor-pointer transition-colors flex flex-col items-center justify-center gap-1">
+                                <input type="file" wire:model="asset" class="hidden">
+                                <span class="material-symbols-outlined text-xl"
+                                    data-icon="cloud_upload">cloud_upload</span>
+                                <p class="text-[10px] font-bold">CLICK TO UPLOAD</p>
+                                @if ($asset)
+                                    <p class="text-[10px] break-all text-on-surface-variant mt-1">
+                                        {{ $asset->getClientOriginalName() }}
+                                    </p>
+                                @endif
+                            </label>
+                            @error('asset')
+                                <p class="text-red-500 text-xs font-bold">{{ $message }}</p>
+                            @enderror
+                        </div>
 
-                    <!-- Upload -->
-                    <div class="col-span-2 space-y-1">
-                        <label class="text-xs font-bold uppercase">Visual Asset</label>
-                        <label
-                            class="border-2 border-dashed border-on-background p-3 text-center hover:bg-surface-container-high cursor-pointer transition-colors flex flex-col items-center justify-center gap-1 h-[120px]">
-                            <input type="file" wire:model="asset" class="hidden">
-                            <span class="material-symbols-outlined text-xl"
-                                data-icon="cloud_upload">cloud_upload</span>
-                            <p class="text-[10px] font-bold">CLICK TO UPLOAD</p>
-                            @if ($asset)
-                                <p class="text-[10px] break-all text-on-surface-variant">
-                                    {{ $asset->getClientOriginalName() }}</p>
-                            @endif
-                        </label>
-                        @error('asset')
-                            <p class="text-red-500 text-xs font-bold">{{ $message }}</p>
-                        @enderror
+                        <!-- Documentation Input -->
+                        <div class="flex-1 flex flex-col space-y-1">
+                            <label class="text-xs font-bold uppercase">Documentation Link / Note</label>
+                            <div
+                                class="flex-1 min-h-[44px] flex items-center border-2 border-on-background bg-transparent px-3">
+                                <span
+                                    class="material-symbols-outlined text-sm text-on-surface-variant mr-2">link</span>
+                                <input type="text" wire:model="documentation"
+                                    class="w-full border-0 bg-transparent text-xs outline-none focus:ring-0 p-0"
+                                    placeholder="Enter documentation URL or note">
+                            </div>
+                            @error('documentation')
+                                <p class="text-red-500 text-xs font-bold">{{ $message }}</p>
+                            @enderror
+                        </div>
                     </div>
 
-                    <!-- Status -->
-                    <div class="col-span-1 space-y-1">
+                    <!-- Sisi Kanan: Status -->
+                    <div class="flex flex-col space-y-1">
                         <label class="text-xs font-bold uppercase">Status</label>
                         <div
-                            class="flex flex-col border-2 border-on-background divide-y-2 divide-on-background h-[120px]">
+                            class="flex flex-col border-2 border-on-background divide-y-2 divide-on-background h-full justify-between">
                             @foreach ([
         'active' => ['icon' => 'play_arrow', 'label' => 'Active'],
         'pending' => ['icon' => 'schedule', 'label' => 'Pending'],
         'done' => ['icon' => 'check_circle', 'label' => 'Done'],
     ] as $value => $opt)
                                 <label
-                                    class="flex items-center gap-1.5 px-2 flex-1 cursor-pointer transition-colors
-                has-[:checked]:bg-on-background has-[:checked]:text-surface hover:bg-surface-container-high">
+                                    class="flex items-center gap-1.5 px-3 flex-1 min-h-[48px] cursor-pointer transition-colors
+                    has-[:checked]:bg-on-background has-[:checked]:text-surface hover:bg-surface-container-high">
                                     <input type="radio" wire:model="status" name="status"
                                         value="{{ $value }}" class="hidden">
                                     <span class="material-symbols-outlined text-sm">{{ $opt['icon'] }}</span>
@@ -293,7 +312,6 @@
                             <p class="text-red-500 text-xs font-bold">{{ $message }}</p>
                         @enderror
                     </div>
-
                 </div>
 
 
