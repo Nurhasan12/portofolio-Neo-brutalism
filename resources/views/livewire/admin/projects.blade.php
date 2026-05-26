@@ -176,9 +176,20 @@
                             Sector
                         </label>
 
-                        <input wire:model="sector" type="text"
-                            placeholder="e.g. Website, Mobile App, Artificial Intelligence, etc."
-                            class="w-full p-2.5 border-2 border-on-background focus:bg-primary-container/10 text-xs md:text-sm">
+                        <select wire:model.live="sector"
+                            class="w-full p-2.5 border-2 border-on-background text-xs md:text-sm bg-surface">
+
+                            <option value="">Select Sector</option>
+                            <option value="Website">Website</option>
+                            <option value="Mobile App">Mobile App</option>
+                            <option value="AI Applications">AI Applications</option>
+                            <option value="Other">Other</option>
+                        </select>
+
+                        @if ($sector === 'Other')
+                            <input wire:model="custom_sector" type="text" placeholder="Enter custom sector..."
+                                class="w-full p-2.5 border-2 border-on-background focus:bg-primary-container/10 text-xs md:text-sm mt-2">
+                        @endif
 
                         @error('sector')
                             <p class="text-red-500 text-xs font-bold">

@@ -24,9 +24,9 @@ class LandingPage extends Component
     {
         $projects = Project::latest()->take(6)->get();
         $totalProjects = Project::count();
-        $websiteMobileProjects = Project::whereIn('sector', ['website', 'mobile'])->count();
-        $aiProjects = Project::where('sector', 'Artificial Intelligence')->count();
-        $otherProjects = Project::whereNotIn('sector', ['website', 'mobile', 'Artificial Intelligence'])->count();
+        $websiteMobileProjects = Project::whereIn('sector', ['Website', 'Mobile App'])->count();
+        $aiProjects = Project::where('sector', 'AI Applications')->count();
+        $otherProjects = Project::whereNotIn('sector', ['Website', 'Mobile App', 'AI Applications'])->count();
 
         $certificates = CertificatesModel::where('is_pinned', true)
             ->latest()
