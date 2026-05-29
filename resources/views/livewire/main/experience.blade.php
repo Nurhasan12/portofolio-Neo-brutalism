@@ -1,25 +1,29 @@
-<section class="reveal mb-10 relative active" id="experience">
+<section class="reveal mb-10 relative" id="experience">
     <div class="absolute inset-0 halftone opacity-5 pointer-events-none"></div>
-    <div class="relative z-10 mb-12">
-        <div class="flex flex-col md:flex-row md:items-end justify-between border-b-8 border-black pb-6">
-            <div class="flex items-center gap-4">
+    <div class="relative z-10 mb-12" data-reveal style="--reveal-delay: 0ms;">
+        <div class="flex flex-row items-center justify-between border-b-8 border-black pb-6 gap-2">
+            <div class="flex items-center gap-2">
                 <div
-                    class="bg-black text-primary-container p-4 transform -rotate-12 shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]">
-                    <span class="material-symbols-outlined text-4xl font-black">military_tech</span>
+                    class="bg-black text-primary-container p-2 transform -rotate-12 shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] md:shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] shrink-0">
+                    <span class="material-symbols-outlined text-xs md:text-xl font-black">military_tech</span>
                 </div>
-                <h2 class="font-headline-lg text-black uppercase italic font-black text-6xl tracking-tighter">
-                    EXPERIENCE <span class="bg-primary-container px-4 text-black not-italic">RECORD</span></h2>
+                <h2
+                    class="font-headline-lg text-black uppercase italic font-black text-base sm:text-5xl md:text-6xl tracking-tighter whitespace-nowrap">
+                    EXPERIENCE <span class="bg-primary-container px-1 sm:px-4 text-black not-italic">RECORD</span>
+                </h2>
             </div>
-            <div class="mt-4 md:mt-0 flex items-center gap-4">
-                <div
-                    class="bg-white border-4 border-black px-4 py-2 font-black uppercase italic shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]">
-                    MISSION LOGS: VERIFIED</div>
+
+            <div
+                class="bg-white border-2 sm:border-4 border-black px-2 py-1 sm:px-4 sm:py-2 text-[9px] sm:text-base font-black uppercase italic shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] sm:shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] shrink-0 whitespace-nowrap">
+                MISSION LOGS: VERIFIED
             </div>
         </div>
     </div>
-    <div class="flex overflow-x-auto gap-6 pb-6 snap-x hide-scrollbar scroll-smooth">
+    <div class="flex overflow-x-auto gap-4 md:gap-6 pb-6 snap-x hide-scrollbar scroll-smooth" data-reveal
+        style="--reveal-delay: 120ms;">
         <!-- Card: PT. Nihon Seiki Indonesia -->
-        <div class="flex-none w-[300px] md:w-[420px] snap-center">
+        <div class="flex-none w-[270px] sm:w-[290px] md:w-[420px] snap-center" data-reveal
+            style="--reveal-delay: 180ms;">
             <div
                 class="group bg-white border-4 md:border-5 border-black p-4 md:p-6 shadow-[8px_8px_0px_0px_rgba(0,0,0,1)] hover:-translate-y-1 hover:-translate-x-1 hover:shadow-[12px_12px_0px_0px_rgba(0,0,0,1)] transition-all duration-300 relative overflow-hidden h-full flex flex-col">
                 <div class="absolute top-0 right-0 w-24 h-24 halftone opacity-10 pointer-events-none"></div>

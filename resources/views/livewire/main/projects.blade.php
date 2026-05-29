@@ -1,24 +1,40 @@
-<section class="reveal mb-10 relative active" id="projects">
+<section class="reveal mb-10 relative" id="projects">
     <div class="absolute inset-0 halftone opacity-10 pointer-events-none"></div>
 
     <!-- Header Section (Lebih Rapat) -->
-    <div class="border-b-4 border-black mb-10 pb-3 relative z-10">
-        <h2 class="font-headline-lg text-black uppercase italic font-black text-4xl md:text-5xl tracking-tighter">
-            LATEST <span class="bg-primary-container px-3 text-black not-italic">PROJECTS</span>
+    <div class="border-b-4 border-black mb-6 md:mb-10 pb-3 relative z-10" data-reveal style="--reveal-delay: 0ms;">
+        <!-- JUDUL -->
+        <h2
+            class="font-headline-lg text-black uppercase italic font-black text-2xl sm:text-4xl md:text-5xl tracking-tighter">
+            LATEST <span class="bg-primary-container px-2 sm:px-3 text-black not-italic">PROJECTS</span>
         </h2>
-        <div class="flex justify-between items-center mt-1.5">
-            <span class="text-[10px] font-black uppercase tracking-[0.2em] text-zinc-600">CITY EDITION • VOL. 88 • NO.
-                402</span>
-            <span class="text-[10px] font-black uppercase tracking-wider text-zinc-600">SCROLL FOR INTEL ———&gt;</span>
+
+        <!-- SUB-HEADER: Tetap flex-row dari mobile sampai desktop -->
+        <div
+            class="flex justify-between items-center mt-2 gap-2 text-[9px] sm:text-[10px] font-black uppercase text-zinc-600">
+
+            <!-- SISI KIRI: Di HP dipersingkat, di desktop full -->
+            <span class="tracking-[0.1em] sm:tracking-[0.2em] shrink-0">
+                <span class="sm:hidden">CITY ED. • VOL. 88</span>
+                <span class="hidden sm:inline">CITY EDITION • VOL. 88 • NO. 402</span>
+            </span>
+
+            <!-- SISI KANAN: Di HP panah pendek, di desktop panah panjang -->
+            <span class="tracking-wider shrink-0 text-right">
+                <span class="sm:hidden">SCROLL →</span>
+                <span class="hidden sm:inline">SCROLL FOR INTEL ———&gt;</span>
+            </span>
+
         </div>
     </div>
 
     <!-- Container Grid/Scroll -->
-    <div class="flex overflow-x-auto snap-x snap-mandatory gap-5 pb-6 hide-scrollbar scroll-smooth">
+    <div class="flex overflow-x-auto snap-x snap-mandatory gap-4 md:gap-5 pb-6 hide-scrollbar scroll-smooth">
 
         <!-- Project 01: Neo-Bank Ops -->
         @foreach ($projects as $project)
-            <div class="flex-none w-[290px] md:w-[360px] snap-start">
+            <div class="flex-none w-[260px] sm:w-[280px] md:w-[360px] snap-start" data-reveal
+                style="--reveal-delay: {{ $loop->index * 80 }}ms;">
                 <div class="border-4 border-black bg-white shadow-[8px_8px_0px_0px_rgba(0,0,0,1)] flex flex-col h-full">
                     <!-- Top Badge Bar -->
                     <div class="relative bg-white border-b-4 border-black p-3 overflow-hidden">
@@ -35,14 +51,15 @@
                         </div>
                     </div>
                     <!-- Image Area (Scaled Down) -->
-                    <div class="h-40 md:h-44 border-b-4 border-black relative">
+                    <div class="h-36 md:h-44 border-b-4 border-black relative">
                         <img src="{{ $project->asset ? asset('storage/' . $project->asset) : 'https://lh3.googleusercontent.com/aida-public/AB6AXuANFbz66hdekBMn7NaK_Kpio5wnYY4LJmYn66OzOVBuNHhKnc4YE8BTKwtkXyBI43crI7W-fO3zxEH1Jr3fVncf5_5f6mwE_06X4vrl7iXHXhJ3rGFZU5kQhlGrAUxp4IDklB_sMKjp79lht5fjsWPIE-CF6jkv6fw4_ViGU4xOcndAdFlTziz7nU6D8wa2QlDQzXlhS-lEOyHkMBHSAfSEzGa58nNeh1TmFndmAYiMW92WWLU81tsVSENz0ZS73SRd-d1e7K0taLIm' }}"
                             alt="{{ $project->title ?? 'Project Image' }}"
                             class="w-full h-full object-cover grayscale contrast-125">
                     </div>
                     <!-- Content Area (More Compact) -->
-                    <div class="p-5 flex-grow flex flex-col">
-                        <h3 class="text-xl font-black uppercase mb-2 leading-none text-black">{{ $project->title }}</h3>
+                    <div class="p-4 md:p-5 flex-grow flex flex-col">
+                        <h3 class="text-lg sm:text-xl font-black uppercase mb-2 leading-none text-black">
+                            {{ $project->title }}</h3>
                         <p class="text-xs text-zinc-800 font-bold leading-tight flex-grow mb-4">
                             {{ $project->brief }}
                         </p>

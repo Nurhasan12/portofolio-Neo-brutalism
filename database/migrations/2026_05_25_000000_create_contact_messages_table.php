@@ -14,6 +14,7 @@ return new class extends Migration
         Schema::create('contact_messages', function (Blueprint $table) {
             $table->id();
             $table->string('name');
+            $table->string('contact_type')->default('email');
             $table->string('email');
             $table->string('subject')->nullable();
             $table->text('message');

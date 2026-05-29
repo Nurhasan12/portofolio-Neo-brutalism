@@ -1,14 +1,14 @@
 <section class="reveal mb-5" id="certificates">
 
     {{-- HEADER: responsif mobile --}}
-    <div class="flex items-center gap-3 mb-10">
+    <div class="flex items-center gap-3 mb-10" data-reveal style="--reveal-delay: 0ms;">
         <h2 class="cert-section-title font-headline-lg text-black uppercase italic font-black whitespace-nowrap">
             TOP SECRET <span class="bg-primary-container px-2 md:px-4">DOSSIER</span>
         </h2>
         <div class="h-3 md:h-4 bg-black flex-grow"></div>
     </div>
 
-    <div class="cert-grid mt-10 px-2">
+    <div class="cert-grid mt-10 px-2" data-reveal style="--reveal-delay: 100ms;">
         @forelse ($certificates as $index => $cert)
             @php
                 // Desktop rotations
@@ -86,7 +86,7 @@
                 $zBase = [15, 25, 12, 30, 18, 22, 10, 28][$index % 8];
             @endphp
 
-            <div class="cert-slot"
+            <div class="cert-slot" data-reveal
                 style="
                     --rot: {{ $rot }};
                     --rot-mob: {{ $rotMob }};

@@ -1,5 +1,5 @@
 <section id="home" class="grid grid-cols-1 lg:grid-cols-12 gap-8 mb-16">
-    <div class="lg:col-span-8 flex flex-col justify-center">
+    <div class="lg:col-span-8 flex flex-col justify-center" data-reveal style="--reveal-delay: 0ms;">
         <div
             class="inline-block bg-black text-primary-container px-2 py-1 text-xs md:px-4 md:py-2 font-headline-md uppercase mb-3 md:mb-4 w-fit border-2 border-black shadow-[4px_4px_0px_0px_rgba(204,255,0,1)]">
             EXTRA! EXTRA!
@@ -22,7 +22,7 @@
             </div>
         </div>
     </div>
-    <div class="lg:col-span-4 relative">
+    <div class="lg:col-span-4 relative" data-reveal style="--reveal-delay: 120ms;">
         <div
             class="border-4 md:border-8 border-black bg-surface-container shadow-[6px_6px_0px_0px_rgba(0,0,0,1)] md:shadow-[12px_12px_0px_0px_rgba(0,0,0,1)] relative overflow-hidden h-[280px] sm:h-[350px] md:h-[450px] lg:h-[600px] comic-panel-clip">
             <div class="absolute inset-0 halftone"></div>
@@ -53,7 +53,8 @@
         <div class="h-1 bg-black flex-grow"></div>
     </div>
     <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-        <div class="bg-white border-4 border-black p-8 shadow-[8px_8px_0px_0px_rgba(0,0,0,1)] relative">
+        <div class="bg-white border-4 border-black p-8 shadow-[8px_8px_0px_0px_rgba(0,0,0,1)] relative" data-reveal
+            style="--reveal-delay: 0ms;">
             <div class="absolute top-4 right-4 text-primary text-4xl">
                 <span class="material-symbols-outlined" data-weight="fill">verified_user</span>
             </div>
@@ -72,8 +73,8 @@
                         class="text-primary">INDONESIA</span></li>
             </ul>
         </div>
-        <div
-            class="md:col-span-2 bg-white border-4 border-black p-8 shadow-[8px_8px_0px_0px_rgba(0,0,0,1)] relative overflow-hidden">
+        <div class="md:col-span-2 bg-white border-4 border-black p-8 shadow-[8px_8px_0px_0px_rgba(0,0,0,1)] relative overflow-hidden"
+            data-reveal style="--reveal-delay: 120ms;">
             <div class="absolute top-0 right-0 w-32 h-32 opacity-10">
                 <div class="halftone w-full h-full"></div>
             </div>

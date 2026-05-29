@@ -20,6 +20,9 @@ const routeOrder = {
 
 let transitionExitTimer = null;
 let pendingDirection = "down";
+let revealObserver = null;
+let revealDomObserver = null;
+let revealRefreshQueued = false;
 
 const setTransitionDirection = (direction) => {
     const routeTransition = getRouteTransition();
@@ -78,6 +81,72 @@ const hideRouteTransition = () => {
     }, 1200);
 };
 
+const initRevealObserver = () => {
+    const revealElements = document.querySelectorAll(".reveal, [data-reveal]");
+
+    if (!revealElements.length) return;
+
+    if (revealObserver) {
+        revealObserver.disconnect();
+    }
+
+    revealObserver = new IntersectionObserver(
+        (entries) => {
+            for (const entry of entries) {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add("active");
+                } else {
+                    entry.target.classList.remove("active");
+                }
+            }
+        },
+        {
+            root: null,
+            threshold: 0.18,
+            rootMargin: "0px 0px -10% 0px",
+        },
+    );
+
+    revealElements.forEach((element) => {
+        revealObserver.observe(element);
+    });
+};
+
+const scheduleRevealRefresh = () => {
+    if (revealRefreshQueued) return;
+
+    revealRefreshQueued = true;
+
+    window.requestAnimationFrame(() => {
+        revealRefreshQueued = false;
+        initRevealObserver();
+    });
+};
+
+const initRevealDomObserver = () => {
+    const landingPageRoot = document.querySelector(".landing-page-root");
+
+    if (!landingPageRoot) return;
+
+    if (revealDomObserver) {
+        revealDomObserver.disconnect();
+    }
+
+    revealDomObserver = new MutationObserver((mutations) => {
+        for (const mutation of mutations) {
+            if (mutation.type !== "childList") continue;
+
+            scheduleRevealRefresh();
+            break;
+        }
+    });
+
+    revealDomObserver.observe(landingPageRoot, {
+        childList: true,
+        subtree: true,
+    });
+};
+
 document.addEventListener(
     "click",
     (event) => {
@@ -100,6 +169,9 @@ if (getPageShell()) {
     playPageEnterAnimation();
 }
 
+initRevealObserver();
+initRevealDomObserver();
+
 document.addEventListener("livewire:navigating", () => {
     const pageShell = getPageShell();
 
@@ -114,6 +186,8 @@ document.addEventListener("livewire:navigated", () => {
     syncCurrentRoute();
     playPageEnterAnimation();
     hideRouteTransition();
+    initRevealObserver();
+    initRevealDomObserver();
 });
 
 const getSwalIconHtml = (icon) => {

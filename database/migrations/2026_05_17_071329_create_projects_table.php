@@ -21,6 +21,7 @@ return new class extends Migration
             $table->date('deployment_date')->nullable();
             $table->string('status')->nullable();
             $table->string('asset')->nullable();
+            $table->string('documentation')->nullable();
             $table->timestamps();
         });
     }

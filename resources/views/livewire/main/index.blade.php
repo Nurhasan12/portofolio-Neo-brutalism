@@ -1,4 +1,4 @@
-<div class="landing-page-root" wire:poll.5000ms>
+<div class="landing-page-root">
     <!-- HERO SECTION: THE MASTHEAD -->
     @include('livewire.main.profil')
 
