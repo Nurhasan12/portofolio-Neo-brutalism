@@ -133,14 +133,56 @@
                             class="material-symbols-outlined cert-icon {{ $isDark ? 'text-primary-container' : 'text-primary-container bg-black rounded-full' }}">
                             {{ $icon }}
                         </span>
-                        <div class="text-right">
-                            <p class="cert-cred-label font-black uppercase tracking-widest text-zinc-400">CREDENTIAL ID
-                            </p>
-                            <p class="cert-cred-val font-mono font-black {{ $isDark ? 'text-white' : 'text-black' }}">
-                                {{ $cert->credential_id }}
-                            </p>
+                        <div class="text-right flex flex-col items-end gap-1">
+                            <div>
+                                <p class="cert-cred-label font-black uppercase tracking-widest text-zinc-400">CREDENTIAL
+                                    ID
+                                </p>
+                                <p
+                                    class="cert-cred-val font-mono font-black {{ $isDark ? 'text-white' : 'text-black' }}">
+                                    {{ $cert->credential_id }}
+                                </p>
+                            </div>
+
+                            @if ($cert->file_path)
+                                <button type="button"
+                                    onclick="openCertificateModal({{ $cert->id }}, @js($cert->name), @js(Storage::url($cert->file_path)))"
+                                    class="cert-view-btn inline-flex items-center gap-1 border-2 border-black bg-primary-container px-2 py-1 font-black uppercase tracking-widest text-black transition-transform hover:-translate-y-0.5 hover:bg-black hover:text-primary-container">
+                                    <span class="material-symbols-outlined text-[10px]">description</span>
+                                    View Doc
+                                </button>
+                            @else
+                                <span class="font-black uppercase tracking-widest text-[5px] text-zinc-400">No
+                                    doc</span>
+                            @endif
                         </div>
                     </div>
+
+                    @if ($cert->file_path)
+                        <dialog id="certificate-modal-{{ $cert->id }}"
+                            class="cert-dialog p-0 border-4 border-black bg-surface-container-lowest w-[min(92vw,900px)] max-w-none backdrop:bg-black/70">
+                            <div class="cert-dialog-shell">
+                                <div class="cert-dialog-header">
+                                    <div>
+                                        <p class="font-black uppercase tracking-[0.25em] text-[10px] text-zinc-500">
+                                            Certificate Document</p>
+                                        <h4 class="cert-dialog-title font-headline-xl uppercase">{{ $cert->name }}
+                                        </h4>
+                                    </div>
+                                    <button type="button" class="cert-dialog-close"
+                                        onclick="closeCertificateModal({{ $cert->id }})"
+                                        aria-label="Close document preview">
+                                        <span class="material-symbols-outlined">close</span>
+                                    </button>
+                                </div>
+
+                                <div class="cert-dialog-frame-wrap">
+                                    <iframe id="certificate-frame-{{ $cert->id }}" class="cert-dialog-frame"
+                                        title="Certificate document preview" loading="lazy"></iframe>
+                                </div>
+                            </div>
+                        </dialog>
+                    @endif
 
                     <div class="absolute bottom-0 left-0 halftone opacity-10 pointer-events-none"
                         style="width:28px;height:28px;"></div>
@@ -263,6 +305,70 @@
         font-size: 6px;
     }
 
+    .cert-view-btn {
+        font-size: 5px;
+        line-height: 1;
+    }
+
+    .cert-dialog::backdrop {
+        background: rgba(0, 0, 0, 0.72);
+    }
+
+    .cert-dialog-shell {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        padding: 14px;
+    }
+
+    .cert-dialog-header {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 12px;
+    }
+
+    .cert-dialog-title {
+        font-size: clamp(1rem, 2vw, 1.8rem);
+        line-height: 1;
+        margin-top: 4px;
+    }
+
+    .cert-dialog-close {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 34px;
+        height: 34px;
+        border: 2px solid #000;
+        background: #ccff00;
+        color: #000;
+        box-shadow: 3px 3px 0px 0px rgba(0, 0, 0, 1);
+        transition: transform 0.18s ease, background-color 0.18s ease;
+        flex-shrink: 0;
+    }
+
+    .cert-dialog-close:hover {
+        transform: translateY(-1px);
+        background: #000;
+        color: #ccff00;
+    }
+
+    .cert-dialog-frame-wrap {
+        border: 3px solid #000;
+        min-height: min(72vh, 760px);
+        background: #f6f3f2;
+        overflow: hidden;
+    }
+
+    .cert-dialog-frame {
+        width: 100%;
+        height: min(72vh, 760px);
+        border: 0;
+        display: block;
+        background: #fff;
+    }
+
     .cert-badge {
         font-size: 5px;
         padding: 2px 4px;
@@ -320,6 +426,22 @@
             font-size: 5.5px;
         }
 
+        .cert-view-btn {
+            font-size: 4.5px;
+            padding: 3px 6px;
+        }
+
+        .cert-dialog-shell {
+            padding: 10px;
+            gap: 10px;
+        }
+
+        .cert-dialog-frame-wrap,
+        .cert-dialog-frame {
+            min-height: 68vh;
+            height: 68vh;
+        }
+
         .cert-icon {
             font-size: 11px;
         }
@@ -347,3 +469,53 @@
         }
     }
 </style>
+
+<script>
+    window.openCertificateModal = (certificateId, certificateName, certificateUrl) => {
+        const dialog = document.getElementById(`certificate-modal-${certificateId}`);
+        const frame = document.getElementById(`certificate-frame-${certificateId}`);
+
+        if (!dialog || !frame) return;
+
+        frame.src = certificateUrl;
+        frame.title = `${certificateName} document preview`;
+
+        if (typeof dialog.showModal === 'function') {
+            dialog.showModal();
+        } else {
+            dialog.setAttribute('open', 'open');
+        }
+    };
+
+    window.closeCertificateModal = (certificateId) => {
+        const dialog = document.getElementById(`certificate-modal-${certificateId}`);
+        const frame = document.getElementById(`certificate-frame-${certificateId}`);
+
+        if (!dialog || !frame) return;
+
+        frame.src = 'about:blank';
+
+        if (typeof dialog.close === 'function') {
+            dialog.close();
+        } else {
+            dialog.removeAttribute('open');
+        }
+    };
+
+    document.addEventListener('click', (event) => {
+        const dialog = event.target.closest('dialog.cert-dialog');
+
+        if (!dialog) return;
+
+        const rect = dialog.getBoundingClientRect();
+        const clickedInside =
+            rect.top <= event.clientY &&
+            event.clientY <= rect.top + rect.height &&
+            rect.left <= event.clientX &&
+            event.clientX <= rect.left + rect.width;
+
+        if (!clickedInside && typeof dialog.close === 'function') {
+            dialog.close();
+        }
+    });
+</script>

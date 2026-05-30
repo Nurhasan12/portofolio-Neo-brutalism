@@ -2,7 +2,7 @@
 
 namespace App\Livewire\Admin;
 
-use App\Models\CertificatesModel;
+use App\Models\Certificates as CertificatesModel;
 use Livewire\Component;
 use Livewire\WithFileUploads;
 use Illuminate\Support\Facades\Http;

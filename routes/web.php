@@ -10,8 +10,9 @@ use App\Livewire\Admin\Skills;
 use App\Livewire\Admin\Messages;
 use App\Livewire\LandingPage;
 
-Route::view('/d', 'welcome')->name('home');
-Route::livewire('/', LandingPage::class)->name('index');
+// Route::view('/d', 'welcome')->name('home');
+Route::livewire('/', LandingPage::class)->name('home');
+Route::redirect('/index', '/')->name('index');
 Route::post('/contact', [ContactMessageController::class, 'store'])->name('contact.store');
 
 Route::middleware(['auth', 'verified'])->group(function () {
