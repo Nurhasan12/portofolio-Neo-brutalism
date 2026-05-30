@@ -3,8 +3,10 @@
 namespace App\Livewire;
 
 use App\Actions\StoreContactMessage;
+use App\Models\Certificates as CertificatesModel;
+use App\Models\Experience;
 use App\Models\Project;
-use App\Models\CertificatesModel;;
+use App\Models\Skill;
 use Illuminate\Validation\ValidationException;
 use Livewire\Component;
 
@@ -27,13 +29,15 @@ class LandingPage extends Component
         $websiteMobileProjects = Project::whereIn('sector', ['Website', 'Mobile App'])->count();
         $aiProjects = Project::where('sector', 'AI Applications')->count();
         $otherProjects = Project::whereNotIn('sector', ['Website', 'Mobile App', 'AI Applications'])->count();
+        $experiences = Experience::query()->orderByDesc('start_date')->latest('id')->get();
+        $skills = Skill::query()->orderBy('category')->orderBy('name')->get();
 
         $certificates = CertificatesModel::where('is_pinned', true)
             ->latest()
             ->take(15)
             ->get();
 
-        return view('livewire.main.index', compact('projects', 'totalProjects', 'websiteMobileProjects', 'aiProjects', 'otherProjects', 'certificates'))->layout('layouts.main');
+        return view('livewire.main.index', compact('projects', 'totalProjects', 'websiteMobileProjects', 'aiProjects', 'otherProjects', 'certificates', 'experiences', 'skills'))->layout('layouts.main');
         
     }
 

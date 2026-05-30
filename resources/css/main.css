@@ -73,7 +73,6 @@
 .skill-marquee__track {
     display: flex;
     width: max-content;
-    gap: 0.75rem;
     animation: skill-marquee 28s linear infinite;
 }
 
