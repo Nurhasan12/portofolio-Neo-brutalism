@@ -6,6 +6,7 @@ use App\Actions\StoreContactMessage;
 use App\Models\Certificates as CertificatesModel;
 use App\Models\Experience;
 use App\Models\Project;
+use App\Models\Resume;
 use App\Models\Skill;
 use Illuminate\Validation\ValidationException;
 use Livewire\Component;
@@ -37,7 +38,9 @@ class LandingPage extends Component
             ->take(15)
             ->get();
 
-        return view('livewire.main.index', compact('projects', 'totalProjects', 'websiteMobileProjects', 'aiProjects', 'otherProjects', 'certificates', 'experiences', 'skills'))->layout('layouts.main');
+        $resume = Resume::first();
+
+        return view('livewire.main.index', compact('projects', 'totalProjects', 'websiteMobileProjects', 'aiProjects', 'otherProjects', 'certificates', 'experiences', 'skills', 'resume'))->layout('layouts.main');
         
     }
 

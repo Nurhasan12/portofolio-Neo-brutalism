@@ -1,4 +1,7 @@
 <div>
+    @php
+        $isGuest = !auth()->check();
+    @endphp
     <x-guest-banner />
     <div class="p-gutter space-y-stack-lg pb-margin-page">
         <section class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-gutter">
@@ -19,20 +22,109 @@
                     class="font-headline-lg text-headline-lg font-black">{{ \App\Models\CertificatesModel::count() }}</span>
                 <div class="h-1 bg-on-background w-2/3 mt-2"></div>
             </div>
-            @auth
-                <div
-                    class="bg-surface border-4 border-on-background p-stack-md comic-shadow flex flex-col gap-2 relative overflow-hidden group">
-                    <span class="font-label-bold text-label-bold uppercase text-on-surface-variant">Total Messages</span>
-                    <span class="font-headline-lg text-headline-lg font-black">{{ $totalMessages }}</span>
-                    <div class="h-1 bg-on-background w-full mt-2"></div>
+            <div
+                class="bg-surface border-4 border-on-background p-stack-md comic-shadow flex flex-col gap-2 relative overflow-hidden group {{ $isGuest ? 'opacity-70' : '' }}">
+                <span class="font-label-bold text-label-bold uppercase text-on-surface-variant">Total Messages</span>
+                <span class="font-headline-lg text-headline-lg font-black">
+                    {{ $isGuest ? '—' : $totalMessages }}
+                </span>
+                <div class="h-1 bg-on-background w-full mt-2"></div>
+            </div>
+            <div
+                class="bg-surface border-4 border-on-background p-stack-md comic-shadow flex flex-col gap-2 relative overflow-hidden group {{ $isGuest ? 'opacity-70' : '' }}">
+                <span class="font-label-bold text-label-bold uppercase text-on-surface-variant">Unread Messages</span>
+                <span class="font-headline-lg text-headline-lg font-black text-primary">
+                    {{ $isGuest ? '—' : $unreadMessages }}
+                </span>
+                <div class="h-1 bg-primary w-3/4 mt-2"></div>
+            </div>
+        </section>
+
+
+        <section class="grid grid-cols-1 md:grid-cols-2 gap-gutter mt-gutter">
+            <div class="bg-surface border-4 border-on-background comic-shadow p-stack-md">
+                <div class="flex items-center justify-between gap-3 mb-3">
+                    <div class="flex items-center gap-2">
+                        <span class="material-symbols-outlined">description</span>
+                        <h3 class="font-headline-md text-body-lg font-black uppercase">Resume Indonesia</h3>
+                    </div>
+                    <span
+                        class="text-[10px] font-black uppercase px-2 py-1 border-2 border-on-background {{ $resume?->resume_id_path ? 'bg-primary-container' : 'bg-secondary-container' }}">
+                        {{ $resume?->resume_id_path ? 'Uploaded' : 'Empty' }}
+                    </span>
                 </div>
-                <div
-                    class="bg-surface border-4 border-on-background p-stack-md comic-shadow flex flex-col gap-2 relative overflow-hidden group">
-                    <span class="font-label-bold text-label-bold uppercase text-on-surface-variant">Unread Messages</span>
-                    <span class="font-headline-lg text-headline-lg font-black text-primary">{{ $unreadMessages }}</span>
-                    <div class="h-1 bg-primary w-3/4 mt-2"></div>
+                <div class="space-y-3">
+                    <input type="file" wire:model="resume_id_file" accept=".pdf"
+                        @if ($isGuest) disabled @endif
+                        class="w-full bg-surface border-2 border-on-background px-3 py-2 text-xs font-bold {{ $isGuest ? 'opacity-60 cursor-not-allowed' : '' }}" />
+                    @if ($resume?->resume_id_path)
+                        <div class="flex flex-wrap gap-2 text-[10px] font-black uppercase">
+                            <a href="{{ asset('storage/' . $resume->resume_id_path) }}" target="_blank" rel="noreferrer"
+                                class="px-2 py-1 border-2 border-on-background bg-secondary-container">
+                                View Resume
+                            </a>
+                            <a href="{{ asset('storage/' . $resume->resume_id_path) }}" download
+                                class="px-2 py-1 border-2 border-on-background bg-on-background text-surface">
+                                Download
+                            </a>
+                        </div>
+                    @endif
+                    <div class="flex gap-2">
+                        <button type="button" wire:click="saveResumeId"
+                            class="flex-1 py-2 bg-primary-container border-2 border-on-background font-black uppercase text-xs shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] hover:translate-x-0.5 hover:translate-y-0.5 hover:shadow-none transition-all {{ $isGuest ? 'opacity-60 cursor-not-allowed' : '' }}"
+                            @if ($isGuest) disabled aria-disabled="true" @endif>
+                            {{ $resume?->resume_id_path ? 'Update Resume' : 'Upload Resume' }}
+                        </button>
+                        <button type="button" wire:click="deleteResumeId"
+                            class="px-3 py-2 border-2 border-on-background font-black uppercase text-xs hover:bg-error hover:text-on-error transition-all {{ $isGuest ? 'opacity-60 cursor-not-allowed' : '' }}"
+                            @if ($isGuest) disabled aria-disabled="true" @endif>
+                            Delete
+                        </button>
+                    </div>
                 </div>
-            @endauth
+            </div>
+
+            <div class="bg-surface border-4 border-on-background comic-shadow p-stack-md">
+                <div class="flex items-center justify-between gap-3 mb-3">
+                    <div class="flex items-center gap-2">
+                        <span class="material-symbols-outlined">language</span>
+                        <h3 class="font-headline-md text-body-lg font-black uppercase">Resume English</h3>
+                    </div>
+                    <span
+                        class="text-[10px] font-black uppercase px-2 py-1 border-2 border-on-background {{ $resume?->resume_en_path ? 'bg-primary-container' : 'bg-secondary-container' }}">
+                        {{ $resume?->resume_en_path ? 'Uploaded' : 'Empty' }}
+                    </span>
+                </div>
+                <div class="space-y-3">
+                    <input type="file" wire:model="resume_en_file" accept=".pdf"
+                        @if ($isGuest) disabled @endif
+                        class="w-full bg-surface border-2 border-on-background px-3 py-2 text-xs font-bold {{ $isGuest ? 'opacity-60 cursor-not-allowed' : '' }}" />
+                    @if ($resume?->resume_en_path)
+                        <div class="flex flex-wrap gap-2 text-[10px] font-black uppercase">
+                            <a href="{{ asset('storage/' . $resume->resume_en_path) }}" target="_blank"
+                                rel="noreferrer" class="px-2 py-1 border-2 border-on-background bg-secondary-container">
+                                View Resume
+                            </a>
+                            <a href="{{ asset('storage/' . $resume->resume_en_path) }}" download
+                                class="px-2 py-1 border-2 border-on-background bg-on-background text-surface">
+                                Download
+                            </a>
+                        </div>
+                    @endif
+                    <div class="flex gap-2">
+                        <button type="button" wire:click="saveResumeEn"
+                            class="flex-1 py-2 bg-primary-container border-2 border-on-background font-black uppercase text-xs shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] hover:translate-x-0.5 hover:translate-y-0.5 hover:shadow-none transition-all {{ $isGuest ? 'opacity-60 cursor-not-allowed' : '' }}"
+                            @if ($isGuest) disabled aria-disabled="true" @endif>
+                            {{ $resume?->resume_en_path ? 'Update Resume' : 'Upload Resume' }}
+                        </button>
+                        <button type="button" wire:click="deleteResumeEn"
+                            class="px-3 py-2 border-2 border-on-background font-black uppercase text-xs hover:bg-error hover:text-on-error transition-all {{ $isGuest ? 'opacity-60 cursor-not-allowed' : '' }}"
+                            @if ($isGuest) disabled aria-disabled="true" @endif>
+                            Delete
+                        </button>
+                    </div>
+                </div>
+            </div>
         </section>
 
         @auth
@@ -59,7 +151,8 @@
                                     <tr class="hover:bg-primary-container/10 transition-colors">
                                         <td class="p-4">
                                             <div class="font-black uppercase">{{ $message->name }}</div>
-                                            <div class="text-[11px] text-on-surface-variant">{{ $message->contactLabel() }}:
+                                            <div class="text-[11px] text-on-surface-variant">
+                                                {{ $message->contactLabel() }}:
                                                 {{ $message->email }}</div>
                                         </td>
                                         <td class="p-4 font-bold uppercase">{{ $message->subject ?: 'No subject' }}</td>
@@ -110,19 +203,7 @@
                 </aside>
             </div>
         @else
-            {{-- Guest: tampilkan placeholder messages panel --}}
-            <div
-                class="bg-surface border-4 border-on-background comic-shadow p-6 flex flex-col md:flex-row items-center gap-5">
-                <div
-                    class="w-14 h-14 bg-on-background text-surface border-4 border-on-background flex items-center justify-center shrink-0">
-                    <span class="material-symbols-outlined text-2xl">lock</span>
-                </div>
-                <div class="flex-1">
-                    <h3 class="font-black uppercase text-lg">Messages — Restricted</h3>
-                    <p class="text-sm text-on-surface-variant mt-1">Inbox messages are private and only visible to the
-                        admin.</p>
-                </div>
-            </div>
+            {{-- Guest: section hidden --}}
         @endauth
     </div>
 </div>

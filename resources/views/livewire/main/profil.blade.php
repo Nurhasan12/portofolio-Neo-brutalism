@@ -14,19 +14,30 @@
             Nurhasan crafts fullstack solutions from database to pixel that are
             fast, functional, and impossible to ignore.
         </p>
-        <div class="flex flex-wrap gap-3 md:gap-4">
-            <div
-                class="bg-white border-2 md:border-4 border-black p-3 md:p-4 shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] md:shadow-[8px_8px_0px_0px_rgba(0,0,0,1)] hover:translate-x-1 hover:translate-y-1 hover:shadow-none transition-all cursor-pointer">
-                <span class="font-label-bold uppercase text-xs md:text-sm">MISSION STATUS:</span>
-                <span class="text-primary font-black ml-1 md:ml-2 text-xs md:text-sm">OPEN TO WORK</span>
-            </div>
-            <a
-                href="{{ route('admin.dashboard') }}"
-                class="group inline-flex items-center gap-2 bg-black text-primary-container border-2 md:border-4 border-black px-4 py-3 md:px-5 md:py-4 font-black uppercase text-xs md:text-sm shadow-[4px_4px_0px_0px_rgba(204,255,0,1)] md:shadow-[8px_8px_0px_0px_rgba(204,255,0,1)] hover:translate-x-1 hover:translate-y-1 hover:shadow-none transition-all"
-            >
+        <div class="flex flex-wrap gap-3 md:gap-4 items-center">
+            <!-- BUTTON RESUME INDONESIA -->
+            <a href="{{ !empty($resume?->resume_id_path) ? asset('storage/' . $resume->resume_id_path) : '#' }}"
+                target="_blank" rel="noreferrer"
+                class="inline-flex items-center gap-2 bg-white text-black border-2 md:border-4 border-black px-4 py-2.5 md:py-3.5 font-black uppercase text-xs md:text-sm shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] md:shadow-[6px_6px_0px_0px_rgba(0,0,0,1)] hover:translate-x-0.5 hover:translate-y-0.5 hover:shadow-none transition-all {{ empty($resume?->resume_id_path) ? 'opacity-40 pointer-events-none' : '' }}">
+                <span class="material-symbols-outlined text-sm md:text-base">download</span>
+                RESUME (ID){{ empty($resume?->resume_id_path) ? ' N/A' : '' }}
+            </a>
+
+            <!-- BUTTON RESUME ENGLISH -->
+            <a href="{{ !empty($resume?->resume_en_path) ? asset('storage/' . $resume->resume_en_path) : '#' }}"
+                target="_blank" rel="noreferrer"
+                class="inline-flex items-center gap-2 bg-white text-black border-2 md:border-4 border-black px-4 py-2.5 md:py-3.5 font-black uppercase text-xs md:text-sm shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] md:shadow-[6px_6px_0px_0px_rgba(0,0,0,1)] hover:translate-x-0.5 hover:translate-y-0.5 hover:shadow-none transition-all {{ empty($resume?->resume_en_path) ? 'opacity-40 pointer-events-none' : '' }}">
+                <span class="material-symbols-outlined text-sm md:text-base">download</span>
+                RESUME (EN){{ empty($resume?->resume_en_path) ? ' N/A' : '' }}
+            </a>
+
+            <!-- BUTTON PORTFOLIO -->
+            <a href="{{ route('admin.dashboard') }}"
+                class="group inline-flex items-center gap-2 bg-black text-primary-container border-2 md:border-4 border-black px-4 py-2.5 md:py-3.5 font-black uppercase text-xs md:text-sm shadow-[4px_4px_0px_0px_rgba(204,255,0,1)] md:shadow-[6px_6px_0px_0px_rgba(204,255,0,1)] hover:translate-x-0.5 hover:translate-y-0.5 hover:shadow-none transition-all">
                 <span class="material-symbols-outlined text-sm md:text-base">dashboard</span>
                 EXPLORE PORTFOLIO
-                <span class="material-symbols-outlined text-sm group-hover:translate-x-0.5 transition-transform">arrow_forward</span>
+                <span
+                    class="material-symbols-outlined text-sm group-hover:translate-x-0.5 transition-transform">arrow_forward</span>
             </a>
         </div>
     </div>
