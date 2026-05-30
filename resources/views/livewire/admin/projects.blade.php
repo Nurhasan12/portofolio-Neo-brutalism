@@ -1,4 +1,6 @@
 <div>
+    @php($isGuest = !auth()->check())
+    <x-guest-banner />
     <div class="p-4 md:p-6 space-y-4">
         <!-- Hero Header Section - Compressed -->
         <section
@@ -84,15 +86,28 @@
                                             class="p-1.5 border-2 border-on-background hover:bg-primary transition-all active:translate-y-0.5"><span
                                                 class="material-symbols-outlined text-sm"
                                                 data-icon="visibility">visibility</span></button>
-                                        <button
-                                            class="p-1.5 border-2 border-on-background hover:bg-secondary-fixed transition-all active:translate-y-0.5"><span
-                                                class="material-symbols-outlined text-sm"
-                                                data-icon="edit">edit</span></button>
-                                        <button type="button"
-                                            onclick="return portfolioConfirmLivewireAction(event, { title: 'Delete Project', text: 'Are you sure you want to delete this project?', confirmText: 'Yes, delete it' }, 'deleteProject', {{ $project->id }})"
-                                            class="p-1.5 border-2 border-on-background hover:bg-error hover:text-on-error transition-all active:translate-y-0.5"><span
-                                                class="material-symbols-outlined text-sm"
-                                                data-icon="delete">delete</span></button>
+                                        @auth
+                                            <button
+                                                class="p-1.5 border-2 border-on-background hover:bg-secondary-fixed transition-all active:translate-y-0.5"><span
+                                                    class="material-symbols-outlined text-sm"
+                                                    data-icon="edit">edit</span></button>
+                                            <button type="button"
+                                                onclick="return portfolioConfirmLivewireAction(event, { title: 'Delete Project', text: 'Are you sure you want to delete this project?', confirmText: 'Yes, delete it' }, 'deleteProject', {{ $project->id }})"
+                                                class="p-1.5 border-2 border-on-background hover:bg-error hover:text-on-error transition-all active:translate-y-0.5"><span
+                                                    class="material-symbols-outlined text-sm"
+                                                    data-icon="delete">delete</span></button>
+                                        @else
+                                            <button
+                                                class="p-1.5 border-2 border-on-background opacity-50 cursor-not-allowed"
+                                                disabled aria-disabled="true"><span
+                                                    class="material-symbols-outlined text-sm"
+                                                    data-icon="edit">edit</span></button>
+                                            <button type="button"
+                                                class="p-1.5 border-2 border-on-background opacity-50 cursor-not-allowed"
+                                                disabled aria-disabled="true"><span
+                                                    class="material-symbols-outlined text-sm"
+                                                    data-icon="delete">delete</span></button>
+                                        @endauth
                                     </div>
                                 </td>
                             </tr>
@@ -161,6 +176,7 @@
                         </label>
 
                         <input wire:model="title" type="text" placeholder="e.g. Operation Darkstar"
+                            @if ($isGuest) disabled @endif
                             class="w-full p-2.5 border-2 border-on-background focus:bg-primary-container/10 text-xs md:text-sm">
 
                         @error('title')
@@ -176,7 +192,7 @@
                             Sector
                         </label>
 
-                        <select wire:model.live="sector"
+                        <select wire:model.live="sector" @if ($isGuest) disabled @endif
                             class="w-full p-2.5 border-2 border-on-background text-xs md:text-sm bg-surface">
 
                             <option value="">Select Sector</option>
@@ -188,6 +204,7 @@
 
                         @if ($sector === 'Other')
                             <input wire:model="custom_sector" type="text" placeholder="Enter custom sector..."
+                                @if ($isGuest) disabled @endif
                                 class="w-full p-2.5 border-2 border-on-background focus:bg-primary-container/10 text-xs md:text-sm mt-2">
                         @endif
 
@@ -205,6 +222,7 @@
                     <div class="md:col-span-2 space-y-1">
                         <label class="text-xs font-bold uppercase">Project Brief</label>
                         <textarea wire:model="brief" rows="3" placeholder="Define core objectives..."
+                            @if ($isGuest) disabled @endif
                             class="w-full p-2.5 border-2 border-on-background text-xs md:text-sm"></textarea>
                         @error('brief')
                             <p class="text-red-500 text-xs font-bold">{{ $message }}</p>
@@ -214,6 +232,7 @@
                     <div class="space-y-1">
                         <label class="text-xs font-bold uppercase">Deployment Date</label>
                         <input type="date" wire:model="deployment_date"
+                            @if ($isGuest) disabled @endif
                             class="w-full p-2.5 border-2 border-on-background text-xs md:text-sm bg-surface">
                         @error('deployment_date')
                             <p class="text-red-500 text-xs font-bold">{{ $message }}</p>
@@ -233,7 +252,7 @@
                                 class="flex items-center gap-1.5 px-2.5 py-1 border-2 border-on-background cursor-pointer hover:bg-primary-container text-xs font-bold has-[:checked]:bg-primary-container transition-colors">
 
                                 <input type="checkbox" value="{{ $stack }}" wire:model="tech_stack"
-                                    class="hidden">
+                                    @if ($isGuest) disabled @endif class="hidden">
 
                                 <span>{{ $stack }}</span>
                             </label>
@@ -256,7 +275,8 @@
                             <label class="text-xs font-bold uppercase">Visual Asset</label>
                             <label
                                 class="flex-1 min-h-[100px] border-2 border-dashed border-on-background p-3 text-center hover:bg-surface-container-high cursor-pointer transition-colors flex flex-col items-center justify-center gap-1">
-                                <input type="file" wire:model="asset" class="hidden">
+                                <input type="file" wire:model="asset" class="hidden"
+                                    @if ($isGuest) disabled @endif>
                                 <span class="material-symbols-outlined text-xl"
                                     data-icon="cloud_upload">cloud_upload</span>
                                 <p class="text-[10px] font-bold">CLICK TO UPLOAD</p>
@@ -279,6 +299,7 @@
                                 <span
                                     class="material-symbols-outlined text-sm text-on-surface-variant mr-2">link</span>
                                 <input type="text" wire:model="documentation"
+                                    @if ($isGuest) disabled @endif
                                     class="w-full border-0 bg-transparent text-xs outline-none focus:ring-0 p-0"
                                     placeholder="Enter documentation URL or note">
                             </div>
@@ -302,7 +323,8 @@
                                     class="flex items-center gap-1.5 px-3 flex-1 min-h-[48px] cursor-pointer transition-colors
                     has-[:checked]:bg-on-background has-[:checked]:text-surface hover:bg-surface-container-high">
                                     <input type="radio" wire:model="status" name="status"
-                                        value="{{ $value }}" class="hidden">
+                                        @if ($isGuest) disabled @endif value="{{ $value }}"
+                                        class="hidden">
                                     <span class="material-symbols-outlined text-sm">{{ $opt['icon'] }}</span>
                                     <span class="text-[10px] font-bold uppercase">{{ $opt['label'] }}</span>
                                 </label>
@@ -318,7 +340,8 @@
                 <!-- Action -->
                 <div class="pt-2 flex gap-3">
                     <button type="submit"
-                        class="flex-1 py-3 bg-primary-container border-2 border-on-background shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] text-xs md:text-sm font-bold uppercase active:translate-x-0.5 active:translate-y-0.5 active:shadow-none transition-all">
+                        class="flex-1 py-3 bg-primary-container border-2 border-on-background shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] text-xs md:text-sm font-bold uppercase active:translate-x-0.5 active:translate-y-0.5 active:shadow-none transition-all {{ $isGuest ? 'opacity-50 cursor-not-allowed' : '' }}"
+                        @if ($isGuest) disabled aria-disabled="true" @endif>
 
                         Confirm Deployment
                     </button>
@@ -333,6 +356,7 @@
             </form>
         </div>
     </div>
+
 </div>
 
 @script

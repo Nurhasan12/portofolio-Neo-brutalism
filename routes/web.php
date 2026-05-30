@@ -15,12 +15,15 @@ Route::livewire('/', LandingPage::class)->name('home');
 Route::redirect('/index', '/')->name('index');
 Route::post('/contact', [ContactMessageController::class, 'store'])->name('contact.store');
 
+// Halaman yang bisa diakses guest (read-only mode)
+Route::get('/dashboard', Dashboard::class)->name('admin.dashboard');
+Route::livewire('/projects', Projects::class)->name('admin.projects');
+Route::livewire('/certificates', Certificates::class)->name('admin.certificates');
+Route::livewire('/experience', Experience::class)->name('admin.experience');
+Route::livewire('/skills', Skills::class)->name('admin.skills');
+
+// Halaman yang tetap butuh login (data privat)
 Route::middleware(['auth', 'verified'])->group(function () {
-    Route::get('/dashboard', Dashboard::class)->name('admin.dashboard');
-    Route::livewire('/projects', Projects::class)->name('admin.projects');
-    Route::livewire('/certificates', Certificates::class)->name('admin.certificates');
-    Route::livewire('/experience', Experience::class)->name('admin.experience');
-    Route::livewire('/skills', Skills::class)->name('admin.skills');
     Route::livewire('/messages', Messages::class)->name('admin.messages');
 });
 

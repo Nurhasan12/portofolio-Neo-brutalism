@@ -48,6 +48,10 @@ class Certificates extends Component
 
     public function extract()
     {
+        if (! auth()->check()) {
+            $this->dispatch('portfolio-swal', title: 'Access Denied', text: 'You must be logged in to perform this action.', icon: 'error');
+            return;
+        }
         $this->validate([
             'file' => 'required|file|mimes:pdf,jpg,jpeg,png,webp|max:25600',
         ]);
@@ -133,6 +137,10 @@ class Certificates extends Component
 
     public function confirm()
     {
+        if (! auth()->check()) {
+            $this->dispatch('portfolio-swal', title: 'Access Denied', text: 'You must be logged in to perform this action.', icon: 'error');
+            return;
+        }
         $this->validate([
             'name'          => 'required|string',
             'holder_name'   => 'nullable|string',
@@ -148,6 +156,10 @@ class Certificates extends Component
 
     public function save()
     {
+        if (! auth()->check()) {
+            $this->dispatch('portfolio-swal', title: 'Access Denied', text: 'You must be logged in to perform this action.', icon: 'error');
+            return;
+        }
         try {
             CertificatesModel::create([
                 'name'          => $this->name,
@@ -180,6 +192,10 @@ class Certificates extends Component
 
     public function deleteCertificate(int $id): void
     {
+        if (! auth()->check()) {
+            $this->dispatch('portfolio-swal', title: 'Access Denied', text: 'You must be logged in to perform this action.', icon: 'error');
+            return;
+        }
         $cert = CertificatesModel::find($id);
 
         if (! $cert) {
@@ -225,6 +241,10 @@ class Certificates extends Component
 
     public function saveManual()
     {
+        if (! auth()->check()) {
+            $this->dispatch('portfolio-swal', title: 'Access Denied', text: 'You must be logged in to perform this action.', icon: 'error');
+            return;
+        }
         $this->validate([
             'file'           => 'required|file|mimes:pdf,jpg,jpeg,png,webp|max:25600',
             'name'           => 'required|string',
@@ -260,6 +280,10 @@ class Certificates extends Component
 
     public function togglePin(int $id): void
     {
+        if (! auth()->check()) {
+            $this->dispatch('portfolio-swal', title: 'Access Denied', text: 'You must be logged in to perform this action.', icon: 'error');
+            return;
+        }
         $cert = CertificatesModel::find($id);
 
         if (! $cert) {

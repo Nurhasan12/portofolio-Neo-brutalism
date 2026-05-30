@@ -1,103 +1,128 @@
-<div class="p-gutter space-y-stack-lg pb-margin-page">
-    <section class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-gutter">
-        <div
-            class="bg-surface border-4 border-on-background p-stack-md comic-shadow flex flex-col gap-2 relative overflow-hidden group">
+<div>
+    <x-guest-banner />
+    <div class="p-gutter space-y-stack-lg pb-margin-page">
+        <section class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-gutter">
             <div
-                class="absolute -right-4 -top-4 w-16 h-16 bg-primary-container border-4 border-on-background rotate-12 group-hover:rotate-45 transition-transform">
+                class="bg-surface border-4 border-on-background p-stack-md comic-shadow flex flex-col gap-2 relative overflow-hidden group">
+                <div
+                    class="absolute -right-4 -top-4 w-16 h-16 bg-primary-container border-4 border-on-background rotate-12 group-hover:rotate-45 transition-transform">
+                </div>
+                <span class="font-label-bold text-label-bold uppercase text-on-surface-variant">Total Projects</span>
+                <span class="font-headline-lg text-headline-lg font-black">{{ \App\Models\Project::count() }}</span>
+                <div class="h-1 bg-on-background w-1/2 mt-2"></div>
             </div>
-            <span class="font-label-bold text-label-bold uppercase text-on-surface-variant">Total Projects</span>
-            <span class="font-headline-lg text-headline-lg font-black">{{ \App\Models\Project::count() }}</span>
-            <div class="h-1 bg-on-background w-1/2 mt-2"></div>
-        </div>
-        <div
-            class="bg-primary-container border-4 border-on-background p-stack-md comic-shadow flex flex-col gap-2 relative overflow-hidden group">
-            <span class="font-label-bold text-label-bold uppercase text-on-primary-container">Certificates Earned</span>
-            <span
-                class="font-headline-lg text-headline-lg font-black">{{ \App\Models\CertificatesModel::count() }}</span>
-            <div class="h-1 bg-on-background w-2/3 mt-2"></div>
-        </div>
-        <div
-            class="bg-surface border-4 border-on-background p-stack-md comic-shadow flex flex-col gap-2 relative overflow-hidden group">
-            <span class="font-label-bold text-label-bold uppercase text-on-surface-variant">Total Messages</span>
-            <span class="font-headline-lg text-headline-lg font-black">{{ $totalMessages }}</span>
-            <div class="h-1 bg-on-background w-full mt-2"></div>
-        </div>
-        <div
-            class="bg-surface border-4 border-on-background p-stack-md comic-shadow flex flex-col gap-2 relative overflow-hidden group">
-            <span class="font-label-bold text-label-bold uppercase text-on-surface-variant">Unread Messages</span>
-            <span class="font-headline-lg text-headline-lg font-black text-primary">{{ $unreadMessages }}</span>
-            <div class="h-1 bg-primary w-3/4 mt-2"></div>
-        </div>
-    </section>
-
-    <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter items-start">
-        <section class="lg:col-span-8 bg-surface border-4 border-on-background comic-shadow overflow-hidden">
-            <div class="p-stack-sm bg-on-background text-white flex justify-between items-center px-gutter">
-                <h2 class="font-headline-md text-headline-md uppercase tracking-tight italic">Latest Messages</h2>
-                <a href="{{ route('admin.messages') }}" wire:navigate
-                    class="text-xs font-bold border-2 border-white px-3 py-1 hover:bg-white hover:text-black transition-colors uppercase">Open
-                    Inbox</a>
+            <div
+                class="bg-primary-container border-4 border-on-background p-stack-md comic-shadow flex flex-col gap-2 relative overflow-hidden group">
+                <span class="font-label-bold text-label-bold uppercase text-on-primary-container">Certificates
+                    Earned</span>
+                <span
+                    class="font-headline-lg text-headline-lg font-black">{{ \App\Models\CertificatesModel::count() }}</span>
+                <div class="h-1 bg-on-background w-2/3 mt-2"></div>
             </div>
-            <div class="overflow-x-auto">
-                <table class="w-full text-left border-collapse">
-                    <thead class="bg-secondary-container border-b-4 border-on-background">
-                        <tr>
-                            <th class="p-4 font-black uppercase text-xs">Sender</th>
-                            <th class="p-4 font-black uppercase text-xs">Subject</th>
-                            <th class="p-4 font-black uppercase text-xs">Status</th>
-                            <th class="p-4 font-black uppercase text-xs">When</th>
-                        </tr>
-                    </thead>
-                    <tbody class="divide-y-2 divide-on-background">
-                        @forelse ($latestMessages as $message)
-                            <tr class="hover:bg-primary-container/10 transition-colors">
-                                <td class="p-4">
-                                    <div class="font-black uppercase">{{ $message->name }}</div>
-                                    <div class="text-[11px] text-on-surface-variant">{{ $message->contactLabel() }}:
-                                        {{ $message->email }}</div>
-                                </td>
-                                <td class="p-4 font-bold uppercase">{{ $message->subject ?: 'No subject' }}</td>
-                                <td class="p-4">
-                                    <span
-                                        class="px-2 py-1 border-2 border-on-background text-[10px] font-black uppercase {{ $message->is_read ? 'bg-secondary-container' : 'bg-primary-container' }}">
-                                        {{ $message->is_read ? 'Read' : 'New' }}
-                                    </span>
-                                </td>
-                                <td class="p-4 text-xs font-mono">{{ $message->created_at->diffForHumans() }}</td>
-                            </tr>
-                        @empty
-                            <tr>
-                                <td colspan="4"
-                                    class="p-6 text-center text-sm uppercase tracking-wider text-on-surface-variant">No
-                                    messages yet</td>
-                            </tr>
-                        @endforelse
-                    </tbody>
-                </table>
-            </div>
+            @auth
+                <div
+                    class="bg-surface border-4 border-on-background p-stack-md comic-shadow flex flex-col gap-2 relative overflow-hidden group">
+                    <span class="font-label-bold text-label-bold uppercase text-on-surface-variant">Total Messages</span>
+                    <span class="font-headline-lg text-headline-lg font-black">{{ $totalMessages }}</span>
+                    <div class="h-1 bg-on-background w-full mt-2"></div>
+                </div>
+                <div
+                    class="bg-surface border-4 border-on-background p-stack-md comic-shadow flex flex-col gap-2 relative overflow-hidden group">
+                    <span class="font-label-bold text-label-bold uppercase text-on-surface-variant">Unread Messages</span>
+                    <span class="font-headline-lg text-headline-lg font-black text-primary">{{ $unreadMessages }}</span>
+                    <div class="h-1 bg-primary w-3/4 mt-2"></div>
+                </div>
+            @endauth
         </section>
 
-        <aside class="lg:col-span-4 flex flex-col gap-gutter">
-            <div class="bg-surface border-4 border-on-background comic-shadow p-stack-md flex flex-col gap-4 relative">
-                <div
-                    class="absolute -top-4 -left-4 bg-on-background text-white font-black text-[10px] px-3 py-1 uppercase italic border-2 border-on-background">
-                    Inbox Priority</div>
-                <h3 class="font-headline-md text-body-lg font-black uppercase mt-2">Quick Action</h3>
-                <p class="text-sm text-on-surface-variant">Pesan baru otomatis masuk ke halaman inbox admin dan bisa
-                    dibalas langsung via email atau dibuka ke chat WhatsApp.</p>
-                <a href="{{ route('admin.messages') }}" wire:navigate
-                    class="w-full py-3 bg-on-background text-white font-black uppercase tracking-widest btn-interact text-center">View
-                    All Messages</a>
+        @auth
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter items-start">
+                <section class="lg:col-span-8 bg-surface border-4 border-on-background comic-shadow overflow-hidden">
+                    <div class="p-stack-sm bg-on-background text-white flex justify-between items-center px-gutter">
+                        <h2 class="font-headline-md text-headline-md uppercase tracking-tight italic">Latest Messages</h2>
+                        <a href="{{ route('admin.messages') }}" wire:navigate
+                            class="text-xs font-bold border-2 border-white px-3 py-1 hover:bg-white hover:text-black transition-colors uppercase">Open
+                            Inbox</a>
+                    </div>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left border-collapse">
+                            <thead class="bg-secondary-container border-b-4 border-on-background">
+                                <tr>
+                                    <th class="p-4 font-black uppercase text-xs">Sender</th>
+                                    <th class="p-4 font-black uppercase text-xs">Subject</th>
+                                    <th class="p-4 font-black uppercase text-xs">Status</th>
+                                    <th class="p-4 font-black uppercase text-xs">When</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y-2 divide-on-background">
+                                @forelse ($latestMessages as $message)
+                                    <tr class="hover:bg-primary-container/10 transition-colors">
+                                        <td class="p-4">
+                                            <div class="font-black uppercase">{{ $message->name }}</div>
+                                            <div class="text-[11px] text-on-surface-variant">{{ $message->contactLabel() }}:
+                                                {{ $message->email }}</div>
+                                        </td>
+                                        <td class="p-4 font-bold uppercase">{{ $message->subject ?: 'No subject' }}</td>
+                                        <td class="p-4">
+                                            <span
+                                                class="px-2 py-1 border-2 border-on-background text-[10px] font-black uppercase {{ $message->is_read ? 'bg-secondary-container' : 'bg-primary-container' }}">
+                                                {{ $message->is_read ? 'Read' : 'New' }}
+                                            </span>
+                                        </td>
+                                        <td class="p-4 text-xs font-mono">{{ $message->created_at->diffForHumans() }}</td>
+                                    </tr>
+                                @empty
+                                    <tr>
+                                        <td colspan="4"
+                                            class="p-6 text-center text-sm uppercase tracking-wider text-on-surface-variant">
+                                            No
+                                            messages yet</td>
+                                    </tr>
+                                @endforelse
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <aside class="lg:col-span-4 flex flex-col gap-gutter">
+                    <div
+                        class="bg-surface border-4 border-on-background comic-shadow p-stack-md flex flex-col gap-4 relative">
+                        <div
+                            class="absolute -top-4 -left-4 bg-on-background text-white font-black text-[10px] px-3 py-1 uppercase italic border-2 border-on-background">
+                            Inbox Priority</div>
+                        <h3 class="font-headline-md text-body-lg font-black uppercase mt-2">Quick Action</h3>
+                        <p class="text-sm text-on-surface-variant">Pesan baru otomatis masuk ke halaman inbox admin dan bisa
+                            dibalas langsung via email atau dibuka ke chat WhatsApp.</p>
+                        <a href="{{ route('admin.messages') }}" wire:navigate
+                            class="w-full py-3 bg-on-background text-white font-black uppercase tracking-widest btn-interact text-center">View
+                            All Messages</a>
+                    </div>
+                    <div
+                        class="bg-primary-container border-4 border-on-background comic-shadow p-stack-md flex flex-col gap-4">
+                        <h3 class="font-headline-md text-body-lg font-black uppercase">Contact Flow</h3>
+                        <div class="space-y-3 text-xs font-bold uppercase tracking-wider">
+                            <p>1. Visitor submits the contact form.</p>
+                            <p>2. Message is saved to the inbox table.</p>
+                            <p>3. Email notification is sent automatically.</p>
+                            <p>4. Optional WhatsApp webhook can be enabled in config.</p>
+                        </div>
+                    </div>
+                </aside>
             </div>
-            <div class="bg-primary-container border-4 border-on-background comic-shadow p-stack-md flex flex-col gap-4">
-                <h3 class="font-headline-md text-body-lg font-black uppercase">Contact Flow</h3>
-                <div class="space-y-3 text-xs font-bold uppercase tracking-wider">
-                    <p>1. Visitor submits the contact form.</p>
-                    <p>2. Message is saved to the inbox table.</p>
-                    <p>3. Email notification is sent automatically.</p>
-                    <p>4. Optional WhatsApp webhook can be enabled in config.</p>
+        @else
+            {{-- Guest: tampilkan placeholder messages panel --}}
+            <div
+                class="bg-surface border-4 border-on-background comic-shadow p-6 flex flex-col md:flex-row items-center gap-5">
+                <div
+                    class="w-14 h-14 bg-on-background text-surface border-4 border-on-background flex items-center justify-center shrink-0">
+                    <span class="material-symbols-outlined text-2xl">lock</span>
+                </div>
+                <div class="flex-1">
+                    <h3 class="font-black uppercase text-lg">Messages — Restricted</h3>
+                    <p class="text-sm text-on-surface-variant mt-1">Inbox messages are private and only visible to the
+                        admin.</p>
                 </div>
             </div>
-        </aside>
+        @endauth
     </div>
 </div>

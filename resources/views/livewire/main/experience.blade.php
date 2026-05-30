@@ -121,4 +121,17 @@
             @endforeach
         </div>
     @endif
+
+    {{-- CTA: View Full Experience --}}
+    <div class="mt-8 flex justify-center" data-reveal style="--reveal-delay: 200ms;">
+        <a
+            href="{{ route('admin.experience') }}"
+            class="group inline-flex items-center gap-3 bg-white text-black px-6 py-3.5 border-4 border-black font-black uppercase text-sm tracking-widest shadow-[6px_6px_0px_0px_rgba(0,0,0,1)] hover:translate-x-1 hover:translate-y-1 hover:shadow-none transition-all"
+        >
+            <span class="material-symbols-outlined text-base">military_tech</span>
+            VIEW FULL EXPERIENCE LOG
+            <span class="material-symbols-outlined text-base group-hover:translate-x-1 transition-transform">arrow_forward</span>
+        </a>
+    </div>
+
 </section>

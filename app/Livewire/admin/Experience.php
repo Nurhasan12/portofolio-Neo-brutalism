@@ -40,6 +40,10 @@ class Experience extends Component
 
     public function save()
     {
+        if (! auth()->check()) {
+            $this->dispatch('portofolio-swal', title: 'Access Denied', text: 'You must be logged in to perform this action.', icon: 'error');
+            return;
+        }
         $this->validate();
 
         try {

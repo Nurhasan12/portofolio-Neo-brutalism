@@ -211,4 +211,16 @@
         </div>
     </div>
 
+    {{-- CTA: View All Projects --}}
+    <div class="mt-8 flex justify-center" data-reveal style="--reveal-delay: 160ms;">
+        <a
+            href="{{ route('admin.projects') }}"
+            class="group inline-flex items-center gap-3 bg-black text-primary-container px-6 py-3.5 border-4 border-black font-black uppercase text-sm tracking-widest shadow-[6px_6px_0px_0px_rgba(204,255,0,1)] hover:translate-x-1 hover:translate-y-1 hover:shadow-none transition-all"
+        >
+            <span class="material-symbols-outlined text-base">folder_open</span>
+            VIEW ALL PROJECTS
+            <span class="material-symbols-outlined text-base group-hover:translate-x-1 transition-transform">arrow_forward</span>
+        </a>
+    </div>
+
 </section>

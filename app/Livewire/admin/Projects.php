@@ -58,6 +58,10 @@ class Projects extends Component
 
     public function save()
     {
+        if (! auth()->check()) {
+            $this->dispatch('portfolio-swal', title: 'Access Denied', text: 'You must be logged in to perform this action.', icon: 'error');
+            return;
+        }
         $this->validate();
 
         try {
@@ -103,6 +107,10 @@ class Projects extends Component
 
     public function deleteProject(int $projectId): void
     {
+        if (! auth()->check()) {
+            $this->dispatch('portfolio-swal', title: 'Access Denied', text: 'You must be logged in to perform this action.', icon: 'error');
+            return;
+        }
         $project = Project::find($projectId);
 
         if (! $project) {

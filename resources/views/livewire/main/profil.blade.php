@@ -14,12 +14,20 @@
             Nurhasan crafts fullstack solutions from database to pixel that are
             fast, functional, and impossible to ignore.
         </p>
-        <div class="flex gap-4">
+        <div class="flex flex-wrap gap-3 md:gap-4">
             <div
                 class="bg-white border-2 md:border-4 border-black p-3 md:p-4 shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] md:shadow-[8px_8px_0px_0px_rgba(0,0,0,1)] hover:translate-x-1 hover:translate-y-1 hover:shadow-none transition-all cursor-pointer">
                 <span class="font-label-bold uppercase text-xs md:text-sm">MISSION STATUS:</span>
                 <span class="text-primary font-black ml-1 md:ml-2 text-xs md:text-sm">OPEN TO WORK</span>
             </div>
+            <a
+                href="{{ route('admin.dashboard') }}"
+                class="group inline-flex items-center gap-2 bg-black text-primary-container border-2 md:border-4 border-black px-4 py-3 md:px-5 md:py-4 font-black uppercase text-xs md:text-sm shadow-[4px_4px_0px_0px_rgba(204,255,0,1)] md:shadow-[8px_8px_0px_0px_rgba(204,255,0,1)] hover:translate-x-1 hover:translate-y-1 hover:shadow-none transition-all"
+            >
+                <span class="material-symbols-outlined text-sm md:text-base">dashboard</span>
+                EXPLORE PORTFOLIO
+                <span class="material-symbols-outlined text-sm group-hover:translate-x-0.5 transition-transform">arrow_forward</span>
+            </a>
         </div>
     </div>
     <div class="lg:col-span-4 relative" data-reveal style="--reveal-delay: 120ms;">

@@ -1,5 +1,7 @@
 <div class="relative min-h-screen">
+    @php($isGuest = !auth()->check())
     <div class="relative z-10">
+        <x-guest-banner />
         <main class="max-w-7xl mx-auto px-4 py-5 space-y-6">
 
             {{-- ===== HERO SECTION ===== --}}
@@ -48,7 +50,8 @@
                 </div>
 
                 {{-- ===== DROP ZONE / REVIEW / CONFIRM ===== --}}
-                <div class="md:w-1/3">
+                <div class="md:w-1/3 {{ $isGuest ? 'opacity-70 pointer-events-none' : '' }}"
+                    @if ($isGuest) aria-disabled="true" @endif>
 
                     {{-- IDLE: Drop zone --}}
                     @if ($step === 'idle')
@@ -303,18 +306,20 @@
                             @endif
 
                             <div class="flex items-center gap-1">
-                                <button type="button" wire:click="togglePin({{ $cert->id }})"
-                                    class="material-symbols-outlined text-sm transition-all shrink-0 {{ $cert->is_pinned ? 'text-primary-container' : 'text-on-tertiary-container opacity-60 group-hover:opacity-100' }}"
-                                    title="{{ $cert->is_pinned ? 'Unpin' : 'Pin' }}">
-                                    {{ $cert->is_pinned ? 'push_pin' : 'push_pin' }}
-                                </button>
+                                @auth
+                                    <button type="button" wire:click="togglePin({{ $cert->id }})"
+                                        class="material-symbols-outlined text-sm transition-all shrink-0 {{ $cert->is_pinned ? 'text-primary-container' : 'text-on-tertiary-container opacity-60 group-hover:opacity-100' }}"
+                                        title="{{ $cert->is_pinned ? 'Unpin' : 'Pin' }}">
+                                        {{ $cert->is_pinned ? 'push_pin' : 'push_pin' }}
+                                    </button>
 
-                                {{-- Delete --}}
-                                <button type="button"
-                                    onclick="return portfolioConfirmLivewireAction(event, { title: 'Delete Certificate', text: 'Hapus sertifikat ini dari arsip?', confirmText: 'Yes, delete it' }, 'deleteCertificate', {{ $cert->id }})"
-                                    class="material-symbols-outlined text-sm text-on-tertiary-container opacity-0 group-hover:opacity-100 hover:text-red-600 transition-all shrink-0">
-                                    delete
-                                </button>
+                                    {{-- Delete --}}
+                                    <button type="button"
+                                        onclick="return portfolioConfirmLivewireAction(event, { title: 'Delete Certificate', text: 'Hapus sertifikat ini dari arsip?', confirmText: 'Yes, delete it' }, 'deleteCertificate', {{ $cert->id }})"
+                                        class="material-symbols-outlined text-sm text-on-tertiary-container opacity-0 group-hover:opacity-100 hover:text-red-600 transition-all shrink-0">
+                                        delete
+                                    </button>
+                                @endauth
                             </div>
                         </div>
 

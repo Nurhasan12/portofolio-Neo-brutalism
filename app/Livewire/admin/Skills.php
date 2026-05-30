@@ -26,6 +26,10 @@ class Skills extends Component
 
     public function save(): void
     {
+        if (! auth()->check()) {
+            $this->dispatch('portofolio-swal', title: 'Access Denied', text: 'You must be logged in to perform this action.', icon: 'error');
+            return;
+        }
         $validated = $this->validate();
 
         Skill::create([
@@ -44,6 +48,10 @@ class Skills extends Component
 
     public function deleteSkill(int $skillId): void
     {
+        if (! auth()->check()) {
+            $this->dispatch('portofolio-swal', title: 'Access Denied', text: 'You must be logged in to perform this action.', icon: 'error');
+            return;
+        }
         $skill = Skill::find($skillId);
 
         if (! $skill) {
