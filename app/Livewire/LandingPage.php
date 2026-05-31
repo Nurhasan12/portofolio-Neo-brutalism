@@ -23,6 +23,18 @@ class LandingPage extends Component
 
     public string $contactSuccess = '';
 
+    public string $resumeRequestName = '';
+
+    public string $resumeRequestContact = '';
+
+    public string $resumeRequestPurpose = '';
+
+    public string $resumeRequestType = '';
+
+    public string $resumeRequestSuccess = '';
+
+    public bool $resumeRequestOpen = false;
+
     public function render()
     {
         $projects = Project::latest()->take(6)->get();
@@ -61,6 +73,45 @@ class LandingPage extends Component
         $this->dispatch('portfolio-swal',
             title: 'Message Sent',
             text: 'Your inquiry has been saved and a response will follow soon.',
+            icon: 'success'
+        );
+    }
+
+    public function prepareResumeRequest(string $type): void
+    {
+        $this->resumeRequestType = $type;
+        $this->resumeRequestSuccess = '';
+        $this->resumeRequestOpen = true;
+    }
+
+    public function closeResumeRequest(): void
+    {
+        $this->resumeRequestOpen = false;
+    }
+
+    public function submitResumeRequest(StoreContactMessage $storeContactMessage): void
+    {
+        $validated = $this->validate([
+            'resumeRequestName' => ['required', 'string', 'max:255'],
+            'resumeRequestContact' => ['required', 'string', 'max:255', 'regex:/^([a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}|\+?\d[\d\s().-]{7,}\d)$/'],
+            'resumeRequestPurpose' => ['required', 'string', 'min:5', 'max:2000'],
+            'resumeRequestType' => ['required', 'in:id,en'],
+        ]);
+
+        $storeContactMessage->handle([
+            'name' => $validated['resumeRequestName'],
+            'contact' => $validated['resumeRequestContact'],
+            'subject' => sprintf('Resume Request (%s)', strtoupper($validated['resumeRequestType'])),
+            'message' => sprintf("Resume request.\nPurpose: %s", $validated['resumeRequestPurpose']),
+        ], request()->ip(), request()->userAgent());
+
+        $this->reset(['resumeRequestName', 'resumeRequestContact', 'resumeRequestPurpose']);
+        $this->resumeRequestSuccess = 'Request sent. I will respond soon with the resume.';
+        $this->resumeRequestOpen = false;
+
+        $this->dispatch('portfolio-swal',
+            title: 'Request Sent',
+            text: 'Your resume request has been saved. A response will follow soon.',
             icon: 'success'
         );
     }

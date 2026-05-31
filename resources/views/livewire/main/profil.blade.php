@@ -15,21 +15,14 @@
             fast, functional, and impossible to ignore.
         </p>
         <div class="flex flex-wrap gap-3 md:gap-4 items-center">
-            <!-- BUTTON RESUME INDONESIA -->
-            <a href="{{ !empty($resume?->resume_id_path) ? asset('storage/' . $resume->resume_id_path) : '#' }}"
-                target="_blank" rel="noreferrer"
-                class="inline-flex items-center gap-2 bg-white text-black border-2 md:border-4 border-black px-4 py-2.5 md:py-3.5 font-black uppercase text-xs md:text-sm shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] md:shadow-[6px_6px_0px_0px_rgba(0,0,0,1)] hover:translate-x-0.5 hover:translate-y-0.5 hover:shadow-none transition-all {{ empty($resume?->resume_id_path) ? 'opacity-40 pointer-events-none' : '' }}">
-                <span class="material-symbols-outlined text-sm md:text-base">download</span>
-                RESUME (ID){{ empty($resume?->resume_id_path) ? ' N/A' : '' }}
-            </a>
-
-            <!-- BUTTON RESUME ENGLISH -->
-            <a href="{{ !empty($resume?->resume_en_path) ? asset('storage/' . $resume->resume_en_path) : '#' }}"
-                target="_blank" rel="noreferrer"
-                class="inline-flex items-center gap-2 bg-white text-black border-2 md:border-4 border-black px-4 py-2.5 md:py-3.5 font-black uppercase text-xs md:text-sm shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] md:shadow-[6px_6px_0px_0px_rgba(0,0,0,1)] hover:translate-x-0.5 hover:translate-y-0.5 hover:shadow-none transition-all {{ empty($resume?->resume_en_path) ? 'opacity-40 pointer-events-none' : '' }}">
-                <span class="material-symbols-outlined text-sm md:text-base">download</span>
-                RESUME (EN){{ empty($resume?->resume_en_path) ? ' N/A' : '' }}
-            </a>
+            <!-- BUTTON RESUME REQUEST -->
+            <button type="button"
+                wire:click="prepareResumeRequest('{{ !empty($resume?->resume_id_path) ? 'id' : 'en' }}')"
+                {{ empty($resume?->resume_id_path) && empty($resume?->resume_en_path) ? 'disabled' : '' }}
+                class="inline-flex items-center gap-2 bg-white text-black border-2 md:border-4 border-black px-4 py-2.5 md:py-3.5 font-black uppercase text-xs md:text-sm shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] md:shadow-[6px_6px_0px_0px_rgba(0,0,0,1)] hover:translate-x-0.5 hover:translate-y-0.5 hover:shadow-none transition-all {{ empty($resume?->resume_id_path) && empty($resume?->resume_en_path) ? 'opacity-40 pointer-events-none' : '' }}">
+                <span class="material-symbols-outlined text-sm md:text-base">lock</span>
+                REQUEST RESUME{{ empty($resume?->resume_id_path) && empty($resume?->resume_en_path) ? ' N/A' : '' }}
+            </button>
 
             <!-- BUTTON PORTFOLIO -->
             <a href="{{ route('admin.dashboard') }}"
@@ -40,6 +33,84 @@
                     class="material-symbols-outlined text-sm group-hover:translate-x-0.5 transition-transform">arrow_forward</span>
             </a>
         </div>
+
+        @if ($resumeRequestOpen)
+            <div class="resume-modal-backdrop fixed inset-0 z-[9999] flex items-center justify-center bg-black/70 p-4">
+                <button type="button" class="absolute inset-0" wire:click="closeResumeRequest"
+                    aria-label="Close resume request"></button>
+                <div class="resume-modal-panel relative w-full max-w-xl border-4 border-black bg-white p-6 md:p-8">
+                    <div class="flex items-start justify-between gap-4 mb-4">
+                        <div>
+                            <p class="font-black uppercase tracking-[0.25em] text-[10px] text-zinc-500">Resume Request
+                            </p>
+                            <h4 class="font-headline-xl uppercase">Request Resume</h4>
+                        </div>
+                        <button type="button" class="border-2 border-black px-2 py-1 font-black uppercase text-xs"
+                            wire:click="closeResumeRequest" aria-label="Close resume request">
+                            Close
+                        </button>
+                    </div>
+
+                    @if ($resumeRequestSuccess)
+                        <div
+                            class="mb-4 border-2 border-black bg-primary-container px-3 py-2 font-black uppercase text-xs">
+                            {{ $resumeRequestSuccess }}
+                        </div>
+                    @endif
+
+                    <form class="space-y-4" wire:submit.prevent="submitResumeRequest">
+                        <div>
+                            <label class="block text-xs font-black uppercase mb-1.5">Name</label>
+                            <input
+                                class="w-full border-4 border-black p-3 focus:ring-0 focus:border-primary-container outline-none font-body-md text-xs sm:text-base font-bold bg-zinc-50"
+                                wire:model.defer="resumeRequestName" placeholder="YOUR NAME" type="text" required />
+                            @error('resumeRequestName')
+                                <p class="text-red-600 text-xs font-bold mt-1">{{ $message }}</p>
+                            @enderror
+                        </div>
+                        <div>
+                            <label class="block text-xs font-black uppercase mb-1.5">Resume Language</label>
+                            <select
+                                class="w-full border-4 border-black p-3 focus:ring-0 focus:border-primary-container outline-none font-body-md text-xs sm:text-base font-bold bg-zinc-50"
+                                wire:model="resumeRequestType" required>
+                                <option value="id" {{ empty($resume?->resume_id_path) ? 'disabled' : '' }}>
+                                    Indonesia{{ empty($resume?->resume_id_path) ? ' (N/A)' : '' }}
+                                </option>
+                                <option value="en" {{ empty($resume?->resume_en_path) ? 'disabled' : '' }}>
+                                    English{{ empty($resume?->resume_en_path) ? ' (N/A)' : '' }}
+                                </option>
+                            </select>
+                            @error('resumeRequestType')
+                                <p class="text-red-600 text-xs font-bold mt-1">{{ $message }}</p>
+                            @enderror
+                        </div>
+                        <div>
+                            <label class="block text-xs font-black uppercase mb-1.5">Contact (Email / WA)</label>
+                            <input
+                                class="w-full border-4 border-black p-3 focus:ring-0 focus:border-primary-container outline-none font-body-md text-xs sm:text-base font-bold bg-zinc-50"
+                                wire:model.defer="resumeRequestContact" placeholder="YOUR@EMAIL.COM / 08XXXXXXXXXX"
+                                type="text" required />
+                            @error('resumeRequestContact')
+                                <p class="text-red-600 text-xs font-bold mt-1">{{ $message }}</p>
+                            @enderror
+                        </div>
+                        <div>
+                            <label class="block text-xs font-black uppercase mb-1.5">Purpose</label>
+                            <textarea
+                                class="w-full border-4 border-black p-3 focus:ring-0 focus:border-primary-container outline-none font-body-md text-xs sm:text-base font-bold bg-zinc-50"
+                                wire:model.defer="resumeRequestPurpose" placeholder="STATE THE PURPOSE..." rows="3" required></textarea>
+                            @error('resumeRequestPurpose')
+                                <p class="text-red-600 text-xs font-bold mt-1">{{ $message }}</p>
+                            @enderror
+                        </div>
+                        <button type="submit"
+                            class="w-full bg-black text-primary-container font-black uppercase tracking-tight py-3 border-4 border-black shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] hover:shadow-none hover:translate-x-0.5 hover:translate-y-0.5 transition-all text-base">
+                            SEND REQUEST
+                        </button>
+                    </form>
+                </div>
+            </div>
+        @endif
     </div>
     <div class="lg:col-span-4 relative" data-reveal style="--reveal-delay: 120ms;">
         <div
@@ -64,6 +135,39 @@
         </div>
     </div>
 </section>
+
+<style>
+    @keyframes resumeModalFadeIn {
+        from {
+            opacity: 0;
+        }
+
+        to {
+            opacity: 1;
+        }
+    }
+
+    @keyframes resumeModalPopIn {
+        from {
+            opacity: 0;
+            transform: translateY(14px) scale(0.98);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+        }
+    }
+
+    .resume-modal-backdrop {
+        animation: resumeModalFadeIn 180ms ease-out both;
+    }
+
+    .resume-modal-panel {
+        animation: resumeModalPopIn 220ms ease-out both;
+    }
+</style>
+
 <!-- ORIGIN STORY & CHARACTER SHEET -->
 <section class="mb-10">
     <div class="flex items-center gap-4 mb-4">

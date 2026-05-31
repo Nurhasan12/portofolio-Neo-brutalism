@@ -26,7 +26,7 @@
 
     <!-- Right Side: Hire Me + Hamburger -->
     <div class="flex items-center gap-3">
-        <a href="{{ route('login') }}" class="inline-block">
+        <a href="mailto:hello.nurhasansz@gmail.com" class="inline-block">
             <button
                 class="bg-primary-container text-black font-epilogue font-black uppercase tracking-tighter px-3 py-1.5 md:px-6 md:py-2 text-xs md:text-sm border-2 md:border-4 border-black shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] md:shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] hover:shadow-none hover:translate-x-1 hover:translate-y-1 transition-all">
                 HIRE ME
@@ -99,7 +99,7 @@
 
         <!-- Drawer Footer -->
         <div class="px-6 py-6 border-t-4 border-black bg-zinc-100">
-            <a href="{{ route('login') }}"
+            <a href="mailto:hello.nurhasansz@gmail.com"
                 class="block text-center bg-primary-container text-black font-epilogue font-black uppercase tracking-tighter py-3 border-4 border-black shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] hover:shadow-none hover:translate-x-1 hover:translate-y-1 transition-all">
                 HIRE ME
             </a>
