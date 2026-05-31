@@ -11,7 +11,7 @@
                 <div class="md:w-2/3 bg-surface-container-lowest neo-border neo-shadow p-5 relative overflow-hidden">
                     <div
                         class="absolute top-0 right-0 px-3 py-1 bg-on-background text-primary-container font-black uppercase tracking-widest text-[10px]">
-                        Access: Restricted
+                        Access: Restricted!
                     </div>
                     <h1 class="text-4xl font-black uppercase mb-3 leading-none">
                         CERTIFICATES <br /> MANAGEMENT
