@@ -461,11 +461,131 @@
             transform: translate(6px, 6px) !important;
             box-shadow: 2px 2px 0px 0px #1c1b1b !important;
         }
+
+        .admin-loader {
+            position: fixed;
+            inset: 0;
+            z-index: 99999;
+            display: grid;
+            place-items: center;
+            background:
+                radial-gradient(circle at 20% 20%, rgba(204, 255, 0, 0.18), transparent 38%),
+                radial-gradient(circle at 80% 15%, rgba(0, 0, 0, 0.08), transparent 42%),
+                #fcf9f8;
+            transition: opacity 220ms ease, transform 220ms ease;
+        }
+
+        .admin-loader.is-hidden {
+            opacity: 0;
+            transform: scale(1.02);
+            pointer-events: none;
+        }
+
+        .admin-loader__panel {
+            text-align: center;
+            border: 4px solid #000000;
+            background: #ffffff;
+            padding: 2rem 2.5rem;
+            box-shadow: 10px 10px 0px 0px rgba(0, 0, 0, 1);
+        }
+
+        .admin-loader__spinner {
+            width: 40px;
+            height: 40px;
+            margin: 0 auto 0.75rem;
+            border: 4px solid #000000;
+            border-top-color: transparent;
+            border-radius: 9999px;
+            animation: adminLoaderSpin 650ms linear infinite;
+        }
+
+        .admin-loader__text {
+            font-family: 'Epilogue', sans-serif;
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: 0.2em;
+            font-size: 0.7rem;
+        }
+
+        @keyframes adminLoaderSpin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        .admin-action-loader {
+            position: fixed;
+            inset: 0;
+            z-index: 99990;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            background: rgba(252, 249, 248, 0.82);
+            backdrop-filter: blur(6px);
+        }
+
+        .admin-action-loader__panel {
+            border: 4px solid #000000;
+            background: #ffffff;
+            padding: 1.25rem 1.5rem;
+            box-shadow: 8px 8px 0px 0px rgba(0, 0, 0, 1);
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .admin-action-loader__dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 9999px;
+            background: #000000;
+            animation: adminPulse 900ms ease-in-out infinite;
+        }
+
+        .admin-action-loader__dot:nth-child(2) {
+            animation-delay: 150ms;
+        }
+
+        .admin-action-loader__dot:nth-child(3) {
+            animation-delay: 300ms;
+        }
+
+        @keyframes adminPulse {
+
+            0%,
+            100% {
+                transform: translateY(0);
+                opacity: 0.5;
+            }
+
+            50% {
+                transform: translateY(-6px);
+                opacity: 1;
+            }
+        }
     </style>
 </head>
 
 <body class="bg-background text-on-surface font-body-md min-h-screen overflow-x-hidden"
     data-admin-route="{{ request()->route()?->getName() }}">
+    <div id="admin-loader" class="admin-loader" aria-live="polite" aria-busy="true">
+        <div class="admin-loader__panel">
+            <div class="admin-loader__spinner"></div>
+            <p class="admin-loader__text">Loading Admin...</p>
+        </div>
+    </div>
+
+    <div class="admin-action-loader" wire:loading.delay.flex>
+        <div class="admin-action-loader__panel">
+            <div class="flex items-center gap-2">
+                <span class="admin-action-loader__dot"></span>
+                <span class="admin-action-loader__dot"></span>
+                <span class="admin-action-loader__dot"></span>
+            </div>
+            <span class="text-xs font-black uppercase tracking-[0.2em]">Processing</span>
+        </div>
+    </div>
+
     <!-- Halftone Texture Layer -->
     <div class="fixed inset-0 halftone-bg pointer-events-none z-0"></div>
 
@@ -556,6 +676,36 @@
             document.addEventListener('keydown', (event) => {
                 if (event.key === 'Escape') closeSidebar();
             });
+        })();
+    </script>
+
+    <script>
+        (() => {
+            const loader = document.getElementById('admin-loader');
+            if (!loader) return;
+            let hidden = false;
+
+            const hideLoader = () => {
+                if (hidden) return;
+                hidden = true;
+                loader.classList.add('is-hidden');
+                window.setTimeout(() => loader.remove(), 350);
+            };
+
+            if (document.readyState === 'complete') {
+                hideLoader();
+                return;
+            }
+
+            window.addEventListener('load', hideLoader, {
+                once: true
+            });
+            document.addEventListener('DOMContentLoaded', () => {
+                window.setTimeout(hideLoader, 500);
+            }, {
+                once: true
+            });
+            window.setTimeout(hideLoader, 3000);
         })();
     </script>
 

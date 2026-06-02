@@ -14,24 +14,45 @@
             Nurhasan crafts fullstack solutions from database to pixel that are
             fast, functional, and impossible to ignore.
         </p>
-        <div class="flex flex-wrap gap-3 md:gap-4 items-center">
+        <div class="flex flex-wrap gap-2 md:gap-4 items-center">
+            <!-- BUTTON LINKEDIN -->
+            <a href="{{ 'https://www.linkedin.com/in/nurhasans/' }}" target="_blank" rel="noopener noreferrer"
+                class="inline-flex items-center gap-1.5 bg-white text-black border-2 md:border-4 border-black px-3 py-2 md:px-4 md:py-3.5 font-black uppercase text-[10px] md:text-sm shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] md:shadow-[6px_6px_0px_0px_rgba(0,0,0,1)] hover:translate-x-0.5 hover:translate-y-0.5 hover:shadow-none transition-all">
+                <svg class="w-3 h-3 md:w-4 md:h-4 shrink-0" fill="currentColor" viewBox="0 0 24 24">
+                    <path
+                        d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z" />
+                </svg>
+                LINKEDIN
+            </a>
+
+            <!-- BUTTON GITHUB -->
+            <a href="{{ 'https://github.com/Nurhasan12' }}" target="_blank" rel="noopener noreferrer"
+                class="inline-flex items-center gap-1.5 bg-white text-black border-2 md:border-4 border-black px-3 py-2 md:px-4 md:py-3.5 font-black uppercase text-[10px] md:text-sm shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] md:shadow-[6px_6px_0px_0px_rgba(0,0,0,1)] hover:translate-x-0.5 hover:translate-y-0.5 hover:shadow-none transition-all">
+                <svg class="w-3 h-3 md:w-4 md:h-4 shrink-0" fill="currentColor" viewBox="0 0 24 24">
+                    <path
+                        d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12" />
+                </svg>
+                GITHUB
+            </a>
+
             <!-- BUTTON RESUME REQUEST -->
             <button type="button"
                 wire:click="prepareResumeRequest('{{ !empty($resume?->resume_id_path) ? 'id' : 'en' }}')"
                 {{ empty($resume?->resume_id_path) && empty($resume?->resume_en_path) ? 'disabled' : '' }}
-                class="inline-flex items-center gap-2 bg-white text-black border-2 md:border-4 border-black px-4 py-2.5 md:py-3.5 font-black uppercase text-xs md:text-sm shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] md:shadow-[6px_6px_0px_0px_rgba(0,0,0,1)] hover:translate-x-0.5 hover:translate-y-0.5 hover:shadow-none transition-all {{ empty($resume?->resume_id_path) && empty($resume?->resume_en_path) ? 'opacity-40 pointer-events-none' : '' }}">
-                <span class="material-symbols-outlined text-sm md:text-base">lock</span>
-                REQUEST RESUME{{ empty($resume?->resume_id_path) && empty($resume?->resume_en_path) ? ' N/A' : '' }}
+                class="inline-flex items-center gap-1.5 bg-white text-black border-2 md:border-4 border-black px-3 py-2 md:px-4 md:py-3.5 font-black uppercase text-[10px] md:text-sm shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] md:shadow-[6px_6px_0px_0px_rgba(0,0,0,1)] hover:translate-x-0.5 hover:translate-y-0.5 hover:shadow-none transition-all {{ empty($resume?->resume_id_path) && empty($resume?->resume_en_path) ? 'opacity-40 pointer-events-none' : '' }}">
+                <span class="material-symbols-outlined text-xs md:text-base">lock</span>
+                RESUME{{ empty($resume?->resume_id_path) && empty($resume?->resume_en_path) ? ' N/A' : '' }}
             </button>
 
             <!-- BUTTON PORTFOLIO -->
             <a href="{{ route('admin.dashboard') }}"
-                class="group inline-flex items-center gap-2 bg-black text-primary-container border-2 md:border-4 border-black px-4 py-2.5 md:py-3.5 font-black uppercase text-xs md:text-sm shadow-[4px_4px_0px_0px_rgba(204,255,0,1)] md:shadow-[6px_6px_0px_0px_rgba(204,255,0,1)] hover:translate-x-0.5 hover:translate-y-0.5 hover:shadow-none transition-all">
-                <span class="material-symbols-outlined text-sm md:text-base">dashboard</span>
+                class="group inline-flex items-center gap-1.5 bg-black text-primary-container border-2 md:border-4 border-black px-3 py-2 md:px-4 md:py-3.5 font-black uppercase text-[10px] md:text-sm shadow-[3px_3px_0px_0px_rgba(204,255,0,1)] md:shadow-[6px_6px_0px_0px_rgba(204,255,0,1)] hover:translate-x-0.5 hover:translate-y-0.5 hover:shadow-none transition-all">
+                <span class="material-symbols-outlined text-xs md:text-base">dashboard</span>
                 EXPLORE PORTFOLIO
                 <span
-                    class="material-symbols-outlined text-sm group-hover:translate-x-0.5 transition-transform">arrow_forward</span>
+                    class="material-symbols-outlined text-xs group-hover:translate-x-0.5 transition-transform">arrow_forward</span>
             </a>
+
         </div>
 
         @if ($resumeRequestOpen)
@@ -58,7 +79,7 @@
                         </div>
                     @endif
 
-                    <form class="space-y-4" wire:submit.prevent="submitResumeRequest">
+                    <form class="space-y-4 relative" wire:submit.prevent="submitResumeRequest">
                         <div>
                             <label class="block text-xs font-black uppercase mb-1.5">Name</label>
                             <input
@@ -107,6 +128,14 @@
                             class="w-full bg-black text-primary-container font-black uppercase tracking-tight py-3 border-4 border-black shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] hover:shadow-none hover:translate-x-0.5 hover:translate-y-0.5 transition-all text-base">
                             SEND REQUEST
                         </button>
+
+                        <div class="absolute inset-0 hidden items-center justify-center bg-white/80" wire:loading.flex
+                            wire:target="submitResumeRequest">
+                            <div
+                                class="border-4 border-black bg-primary-container px-4 py-2 font-black uppercase text-xs">
+                                Sending...
+                            </div>
+                        </div>
                     </form>
                 </div>
             </div>

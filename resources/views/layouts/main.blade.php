@@ -17,6 +17,81 @@
     @livewireStyles
 
     <style>
+        .site-loader {
+            position: fixed;
+            inset: 0;
+            z-index: 99999;
+            display: grid;
+            place-items: center;
+            background:
+                radial-gradient(circle at 20% 20%, rgba(204, 255, 0, 0.22), transparent 40%),
+                radial-gradient(circle at 80% 10%, rgba(0, 0, 0, 0.08), transparent 45%),
+                #fcf9f8;
+            transition: opacity 220ms ease, transform 220ms ease;
+        }
+
+        .site-loader.is-hidden {
+            opacity: 0;
+            transform: scale(1.02);
+            pointer-events: none;
+        }
+
+        .site-loader__panel {
+            text-align: center;
+            border: 4px solid #000000;
+            background: #ffffff;
+            padding: 2rem 2.5rem;
+            box-shadow: 10px 10px 0px 0px rgba(0, 0, 0, 1);
+        }
+
+        .site-loader__burst {
+            width: 60px;
+            height: 60px;
+            margin: 0 auto 1rem;
+            background: #ccff00;
+            border: 3px solid #000000;
+            clip-path: polygon(50% 0%, 62% 26%, 90% 10%, 74% 38%, 100% 50%, 74% 62%, 90% 90%, 62% 74%, 50% 100%, 38% 74%, 10% 90%, 26% 62%, 0% 50%, 26% 38%, 10% 10%, 38% 26%);
+            animation: loaderPulse 900ms ease-in-out infinite;
+        }
+
+        .site-loader__spinner {
+            width: 36px;
+            height: 36px;
+            margin: 0 auto 0.75rem;
+            border: 4px solid #000000;
+            border-top-color: transparent;
+            border-radius: 9999px;
+            animation: loaderSpin 650ms linear infinite;
+        }
+
+        .site-loader__text {
+            font-family: 'Epilogue', sans-serif;
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: 0.12em;
+            font-size: 0.75rem;
+        }
+
+        @keyframes loaderSpin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        @keyframes loaderPulse {
+
+            0%,
+            100% {
+                transform: scale(0.9);
+                box-shadow: 0 0 0 rgba(0, 0, 0, 0.1);
+            }
+
+            50% {
+                transform: scale(1.08);
+                box-shadow: 0 0 18px rgba(204, 255, 0, 0.6);
+            }
+        }
+
         /* Styling state hover sebelum aktif */
         .nav-link:not(.active-nav):hover {
             background-color: var(--primary-container, #ccff00);
@@ -190,6 +265,14 @@
 
 <body class="font-body-md text-on-surface overflow-x-hidden">
 
+    <div id="site-loader" class="site-loader" aria-live="polite" aria-busy="true">
+        <div class="site-loader__panel">
+            <div class="site-loader__burst"></div>
+            <div class="site-loader__spinner"></div>
+            <p class="site-loader__text">Loading the Chronicle...</p>
+        </div>
+    </div>
+
 
     @include('layouts.main.navbar')
 
@@ -223,6 +306,36 @@
                 }));
             @endif
         });
+    </script>
+
+    <script>
+        (() => {
+            const loader = document.getElementById('site-loader');
+            if (!loader) return;
+            let hidden = false;
+
+            const hideLoader = () => {
+                if (hidden) return;
+                hidden = true;
+                loader.classList.add('is-hidden');
+                window.setTimeout(() => loader.remove(), 350);
+            };
+
+            if (document.readyState === 'complete') {
+                hideLoader();
+                return;
+            }
+
+            window.addEventListener('load', hideLoader, {
+                once: true
+            });
+            document.addEventListener('DOMContentLoaded', () => {
+                window.setTimeout(hideLoader, 500);
+            }, {
+                once: true
+            });
+            window.setTimeout(hideLoader, 3000);
+        })();
     </script>
 </body>
 

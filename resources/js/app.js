@@ -164,6 +164,35 @@ document.addEventListener(
     true,
 );
 
+document.addEventListener(
+    "click",
+    (event) => {
+        const link = event.target.closest("a[data-route-order]");
+        if (!link) return;
+        if (link.hasAttribute("wire:navigate")) return;
+        if (link.target && link.target !== "_self") return;
+        if (link.hasAttribute("download")) return;
+
+        const href = link.getAttribute("href");
+        if (!href || href.startsWith("#")) return;
+
+        const targetOrder = Number(link.dataset.routeOrder || "0");
+        const currentOrder = routeOrder[getCurrentRouteName()] ?? 0;
+
+        setTransitionDirection(targetOrder >= currentOrder ? "down" : "up");
+        playRouteTransition();
+
+        const pageShell = getPageShell();
+        if (pageShell) pageShell.classList.add("is-exiting");
+
+        event.preventDefault();
+        window.setTimeout(() => {
+            window.location.href = href;
+        }, 140);
+    },
+    true,
+);
+
 if (getPageShell()) {
     syncCurrentRoute();
     playPageEnterAnimation();

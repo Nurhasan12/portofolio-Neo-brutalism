@@ -61,7 +61,7 @@
                 </div>
             @endif
 
-            <form class="space-y-4 sm:space-y-6" method="POST" action="{{ route('contact.store') }}"
+            <form class="space-y-4 sm:space-y-6 relative" method="POST" action="{{ route('contact.store') }}"
                 wire:submit.prevent="submitContact">
                 @csrf
                 <div>
@@ -109,6 +109,13 @@
                     class="w-full bg-primary-container text-black font-black uppercase tracking-tight py-3 border-4 border-black shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] hover:shadow-none hover:translate-x-0.5 hover:translate-y-0.5 transition-all text-base sm:text-xl">
                     SEND SIGNAL
                 </button>
+
+                <div class="absolute inset-0 hidden items-center justify-center bg-white/80" wire:loading.flex
+                    wire:target="submitContact">
+                    <div class="border-4 border-black bg-primary-container px-4 py-2 font-black uppercase text-xs">
+                        Sending...
+                    </div>
+                </div>
             </form>
         </div>
 
