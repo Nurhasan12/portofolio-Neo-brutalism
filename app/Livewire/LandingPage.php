@@ -37,7 +37,7 @@ class LandingPage extends Component
 
     public function render()
     {
-        $projects = Project::latest()->take(6)->get();
+        $projects = Project::orderByDesc('is_pinned')->latest()->take(6)->get();
         $totalProjects = Project::count();
         $websiteMobileProjects = Project::whereIn('sector', ['Website', 'Mobile App'])->count();
         $aiProjects = Project::where('sector', 'AI Applications')->count();

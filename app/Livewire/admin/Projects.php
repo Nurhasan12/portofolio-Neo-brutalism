@@ -12,6 +12,9 @@ class Projects extends Component
     use WithFileUploads;
 
     public $showModal = false;
+    public string $modalMode = 'create';
+    public ?int $editingProjectId = null;
+    public ?string $assetPreview = null;
 
     public $title = '';
     public $sector = '';
@@ -20,13 +23,21 @@ class Projects extends Component
     public $status = '';
     public $tech_stack = [];
     public $documentation = '';
+    public bool $is_pinned = false;
 
     public $asset;
 
     public $availableStacks = [
         'Laravel',
         'CodeIgniter',
+        'React Native',
+        'Vue.js',
+        'Angular',
+        'Vite',
+        'React',
         'Python',
+        'PHP',
+        'JavaScript',
         'Django',
         'Node.js',
         'Swift',
@@ -35,6 +46,7 @@ class Projects extends Component
         'React',
         'Livewire',
         'Tailwind',
+        'Bootstrap',
         'MySQL',
         'SQLServer',
         'AlpineJS',
@@ -51,6 +63,7 @@ class Projects extends Component
             'deployment_date' => 'nullable|date',
             'status' => 'nullable|string|max:255',
             'documentation' => 'nullable|string',
+            'is_pinned' => 'boolean',
 
             'asset' => 'nullable|image|max:2048',
         ];
@@ -58,6 +71,10 @@ class Projects extends Component
 
     public function save()
     {
+        if ($this->modalMode === 'view') {
+            return;
+        }
+
         if (! auth()->check()) {
             $this->dispatch('portfolio-swal', title: 'Access Denied', text: 'You must be logged in to perform this action.', icon: 'error');
             return;
@@ -71,30 +88,70 @@ class Projects extends Component
                 $path = $this->asset->store('projects', 'public');
             }
 
-            Project::create([
-                'title' => $this->title,
-                'sector' => $this->sector,
-                'brief' => $this->brief,
-                'tech_stack' => $this->tech_stack,
-                'deployment_date' => $this->deployment_date,
-                'status' => $this->status,
-                'asset' => $path,
-                'documentation' => $this->documentation,
-            ]);
+            if ($this->modalMode === 'edit' && $this->editingProjectId) {
+                $project = Project::find($this->editingProjectId);
 
-            $this->dispatch('project-created');
+                if (! $project) {
+                    $this->dispatch(
+                        'portfolio-swal',
+                        title: 'Project Missing',
+                        text: 'The selected project was not found.',
+                        icon: 'error'
+                    );
+
+                    return;
+                }
+
+                if ($path && $project->asset && Storage::disk('public')->exists($project->asset)) {
+                    Storage::disk('public')->delete($project->asset);
+                }
+
+                $project->update([
+                    'title' => $this->title,
+                    'sector' => $this->sector,
+                    'brief' => $this->brief,
+                    'tech_stack' => $this->tech_stack,
+                    'deployment_date' => $this->deployment_date,
+                    'status' => $this->status,
+                    'asset' => $path ?? $project->asset,
+                    'documentation' => $this->documentation,
+                    'is_pinned' => $this->is_pinned,
+                ]);
+
+                $this->dispatch('project-updated');
+            } else {
+                Project::create([
+                    'title' => $this->title,
+                    'sector' => $this->sector,
+                    'brief' => $this->brief,
+                    'tech_stack' => $this->tech_stack,
+                    'deployment_date' => $this->deployment_date,
+                    'status' => $this->status,
+                    'asset' => $path,
+                    'documentation' => $this->documentation,
+                    'is_pinned' => $this->is_pinned,
+                ]);
+
+                $this->dispatch('project-created');
+            }
+
             $this->dispatch(
                 'portfolio-swal',
-                title: 'Project Saved',
-                text: 'Project has been added to the portfolio.',
+                title: $this->modalMode === 'edit' ? 'Project Updated' : 'Project Saved',
+                text: $this->modalMode === 'edit'
+                    ? 'Project changes have been saved.'
+                    : 'Project has been added to the portfolio.',
                 icon: 'success'
             );
+
+            // capture mode before reset so flash message is accurate
+            $mode = $this->modalMode;
 
             $this->resetForm();
 
             $this->showModal = false;
 
-            session()->flash('success', 'Project created successfully.');
+            session()->flash('success', $mode === 'edit' ? 'Project updated successfully.' : 'Project created successfully.');
         } catch (\Throwable $e) {
             $this->dispatch(
                 'portfolio-swal',
@@ -140,6 +197,9 @@ class Projects extends Component
 
     public function resetForm()
     {
+        $this->modalMode = 'create';
+        $this->editingProjectId = null;
+        $this->assetPreview = null;
         $this->title = '';
         $this->sector = '';
         $this->brief = '';
@@ -148,16 +208,81 @@ class Projects extends Component
         $this->status = '';
         $this->asset = null;
         $this->documentation = '';
+        $this->is_pinned = false;
     }
 
     public function openModal()
     {
         $this->resetForm();
+        $this->modalMode = 'create';
+        $this->showModal = true;
+    }
+
+    protected function fillFormFromProject(Project $project): void
+    {
+        $this->title = $project->title ?? '';
+        $this->sector = $project->sector ?? '';
+        $this->brief = $project->brief ?? '';
+        $this->deployment_date = $project->deployment_date ? (string) $project->deployment_date : '';
+        $this->status = $project->status ?? '';
+        $this->tech_stack = $project->tech_stack ?? [];
+        $this->documentation = $project->documentation ?? '';
+        $this->is_pinned = (bool) $project->is_pinned;
+        $this->assetPreview = $project->asset;
+        $this->asset = null;
+        $this->editingProjectId = $project->id;
+    }
+
+    public function viewProject(int $projectId): void
+    {
+        $project = Project::find($projectId);
+
+        if (! $project) {
+            $this->dispatch(
+                'portfolio-swal',
+                title: 'Project Missing',
+                text: 'The selected project was not found.',
+                icon: 'error'
+            );
+
+            return;
+        }
+
+        $this->resetForm();
+        $this->fillFormFromProject($project);
+        $this->modalMode = 'view';
+        $this->showModal = true;
+    }
+
+    public function editProject(int $projectId): void
+    {
+        if (! auth()->check()) {
+            $this->dispatch('portfolio-swal', title: 'Access Denied', text: 'You must be logged in to perform this action.', icon: 'error');
+            return;
+        }
+
+        $project = Project::find($projectId);
+
+        if (! $project) {
+            $this->dispatch(
+                'portfolio-swal',
+                title: 'Project Missing',
+                text: 'The selected project was not found.',
+                icon: 'error'
+            );
+
+            return;
+        }
+
+        $this->resetForm();
+        $this->fillFormFromProject($project);
+        $this->modalMode = 'edit';
         $this->showModal = true;
     }
 
     public function closeModal()
     {
+        $this->resetForm();
         $this->showModal = false;
     }
 
@@ -168,7 +293,7 @@ class Projects extends Component
         ->pluck('total', 'status');
 
     return view('livewire.admin.projects', [
-        'projects' => Project::latest()->get(),
+        'projects' => Project::orderByDesc('is_pinned')->latest()->get(),
 
         'activeCount' => $statusCounts['active'] ?? 0,
 
@@ -176,6 +301,39 @@ class Projects extends Component
 
         'doneCount' => $statusCounts['done'] ?? 0,
     ]);
+    }
+
+    public function togglePin(int $projectId): void
+    {
+        if (! auth()->check()) {
+            $this->dispatch('portfolio-swal', title: 'Access Denied', text: 'You must be logged in to perform this action.', icon: 'error');
+            return;
+        }
+
+        $project = Project::find($projectId);
+
+        if (! $project) {
+            $this->dispatch(
+                'portfolio-swal',
+                title: 'Project Missing',
+                text: 'The selected project was not found.',
+                icon: 'error'
+            );
+
+            return;
+        }
+
+        $project->is_pinned = ! $project->is_pinned;
+        $project->save();
+
+        $this->dispatch(
+            'portfolio-swal',
+            title: $project->is_pinned ? 'Project Pinned' : 'Project Unpinned',
+            text: $project->is_pinned
+                ? 'Project is now highlighted at the top.'
+                : 'Project removed from the highlighted list.',
+            icon: 'success'
+        );
     }
     
 }

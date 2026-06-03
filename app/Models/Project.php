@@ -15,9 +15,11 @@ class Project extends Model
         'status',
         'asset',
         'documentation',
+        'is_pinned',
     ];
 
     protected $casts = [
         'tech_stack' => 'array',
+        'is_pinned' => 'boolean',
     ];
 }

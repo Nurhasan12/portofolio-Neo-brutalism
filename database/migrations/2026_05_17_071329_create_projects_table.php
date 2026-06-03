@@ -22,6 +22,7 @@ return new class extends Migration
             $table->string('status')->nullable();
             $table->string('asset')->nullable();
             $table->string('documentation')->nullable();
+            $table->boolean('is_pinned')->default(false);
             $table->timestamps();
         });
     }
