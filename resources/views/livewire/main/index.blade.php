@@ -25,7 +25,4 @@
 
     <!-- CLASSIFIED INQUIRY (CONTACT) -->
     @include('livewire.main.contacts')
-
-    <!-- ARCHIVE (CLASSIFIED MISSIONS) -->
-    @include('livewire.main.missions')
 </div>

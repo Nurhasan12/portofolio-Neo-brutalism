@@ -1,123 +1,112 @@
-<section class="mb-12 md:mb-20" id="education">
-    <!-- SECTION HEADER: Flex-grow garis hitam disesuaikan agar teks tidak tercekik -->
-    <div class="flex items-center gap-2 sm:gap-4 mb-6" data-reveal style="--reveal-delay: 0ms;">
-        <div class="h-2 sm:h-4 bg-black flex-grow"></div>
-        <h2
-            class="font-headline-lg text-black uppercase italic text-2xl sm:text-4xl md:text-5xl font-black tracking-tighter text-center whitespace-nowrap">
-            POWER-UP <span class="bg-primary-container px-2 sm:px-4 text-black not-italic">Education</span>
+<!-- 4. EDUCATION SECTION -->
+<!-- Dikunci dengan max-w-5xl dan mx-auto agar tetap terpusat di tengah layar secara seimbang -->
+<section class="reveal mb-5 md:mb-10 relative active w-full mx-auto px-4 sm:px-8" id="education">
+    <div class="absolute inset-0 halftone opacity-[0.03] pointer-events-none"></div>
+
+    <!-- Header Section: Mengikuti standarisasi header baru yang konsisten -->
+    <div class="border-b-4 border-black mb-10 pb-3 relative z-10 w-full" data-reveal style="--reveal-delay: 0ms;">
+        <h2 class="font-headline-lg text-zinc-900 uppercase italic font-black text-2xl sm:text-4xl md:text-5xl tracking-tighter">
+            ACADEMIC <span class="text-zinc-400 not-italic font-normal">TIMELINE</span>
         </h2>
-        <div class="h-2 sm:h-4 bg-black flex-grow"></div>
+        <div class="flex justify-between items-center mt-2 gap-2 text-[9px] sm:text-[10px] font-black uppercase text-zinc-500">
+            <span class="tracking-[0.1em] sm:tracking-[0.2em] shrink-0">
+                <span class="sm:hidden">EDU ED. • VOL. 88</span>
+                <span class="hidden sm:inline">EDUCATION EDITION • VOL. 88 • NO. 505</span>
+            </span>
+            <span class="tracking-wider shrink-0 text-right text-zinc-400">RECORDS: VERIFIED;</span>
+        </div>
     </div>
 
-    <!-- POSTER KONTAINER: Padding dikurangi di mobile agar space foto & teks lebih luas -->
-    <div class="wanted-border bg-[#f1e6d2] p-4 sm:p-8 md:p-12 shadow-[8px_8px_0px_0px_rgba(0,0,0,1)] md:shadow-[16px_16px_0px_0px_rgba(0,0,0,1)] relative overflow-hidden"
+    <!-- Kotak Utama Kontainer: Menggunakan bg-zinc-50/50 lembut tanpa border kasar -->
+    <div class="w-full bg-zinc-50/50 p-6 sm:p-8 md:p-12 rounded-2xl border border-zinc-100/80 relative z-10 mx-auto"
         data-reveal style="--reveal-delay: 100ms;">
-        <div class="absolute inset-0 halftone opacity-20 pointer-events-none"></div>
 
-        <!-- HEADER POSTER: Ukuran WANTED diturunkan drastis di mobile -->
-        <div class="text-center relative z-10 mb-6 md:mb-8">
-            <h2 class="font-black uppercase tracking-tighter text-black mb-2 flex flex-col items-center">
-                <span
-                    class="bg-primary-container px-4 py-1 sm:px-8 sm:py-2 transform -rotate-1 shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] md:shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] text-4xl sm:text-7xl md:text-8xl">
-                    WANTED
-                </span>
-                <span
-                    class="mt-2 block border-y-2 sm:border-y-4 border-black w-full py-1 text-sm sm:text-4xl md:text-6xl italic font-black">
-                    FOR ACADEMIC EXCELLENCE
-                </span>
-            </h2>
-            <div
-                class="inline-block bg-black text-primary-container px-4 py-1.5 sm:px-6 sm:py-2 text-xs sm:text-base font-headline-md uppercase mt-2 shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] md:shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]">
-                REWARD: HIGHLY KNOWLEDGEABLE
-            </div>
-        </div>
-
-        <!-- GRID UTAMA -->
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 md:gap-12 items-center relative z-10">
-            <!-- FOTO PROFIL: Ukuran bingkai mengecil di mobile agar tidak mendominasi layar -->
+        <!-- GRID UTAMA: 2 Kolom Asimetris Seimbang (4 Kolom Foto, 8 Kolom Detail) -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 md:gap-12 items-start">
+            
+            <!-- SISI KIRI: FOTO PROFIL MINIMALIS (4/12 Kolom) -->
             <div class="lg:col-span-4 flex flex-col items-center" data-reveal style="--reveal-delay: 180ms;">
-                <div
-                    class="border-4 md:border-8 border-black bg-white p-1.5 md:p-2 shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] md:shadow-[8px_8px_0px_0px_rgba(0,0,0,1)] transform rotate-2">
-                    <div class="w-48 h-48 sm:w-64 sm:h-64 bg-zinc-200 overflow-hidden grayscale contrast-150 relative">
-                        <div class="absolute inset-0 halftone opacity-40"></div>
-                        <img alt="Portrait of Nurhasan" class="w-full h-full object-cover mix-blend-multiply"
-                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuBlSQGtzGStP2t-jo4mqwDv3YlnaQU3cBoMcaDY5FopcUFjTTd71vfMuyVfngRKKtu56o2daejrW4c0FeFI36JxlVEVra1DWulN3_FGRdeCkI3dMAYnMTE5CGMxX5oEpDNsJKrw7TPGfrcKA29pW1updbi998S9lkj7DqC1rUnIX_U4BzEpqzpCaxmElEpTXg4TqH8aPZryrTXBvasEMflTRzC9zT7WGHobtZYL34QstOcouDWI9KSvl0dDTyOqrrsreulbIHG1I_wb" />
+                <div class="bg-white border border-zinc-200/80 p-2 rounded-2xl shadow-xl shadow-zinc-200/40 w-full max-w-[260px] lg:max-w-full">
+                    <div class="aspect-square bg-zinc-100 overflow-hidden rounded-xl relative">
+                        <div class="absolute inset-0 halftone opacity-[0.02]"></div>
+                        <!-- Foto Profil Berwarna Asli Tanpa Efek Grayscale Komik -->
+                        <img alt="Portrait of Nurhasan" class="w-full h-full object-cover transition-transform duration-500 hover:scale-102"
+                            src="{{ asset('Nurhasan.jpg') }}" />
                     </div>
                 </div>
-                <p
-                    class="mt-4 text-sm sm:text-base font-headline-md uppercase text-center border-b-2 sm:border-b-4 border-black inline-block font-black">
-                    NURHASAN "THE ARCHITECT"
-                </p>
+                <h3 class="mt-4 text-xs font-black uppercase tracking-widest text-zinc-800 text-center flex items-center gap-2">
+                    <span class="w-1.5 h-1.5 bg-zinc-900 rounded-full"></span> NURHASAN
+                </h3>
+                <p class="text-[9px] font-bold tracking-widest text-zinc-400 mt-1 uppercase">WEB ARCHITECT</p>
             </div>
 
-            <!-- DETAIL EDUKASI -->
-            <div class="lg:col-span-8" data-reveal style="--reveal-delay: 260ms;">
-                <h3
-                    class="text-xl sm:text-3xl font-black uppercase mb-6 md:mb-8 italic underline decoration-primary-container decoration-4 sm:decoration-8">
-                    CRIMINAL RECORD: EDUCATION
+            <!-- SISI KANAN: DETAIL LINIMASA PENDIDIKAN (8/12 Kolom) -->
+            <div class="lg:col-span-8 w-full" data-reveal style="--reveal-delay: 260ms;">
+                <h3 class="text-xs font-bold uppercase tracking-widest text-zinc-400 mb-8 flex items-center gap-2">
+                    <span class="w-1.5 h-1.5 bg-zinc-400 rounded-full"></span> QUALIFICATIONS & CREDENTIALS
                 </h3>
-                <div class="space-y-6 md:space-y-10">
+                
+                <div class="space-y-8 md:space-y-10 relative border-l border-zinc-200/80 pl-6 sm:pl-8 ml-2">
 
-                    <!-- Item EdukASI 1 -->
-                    <div class="relative pl-6 sm:pl-8 border-l-4 border-black" data-reveal
-                        style="--reveal-delay: 320ms;">
-                        <div class="absolute -left-[9px] top-1 w-3 h-3 bg-black rounded-full"></div>
+                    <!-- ITEM EDUKASI 1: Universitas Utama -->
+                    <div class="relative" data-reveal style="--reveal-delay: 320ms;">
+                        <!-- Penanda Titik Garis Waktu Minimalis -->
+                        <div class="absolute -left-[29px] sm:active:-left-[37px] top-1 w-2.5 h-2.5 bg-zinc-900 rounded-full border-4 border-white box-content shadow-sm"></div>
+                        
                         <div class="space-y-1">
-                            <p class="font-label-bold text-[10px] uppercase text-zinc-600">LAST SEEN AT (LOCATION):</p>
-                            <p class="font-headline-md uppercase text-lg sm:text-2xl font-black leading-tight">
+                            <p class="text-[9px] font-bold uppercase tracking-wider text-zinc-400">INSTITUTION</p>
+                            <h4 class="text-sm sm:text-base font-black uppercase text-zinc-900 tracking-tight leading-tight">
                                 SULTAN AGUNG ISLAMIC UNIVERSITY (UNISSULA)
-                            </p>
+                            </h4>
                         </div>
-                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 sm:gap-4 mt-3">
+                        
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-4 pt-4 border-t border-zinc-100">
                             <div>
-                                <p class="font-label-bold text-[10px] uppercase text-zinc-600">CHARGE (DEGREE):</p>
-                                <p class="text-sm sm:text-base font-body-lg font-bold uppercase">Bachelor Of COMPUTER
-                                    SCIENCE</p>
+                                <p class="text-[9px] font-bold uppercase tracking-wider text-zinc-400 mb-0.5">MAJOR / DEGREE</p>
+                                <p class="text-xs font-bold uppercase text-zinc-700">BACHELOR OF INFORMATICS ENGINEERING</p>
                             </div>
                             <div>
-                                <p class="font-label-bold text-[10px] uppercase text-zinc-600">DATE OF OFFENSE
-                                    (ENROLLED):</p>
-                                <p class="text-sm sm:text-base font-body-lg font-bold uppercase text-primary">2022 -
-                                    2026 · GPA 3.80</p>
+                                <p class="text-[9px] font-bold uppercase tracking-wider text-zinc-400 mb-0.5">PERIOD & PERFORMANCE</p>
+                                <p class="text-xs font-black uppercase text-zinc-900 tracking-wide">2022 - 2026 · GPA 3.80</p>
                             </div>
                         </div>
                     </div>
 
-                    <!-- Item Edukasi 2 -->
-                    <div class="relative pl-6 sm:pl-8 border-l-4 border-black" data-reveal
-                        style="--reveal-delay: 420ms;">
-                        <div class="absolute -left-[9px] top-1 w-3 h-3 bg-black rounded-full"></div>
+                    <!-- ITEM EDUKASI 2: Pertukaran Mahasiswa -->
+                    <div class="relative" data-reveal style="--reveal-delay: 420ms;">
+                        <!-- Penanda Titik Garis Waktu Minimalis -->
+                        <div class="absolute -left-[29px] sm:active:-left-[37px] top-1 w-2.5 h-2.5 bg-zinc-400 rounded-full border-4 border-white box-content shadow-sm"></div>
+                        
                         <div class="space-y-1">
-                            <p class="font-label-bold text-[10px] uppercase text-zinc-600">LAST SEEN AT (LOCATION):</p>
-                            <p class="font-headline-md uppercase text-lg sm:text-2xl font-black leading-tight">
+                            <p class="text-[9px] font-bold uppercase tracking-wider text-zinc-400">EXCHANGE PROGRAM</p>
+                            <h4 class="text-sm sm:text-base font-black uppercase text-zinc-900 tracking-tight leading-tight">
                                 SAM RATULANGI UNIVERSITY, MANADO
-                            </p>
+                            </h4>
                         </div>
-                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 sm:gap-4 mt-3">
+                        
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-4 pt-4 border-t border-zinc-100">
                             <div>
-                                <p class="font-label-bold text-[10px] uppercase text-zinc-600">CHARGE (DEGREE):</p>
-                                <p class="text-sm sm:text-base font-body-lg font-bold uppercase">STUDENT EXCHANGE — PMM
-                                    BATCH 4</p>
+                                <p class="text-[9px] font-bold uppercase tracking-wider text-zinc-400 mb-0.5">PROGRAM SCHEME</p>
+                                <p class="text-xs font-bold uppercase text-zinc-700">MERDEKA STUDENT EXCHANGE (PMM BATCH 4)</p>
                             </div>
                             <div>
-                                <p class="font-label-bold text-[10px] uppercase text-zinc-600">DATE OF OFFENSE:</p>
-                                <p class="text-sm sm:text-base font-body-lg font-bold uppercase text-primary">FEB - JUNE
-                                    2024</p>
+                                <p class="text-[9px] font-bold uppercase tracking-wider text-zinc-400 mb-0.5">PERIOD</p>
+                                <p class="text-xs font-black uppercase text-zinc-900 tracking-wide">FEB - JUNE 2024</p>
                             </div>
                         </div>
                     </div>
 
                 </div>
 
-                <!-- FOOTER / WARNING BOX -->
-                <div class="mt-8 md:mt-12 p-3 sm:p-4 border-2 border-dashed border-black bg-white/50" data-reveal
+                <!-- FOOTER / TECHNICAL WARNING BOX -->
+                <div class="mt-10 p-4 rounded-xl border border-zinc-200 bg-white/60 shadow-sm" data-reveal
                     style="--reveal-delay: 520ms;">
-                    <p class="text-[10px] sm:text-xs font-black uppercase italic leading-tight tracking-wide">
-                        CAUTION: THIS INDIVIDUAL IS ARMED WITH LARAVEL, PYTHON & MACHINE LEARNING — LAST SEEN TURNING
-                        COMPLEX PROBLEMS INTO CLEAN, DEPLOYABLE CODE.
+                    <p class="text-[10px] sm:text-xs font-bold text-zinc-500 uppercase leading-relaxed tracking-wide text-justify">
+                        <span class="text-zinc-900 font-black">CORE COMPETENCY NOTE:</span> THIS INDIVIDUAL FOCUSES ON FULLSTACK SOLUTIONS, ARMED WITH LARAVEL, PYTHON, AND APPLIED MACHINE LEARNING SYSTEM ANALYSIS — TURNING COMPLEX LOGICAL PROBLEMS INTO CLEAN, SCALABLE DEPLOYABLE ARCHITECTURE.
                     </p>
                 </div>
             </div>
+            
         </div>
     </div>
 </section>
