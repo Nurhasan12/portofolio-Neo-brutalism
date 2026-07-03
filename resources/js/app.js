@@ -95,20 +95,21 @@ const initRevealObserver = () => {
             for (const entry of entries) {
                 if (entry.isIntersecting) {
                     entry.target.classList.add("active");
-                } else {
-                    entry.target.classList.remove("active");
+                    revealObserver.unobserve(entry.target);
                 }
             }
         },
         {
             root: null,
-            threshold: 0.18,
-            rootMargin: "0px 0px -10% 0px",
+            threshold: 0.05,
+            rootMargin: "0px 0px -5% 0px",
         },
     );
 
     revealElements.forEach((element) => {
-        revealObserver.observe(element);
+        if (!element.classList.contains("active")) {
+            revealObserver.observe(element);
+        }
     });
 };
 
