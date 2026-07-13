@@ -21,118 +21,129 @@
         </section>
 
         <!-- Projects Table / Neo-Brutalist Grid -->
-        <div class="neo-card p-0 overflow-hidden border-2 md:border-4 border-on-background">
-            <div class="bg-on-background p-3 text-surface flex items-center justify-between flex-wrap gap-2">
-                <h3 class="text-sm md:text-base font-bold uppercase tracking-wider">Active Operations</h3>
-                <div class="flex gap-1.5 text-[10px] md:text-xs">
-                    <span class="bg-primary px-2 py-0.5 font-bold">LIVE: {{ $activeCount }}</span>
-                    <span class="bg-primary-container text-on-primary-container px-2 py-0.5 font-bold">PENDING:
+        <!-- Projects Grid - Clean & Modern Minimalist Layout -->
+        <div class="space-y-6">
+            <!-- Header Operations Status - Streamlined -->
+            <div class="flex items-center justify-between flex-wrap gap-4 py-2 border-b border-on-background/10">
+                <div class="flex items-center gap-2">
+                    <span class="w-2 h-2 rounded-full bg-primary animate-pulse"></span>
+                    <h3 class="text-sm font-semibold tracking-wider uppercase text-on-surface-variant">Active Operations
+                    </h3>
+                </div>
+                <div class="flex gap-2 text-[11px] font-medium">
+                    <span class="bg-primary/10 text-primary px-3 py-1 rounded-full">Live: {{ $activeCount }}</span>
+                    <span class="bg-amber-500/10 text-amber-600 px-3 py-1 rounded-full">Pending:
                         {{ $pendingCount }}</span>
-                    <span class="bg-secondary-fixed text-on-secondary-fixed px-2 py-0.5 font-bold">ARCHIVED:
+                    <span class="bg-on-surface/5 text-on-surface-variant px-3 py-1 rounded-full">Archived:
                         {{ $doneCount }}</span>
                 </div>
             </div>
-            <div class="overflow-x-auto w-full">
-                <table class="w-full text-left border-collapse min-w-[600px] md:min-w-full">
-                    <thead
-                        class="border-b-2 md:border-b-4 border-on-background bg-surface-container-high text-xs md:text-sm">
-                        <tr>
-                            <th class="p-3 font-bold uppercase tracking-wider">Project Title</th>
-                            <th class="p-3 font-bold uppercase tracking-wider">Tech Stack</th>
-                            <th class="p-3 font-bold uppercase tracking-wider">Deployment</th>
-                            <th class="p-3 font-bold uppercase tracking-wider">Sector</th>
-                            <th class="p-3 font-bold uppercase tracking-wider text-right">Actions</th>
-                        </tr>
-                    </thead>
-                    <tbody class="divide-y-2 divide-on-background text-xs md:text-sm">
-                        <!-- Row 1 -->
-                        @forelse ($projects as $project)
-                            <tr class="hover:bg-primary-container/10 transition-colors group">
-                                <td class="p-3">
-                                    <div class="flex items-center gap-3">
-                                        <div
-                                            class="w-8 h-8 md:w-10 md:h-10 border-2 border-on-background overflow-hidden flex-shrink-0">
 
-                                            @if ($project->asset)
-                                                <img class="w-full h-full object-cover"
-                                                    src="{{ asset('storage/' . $project->asset) }}"
-                                                    alt="{{ $project->title }}">
-                                            @else
-                                                <img class="w-full h-full object-cover"
-                                                    data-alt="Futuristic server room"
-                                                    src="https://lh3.googleusercontent.com/aida-public/AB6AXuAT8sx_S_n3zE5GeR0JE6s70WpK9Qw8M9nTUeXnMBJEvo7cRG24CpYcw6NvPF0_q5_17NwoKc1TK32jnKda1HOXJFo4lbROoncGONdvlBmy3frAPPmLJYyjzgekKVwu3radL6wvJoXbnqhufhsS8NHTDr2jXpSoHeVUtuD9GvFiEn_IUNK4U4wHvNz1xwC64do9nLn9bgkzyaEUda67_fRWm5U2zfXqHGUVRM6EvBnhUfYnG-Lr5wyGaLDLp4L8x2CtNtQq5gf8E42s" />
-                                            @endif
-                                        </div>
-                                        <span
-                                            class="font-bold underline decoration-2 decoration-primary underline-offset-2 tracking-tight">{{ $project->title }}</span>
-                                    </div>
-                                </td>
-                                <td class="p-3">
-                                    <div class="flex flex-wrap gap-1">
-                                        @foreach ($project->tech_stack as $tech)
-                                            <span
-                                                class="px-2 py-0.5 bg-on-background text-surface text-[9px] font-bold uppercase">{{ $tech }}</span>
-                                        @endforeach
-                                    </div>
-                                </td>
-                                <td class="p-3 font-mono text-on-surface-variant font-bold text-[11px] md:text-xs">
-                                    {{ $project->deployment_date }}</td>
-                                <td class="p-3">
+            <!-- Grid Container: Spacing Dilebarkan ke gap-6 untuk Efek Lega -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                @forelse ($projects as $project)
+                    <div
+                        class="group flex flex-col justify-between bg-surface rounded-2xl border border-on-background/5 shadow-sm hover:shadow-md hover:border-on-background/10 transition-all duration-300 overflow-hidden project-card-item">
+
+                        <!-- Image / Asset Section - Clean Rounded Corner inside -->
+                        <div
+                            class="relative aspect-[16/10] w-full overflow-hidden bg-surface-container-low flex-shrink-0">
+                            @if ($project->asset)
+                                <img class="w-full h-full object-cover group-hover:scale-102 transition-transform duration-500 ease-out"
+                                    src="{{ asset('storage/' . $project->asset) }}" alt="{{ $project->title }}">
+                            @else
+                                <div
+                                    class="w-full h-full bg-gradient-to-br from-primary/5 to-primary/10 flex items-center justify-center">
+                                    <span class="material-symbols-outlined text-4xl text-primary/20">grid_view</span>
+                                </div>
+                            @endif
+
+                            <!-- Sector Badge - Floating Clean Minimalist -->
+                            <span
+                                class="absolute top-3 left-3 px-2.5 py-1 bg-surface/90 backdrop-blur-md text-on-surface text-[10px] font-medium tracking-wide uppercase rounded-md shadow-sm border border-on-background/5">
+                                {{ $project->sector }}
+                            </span>
+                        </div>
+
+                        <!-- Content Body - Lebih Lega dengan Padding p-5 dan Spacing Teratur -->
+                        <div class="p-5 flex-1 flex flex-col justify-between space-y-4">
+                            <div class="space-y-1.5">
+                                <h4
+                                    class="font-semibold text-base text-on-surface tracking-tight group-hover:text-primary transition-colors duration-200">
+                                    {{ $project->title }}
+                                </h4>
+                                <p class="text-on-surface-variant/70 text-[11px] flex items-center gap-1.5 font-medium">
+                                    <span class="material-symbols-outlined text-sm opacity-60">calendar_today</span>
+                                    Deployed {{ $project->deployment_date }}
+                                </p>
+                            </div>
+
+                            <!-- Tech Stack Badges - Pill Style & Soft Color -->
+                            <div class="flex flex-wrap gap-1.5 pt-1">
+                                @foreach ($project->tech_stack as $tech)
                                     <span
-                                        class="px-2 py-0.5 bg-on-background text-surface text-[9px] font-black uppercase">{{ $project->sector }}</span>
-                                </td>
-                                <td class="p-3 text-right">
-                                    <div class="flex justify-end gap-1.5">
-                                        @auth
-                                            <button type="button" wire:click="togglePin({{ $project->id }})"
-                                                class="p-1.5 border-2 border-on-background hover:bg-primary-container transition-all active:translate-y-0.5"
-                                                title="{{ $project->is_pinned ? 'Unpin project' : 'Pin project' }}">
-                                                <span class="material-symbols-outlined text-sm"
-                                                    @if ($project->is_pinned) style="font-variation-settings: 'FILL' 1;" @endif
-                                                    data-icon="push_pin">push_pin</span>
-                                            </button>
-                                        @else
-                                            <button
-                                                class="p-1.5 border-2 border-on-background opacity-50 cursor-not-allowed"
-                                                disabled aria-disabled="true">
-                                                <span class="material-symbols-outlined text-sm"
-                                                    data-icon="push_pin">push_pin</span>
-                                            </button>
-                                        @endauth
-                                        <button type="button" wire:click="viewProject({{ $project->id }})"
-                                            class="p-1.5 border-2 border-on-background hover:bg-primary transition-all active:translate-y-0.5">
-                                            <span class="material-symbols-outlined text-sm"
-                                                data-icon="visibility">visibility</span>
-                                        </button>
-                                        @auth
-                                            <button type="button" wire:click="editProject({{ $project->id }})"
-                                                class="p-1.5 border-2 border-on-background hover:bg-secondary-fixed transition-all active:translate-y-0.5">
-                                                <span class="material-symbols-outlined text-sm" data-icon="edit">edit</span>
-                                            </button>
-                                            <button type="button"
-                                                onclick="return portfolioConfirmLivewireAction(event, { title: 'Delete Project', text: 'Are you sure you want to delete this project?', confirmText: 'Yes, delete it' }, 'deleteProject', {{ $project->id }})"
-                                                class="p-1.5 border-2 border-on-background hover:bg-error hover:text-on-error transition-all active:translate-y-0.5"><span
-                                                    class="material-symbols-outlined text-sm"
-                                                    data-icon="delete">delete</span></button>
-                                        @else
-                                            <button
-                                                class="p-1.5 border-2 border-on-background opacity-50 cursor-not-allowed"
-                                                disabled aria-disabled="true"><span
-                                                    class="material-symbols-outlined text-sm"
-                                                    data-icon="edit">edit</span></button>
-                                            <button type="button"
-                                                class="p-1.5 border-2 border-on-background opacity-50 cursor-not-allowed"
-                                                disabled aria-disabled="true"><span
-                                                    class="material-symbols-outlined text-sm"
-                                                    data-icon="delete">delete</span></button>
-                                        @endauth
-                                    </div>
-                                </td>
-                            </tr>
-                        @empty
-                        @endforelse
-                    </tbody>
-                </table>
+                                        class="px-2.5 py-0.5 bg-surface-container text-on-surface-variant text-[10px] font-medium rounded-md border border-on-background/[0.03]">
+                                        {{ $tech }}
+                                    </span>
+                                @endforeach
+                            </div>
+                        </div>
+
+                        <!-- Action Buttons - Borderless & Clean Soft Interaction -->
+                        <div
+                            class="px-5 py-4 bg-surface-container-lowest/50 border-t border-on-background/[0.04] flex justify-end gap-2 items-center">
+                            @auth
+                                <button type="button" wire:click="togglePin({{ $project->id }})"
+                                    class="p-2 rounded-xl text-on-surface-variant hover:bg-surface-container-high hover:text-primary transition-all duration-200"
+                                    title="{{ $project->is_pinned ? 'Unpin project' : 'Pin project' }}">
+                                    <span class="material-symbols-outlined text-sm block"
+                                        @if ($project->is_pinned) style="font-variation-settings: 'FILL' 1;" @endif
+                                        data-icon="push_pin">push_pin</span>
+                                </button>
+                            @else
+                                <button class="p-2 text-on-surface-variant/30 cursor-not-allowed" disabled
+                                    aria-disabled="true">
+                                    <span class="material-symbols-outlined text-sm block"
+                                        data-icon="push_pin">push_pin</span>
+                                </button>
+                            @endauth
+
+                            <button type="button" wire:click="viewProject({{ $project->id }})"
+                                class="p-2 rounded-xl text-on-surface-variant hover:bg-surface-container-high hover:text-primary transition-all duration-200">
+                                <span class="material-symbols-outlined text-sm block"
+                                    data-icon="visibility">visibility</span>
+                            </button>
+
+                            @auth
+                                <button type="button" wire:click="editProject({{ $project->id }})"
+                                    class="p-2 rounded-xl text-on-surface-variant hover:bg-surface-container-high hover:text-secondary transition-all duration-200">
+                                    <span class="material-symbols-outlined text-sm block" data-icon="edit">edit</span>
+                                </button>
+                                <button type="button"
+                                    onclick="return portfolioConfirmLivewireAction(event, { title: 'Delete Project', text: 'Are you sure you want to delete this project?', confirmText: 'Yes, delete it' }, 'deleteProject', {{ $project->id }})"
+                                    class="p-2 rounded-xl text-on-surface-variant hover:bg-error/10 hover:text-error transition-all duration-200">
+                                    <span class="material-symbols-outlined text-sm block" data-icon="delete">delete</span>
+                                </button>
+                            @else
+                                <button class="p-2 text-on-surface-variant/30 cursor-not-allowed" disabled
+                                    aria-disabled="true">
+                                    <span class="material-symbols-outlined text-sm block" data-icon="edit">edit</span>
+                                </button>
+                                <button type="button" class="p-2 text-on-surface-variant/30 cursor-not-allowed" disabled
+                                    aria-disabled="true">
+                                    <span class="material-symbols-outlined text-sm block" data-icon="delete">delete</span>
+                                </button>
+                            @endauth
+                        </div>
+                    </div>
+                @empty
+                    <div
+                        class="col-span-1 sm:col-span-2 lg:col-span-3 py-12 rounded-2xl border border-dashed border-on-background/20 text-center">
+                        <span
+                            class="material-symbols-outlined text-3xl text-on-surface-variant/30 mb-2 block">folder_open</span>
+                        <p class="text-xs font-medium text-on-surface-variant/60">No active operations deployed.</p>
+                    </div>
+                @endforelse
             </div>
         </div>
 
@@ -183,9 +194,7 @@
 
             <div class="overflow-y-auto">
 
-                {{-- ═══════════════════════════════════════════════════
-         VIEW MODE — Detail card only
-    ═══════════════════════════════════════════════════ --}}
+                {{-- VIEW MODE — Detail card only --}}
                 @if ($modalMode === 'view')
                     <div
                         class="grid grid-cols-1 md:grid-cols-[1fr_200px] divide-y md:divide-y-0 md:divide-x divide-on-background/20">
@@ -332,9 +341,7 @@
                         </button>
                     </div>
 
-                    {{-- ═══════════════════════════════════════════════════
-         EDIT / CREATE MODE — Form only
-    ═══════════════════════════════════════════════════ --}}
+                    {{--  EDIT / CREATE MODE — Form only --}}
                 @elseif (in_array($modalMode, ['edit', 'create']))
                     <form wire:submit.prevent="save" class="p-4 md:p-6 space-y-4">
 
@@ -518,24 +525,27 @@
         });
 
         const observerOptions = {
-            threshold: 0.1
+            threshold: 0.02,
+            rootMargin: '0px 0px -20px 0px'
         };
 
         const observer = new IntersectionObserver((entries) => {
-            entries.forEach((entry, index) => {
+            entries.forEach((entry) => {
                 if (entry.isIntersecting) {
                     entry.target.style.opacity = '1';
-                    entry.target.style.transform = 'translateX(0)';
+                    entry.target.style.transform = 'translateY(0)';
                 }
             });
         }, observerOptions);
 
-        document.querySelectorAll('tbody tr').forEach((tr, i) => {
-            tr.style.opacity = '0';
-            tr.style.transform = `translateX(${i * 20}px)`;
-            tr.style.transition = 'all 0.4s ease-out';
+        document.querySelectorAll('.project-card-item').forEach((card, i) => {
+            card.style.opacity = '0';
+            card.style.transform = 'translateY(16px)';
+            card.style.transition =
+                'opacity 0.6s cubic-bezier(0.215, 0.610, 0.355, 1), transform 0.6s cubic-bezier(0.215, 0.610, 0.355, 1)';
+            card.style.transitionDelay = `${i * 40}ms`;
 
-            observer.observe(tr);
+            observer.observe(card);
         });
     </script>
 @endscript
