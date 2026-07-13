@@ -3,26 +3,38 @@
 namespace App\Livewire\Admin;
 
 use App\Models\Project;
+use Illuminate\Support\Facades\Storage;
 use Livewire\Component;
 use Livewire\WithFileUploads;
-use Illuminate\Support\Facades\Storage;
+use Livewire\WithPagination;
 
 class Projects extends Component
 {
     use WithFileUploads;
+    use WithPagination;
 
     public $showModal = false;
+
     public string $modalMode = 'create';
+
     public ?int $editingProjectId = null;
+
     public ?string $assetPreview = null;
 
     public $title = '';
+
     public $sector = '';
+
     public $brief = '';
+
     public $deployment_date = '';
+
     public $status = '';
+
     public $tech_stack = [];
+
     public $documentation = '';
+
     public bool $is_pinned = false;
 
     public $asset;
@@ -77,6 +89,7 @@ class Projects extends Component
 
         if (! auth()->check()) {
             $this->dispatch('portfolio-swal', title: 'Access Denied', text: 'You must be logged in to perform this action.', icon: 'error');
+
             return;
         }
         $this->validate();
@@ -166,6 +179,7 @@ class Projects extends Component
     {
         if (! auth()->check()) {
             $this->dispatch('portfolio-swal', title: 'Access Denied', text: 'You must be logged in to perform this action.', icon: 'error');
+
             return;
         }
         $project = Project::find($projectId);
@@ -258,6 +272,7 @@ class Projects extends Component
     {
         if (! auth()->check()) {
             $this->dispatch('portfolio-swal', title: 'Access Denied', text: 'You must be logged in to perform this action.', icon: 'error');
+
             return;
         }
 
@@ -288,25 +303,26 @@ class Projects extends Component
 
     public function render()
     {
-    $statusCounts = Project::selectRaw('status, COUNT(*) as total')
-        ->groupBy('status')
-        ->pluck('total', 'status');
+        $statusCounts = Project::selectRaw('status, COUNT(*) as total')
+            ->groupBy('status')
+            ->pluck('total', 'status');
 
-    return view('livewire.admin.projects', [
-        'projects' => Project::orderByDesc('is_pinned')->latest()->get(),
+        return view('livewire.admin.projects', [
+            'projects' => Project::orderByDesc('is_pinned')->latest()->paginate(9),
 
-        'activeCount' => $statusCounts['active'] ?? 0,
+            'activeCount' => $statusCounts['active'] ?? 0,
 
-        'pendingCount' => $statusCounts['pending'] ?? 0,
+            'pendingCount' => $statusCounts['pending'] ?? 0,
 
-        'doneCount' => $statusCounts['done'] ?? 0,
-    ]);
+            'doneCount' => $statusCounts['done'] ?? 0,
+        ]);
     }
 
     public function togglePin(int $projectId): void
     {
         if (! auth()->check()) {
             $this->dispatch('portfolio-swal', title: 'Access Denied', text: 'You must be logged in to perform this action.', icon: 'error');
+
             return;
         }
 
@@ -335,5 +351,4 @@ class Projects extends Component
             icon: 'success'
         );
     }
-    
 }

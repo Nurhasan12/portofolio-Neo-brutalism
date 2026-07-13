@@ -5,13 +5,12 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Model;
 
 class Certificates extends Model
-
 {
     protected $table = 'certificates';
 
     protected $fillable = [
         'name',
-        'holder_name', 
+        'holder_name',
         'organizer_name',
         'credential_id',
         'issued_at',
@@ -21,9 +20,9 @@ class Certificates extends Model
     ];
 
     protected $casts = [
-        'issued_at'  => 'date',
+        'issued_at' => 'date',
         'expired_at' => 'date',
-        'is_pinned'  => 'boolean',
+        'is_pinned' => 'boolean',
     ];
 
     public function isExpired(): bool
@@ -61,4 +60,3 @@ class Certificates extends Model
         return ! $this->isExpired() && ! $this->isExpiringSoon();
     }
 }
-

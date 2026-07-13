@@ -9,7 +9,6 @@ use Livewire\Component;
 use Livewire\WithFileUploads;
 
 class Dashboard extends Component
-
 {
     use WithFileUploads;
 
@@ -21,6 +20,7 @@ class Dashboard extends Component
     {
         if (! auth()->check()) {
             $this->dispatch('portfolio-swal', title: 'Access Denied', text: 'You must be logged in to perform this action.', icon: 'error');
+
             return;
         }
 
@@ -28,7 +28,7 @@ class Dashboard extends Component
             'resume_id_file' => 'required|file|mimes:pdf|max:10240',
         ]);
 
-        $resume = Resume::first() ?? new Resume();
+        $resume = Resume::first() ?? new Resume;
 
         if ($resume->resume_id_path) {
             Storage::disk('public')->delete($resume->resume_id_path);
@@ -45,6 +45,7 @@ class Dashboard extends Component
     {
         if (! auth()->check()) {
             $this->dispatch('portfolio-swal', title: 'Access Denied', text: 'You must be logged in to perform this action.', icon: 'error');
+
             return;
         }
 
@@ -52,7 +53,7 @@ class Dashboard extends Component
             'resume_en_file' => 'required|file|mimes:pdf|max:10240',
         ]);
 
-        $resume = Resume::first() ?? new Resume();
+        $resume = Resume::first() ?? new Resume;
 
         if ($resume->resume_en_path) {
             Storage::disk('public')->delete($resume->resume_en_path);
@@ -69,6 +70,7 @@ class Dashboard extends Component
     {
         if (! auth()->check()) {
             $this->dispatch('portfolio-swal', title: 'Access Denied', text: 'You must be logged in to perform this action.', icon: 'error');
+
             return;
         }
 
@@ -76,6 +78,7 @@ class Dashboard extends Component
 
         if (! $resume || ! $resume->resume_id_path) {
             $this->dispatch('portfolio-swal', title: 'Not Found', text: 'Resume Indonesia belum diupload.', icon: 'error');
+
             return;
         }
 
@@ -90,6 +93,7 @@ class Dashboard extends Component
     {
         if (! auth()->check()) {
             $this->dispatch('portfolio-swal', title: 'Access Denied', text: 'You must be logged in to perform this action.', icon: 'error');
+
             return;
         }
 
@@ -97,6 +101,7 @@ class Dashboard extends Component
 
         if (! $resume || ! $resume->resume_en_path) {
             $this->dispatch('portfolio-swal', title: 'Not Found', text: 'Resume English belum diupload.', icon: 'error');
+
             return;
         }
 
@@ -108,7 +113,6 @@ class Dashboard extends Component
     }
 
     public function render()
-
     {
         return view('livewire.admin.dashboard', [
             'totalMessages' => ContactMessage::count(),
@@ -118,5 +122,4 @@ class Dashboard extends Component
         ]);
 
     }
-
 }

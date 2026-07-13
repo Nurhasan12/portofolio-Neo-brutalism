@@ -11,9 +11,7 @@ class ContactMessageReceived extends Notification
 {
     use Queueable;
 
-    public function __construct(public ContactMessage $contactMessage)
-    {
-    }
+    public function __construct(public ContactMessage $contactMessage) {}
 
     /**
      * Get the notification's delivery channels.
@@ -33,12 +31,12 @@ class ContactMessageReceived extends Notification
         $message = $this->contactMessage;
 
         return (new MailMessage)
-            ->subject('Pesan baru dari ' . $message->name)
+            ->subject('Pesan baru dari '.$message->name)
             ->greeting('Pesan baru masuk ke inbox website')
-            ->line('Nama: ' . $message->name)
-            ->line('Kontak: ' . $message->email)
-            ->line('Tipe: ' . $message->contactLabel())
-            ->line('Subjek: ' . ($message->subject ?: '-'))
+            ->line('Nama: '.$message->name)
+            ->line('Kontak: '.$message->email)
+            ->line('Tipe: '.$message->contactLabel())
+            ->line('Subjek: '.($message->subject ?: '-'))
             ->line('Pesan:')
             ->line($message->message)
             ->line('Buka dashboard admin untuk menandai pesan sudah dibaca.');

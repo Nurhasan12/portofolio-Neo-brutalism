@@ -18,9 +18,9 @@ class StoreContactMessage
             $contactValue = preg_replace('/\D+/', '', $contactValue);
 
             if (str_starts_with($contactValue, '0')) {
-                $contactValue = '62' . substr($contactValue, 1);
+                $contactValue = '62'.substr($contactValue, 1);
             } elseif (str_starts_with($contactValue, '8')) {
-                $contactValue = '62' . $contactValue;
+                $contactValue = '62'.$contactValue;
             }
         } else {
             $contactValue = strtolower($contactValue);

@@ -145,6 +145,11 @@
                     </div>
                 @endforelse
             </div>
+
+            <!-- Pagination Links -->
+            <div class="mt-6 flex justify-center">
+                {{ $projects->links('components.pagination') }}
+            </div>
         </div>
 
         <!-- Dashboard Stats Overlay (Asymmetrical but Compacter) -->

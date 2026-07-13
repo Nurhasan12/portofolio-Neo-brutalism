@@ -3,34 +3,45 @@
 namespace App\Livewire\Admin;
 
 use App\Models\Certificates as CertificatesModel;
-use Livewire\Component;
-use Livewire\WithFileUploads;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Storage;
-use Illuminate\Support\Facades\Log;
+use Livewire\Component;
+use Livewire\WithFileUploads;
+use Livewire\WithPagination;
 use Smalot\PdfParser\Parser;
 
 class Certificates extends Component
 {
     use WithFileUploads;
+    use WithPagination;
 
     // 'idle' | 'review' | 'confirm'
     public string $step = 'idle';
+
     public string $entryMode = 'auto';
 
     public $file;
+
     public bool $loading = false;
+
     public ?string $error = null;
 
     // Fields
-    public ?string $name          = null;
-    public ?string $holder_name   = null;
+    public ?string $name = null;
+
+    public ?string $holder_name = null;
+
     public ?string $organizer_name = null;
+
     public ?string $credential_id = null;
-    public ?string $issued_at     = null;
-    public ?string $expired_at    = null;
-    public ?string $file_path     = null;
-    public bool $is_pinned        = false;
+
+    public ?string $issued_at = null;
+
+    public ?string $expired_at = null;
+
+    public ?string $file_path = null;
+
+    public bool $is_pinned = false;
 
     public function setEntryMode(string $mode): void
     {
@@ -50,6 +61,7 @@ class Certificates extends Component
     {
         if (! auth()->check()) {
             $this->dispatch('portfolio-swal', title: 'Access Denied', text: 'You must be logged in to perform this action.', icon: 'error');
+
             return;
         }
         $this->validate([
@@ -57,7 +69,7 @@ class Certificates extends Component
         ]);
 
         $this->loading = true;
-        $this->error   = null;
+        $this->error = null;
 
         try {
             $mimeType = $this->file->getMimeType();
@@ -66,52 +78,52 @@ class Certificates extends Component
                 throw new \Exception('Groq hanya support PDF. Upload file PDF ya.');
             }
 
-            $parser = new Parser();
-            $pdf    = $parser->parseFile($this->file->getRealPath());
-            $text   = $pdf->getText();
+            $parser = new Parser;
+            $pdf = $parser->parseFile($this->file->getRealPath());
+            $text = $pdf->getText();
 
             if (empty(trim($text))) {
                 throw new \Exception('PDF tidak bisa dibaca (mungkin hasil scan). Coba upload versi digital.');
             }
 
             $response = Http::withHeaders([
-                'Authorization' => 'Bearer ' . config('services.groq.key'),
-                'Content-Type'  => 'application/json',
+                'Authorization' => 'Bearer '.config('services.groq.key'),
+                'Content-Type' => 'application/json',
             ])->timeout(30)->post('https://api.groq.com/openai/v1/chat/completions', [
-                'model'    => 'llama-3.3-70b-versatile',
+                'model' => 'llama-3.3-70b-versatile',
                 'messages' => [
                     [
-                        'role'    => 'system',
+                        'role' => 'system',
                         'content' => 'Kamu adalah ekstraktor data sertifikat. Kembalikan HANYA JSON tanpa markdown, tanpa penjelasan apapun.',
                     ],
                     [
-                        'role'    => 'user',
+                        'role' => 'user',
                         'content' => "Ekstrak informasi dari teks sertifikat berikut. Format JSON: {\"name\":\"\",\"holder_name\":\"\",\"organizer_name\":\"\",\"credential_id\":\"\",\"issued_at\":\"YYYY-MM-DD or null\",\"expired_at\":\"YYYY-MM-DD or null\"}\n\nTeks sertifikat:\n{$text}",
                     ],
                 ],
                 'temperature' => 0,
             ]);
 
-            if (!$response->successful()) {
-                throw new \Exception('Groq API gagal: ' . $response->status() . ' - ' . $response->body());
+            if (! $response->successful()) {
+                throw new \Exception('Groq API gagal: '.$response->status().' - '.$response->body());
             }
 
             $result = $response->json('choices.0.message.content');
             $result = preg_replace('/```json|```/', '', $result);
-            $data   = json_decode(trim($result), true);
+            $data = json_decode(trim($result), true);
 
-            if (!$data || !isset($data['name'])) {
-                throw new \Exception('Gagal parse JSON dari Groq. Response: ' . $result);
+            if (! $data || ! isset($data['name'])) {
+                throw new \Exception('Gagal parse JSON dari Groq. Response: '.$result);
             }
 
-            $this->file_path      = $this->file->store('certificates', 'public');
-            $this->name           = $data['name']           ?? null;
-            $this->holder_name    = $data['holder_name']    ?? null;
+            $this->file_path = $this->file->store('certificates', 'public');
+            $this->name = $data['name'] ?? null;
+            $this->holder_name = $data['holder_name'] ?? null;
             $this->organizer_name = $data['organizer_name'] ?? null;
-            $this->credential_id  = $data['credential_id']  ?? null;
-            $this->issued_at      = $data['issued_at']      ?? null;
-            $this->expired_at     = $data['expired_at']     ?? null;
-            $this->is_pinned      = false;
+            $this->credential_id = $data['credential_id'] ?? null;
+            $this->issued_at = $data['issued_at'] ?? null;
+            $this->expired_at = $data['expired_at'] ?? null;
+            $this->is_pinned = false;
 
             $this->step = 'review';
 
@@ -139,16 +151,17 @@ class Certificates extends Component
     {
         if (! auth()->check()) {
             $this->dispatch('portfolio-swal', title: 'Access Denied', text: 'You must be logged in to perform this action.', icon: 'error');
+
             return;
         }
         $this->validate([
-            'name'          => 'required|string',
-            'holder_name'   => 'nullable|string',
+            'name' => 'required|string',
+            'holder_name' => 'nullable|string',
             'organizer_name' => 'nullable|string',
             'credential_id' => 'nullable|string',
-            'issued_at'     => 'nullable|date',
-            'expired_at'    => 'nullable|date',
-            'is_pinned'     => 'boolean',
+            'issued_at' => 'nullable|date',
+            'expired_at' => 'nullable|date',
+            'is_pinned' => 'boolean',
         ]);
 
         $this->step = 'confirm';
@@ -158,18 +171,19 @@ class Certificates extends Component
     {
         if (! auth()->check()) {
             $this->dispatch('portfolio-swal', title: 'Access Denied', text: 'You must be logged in to perform this action.', icon: 'error');
+
             return;
         }
         try {
             CertificatesModel::create([
-                'name'          => $this->name,
-                'holder_name'   => $this->holder_name,
+                'name' => $this->name,
+                'holder_name' => $this->holder_name,
                 'organizer_name' => $this->organizer_name,
                 'credential_id' => $this->credential_id,
-                'issued_at'     => $this->issued_at,
-                'expired_at'    => $this->expired_at,
-                'file_path'     => $this->file_path,
-                'is_pinned'     => $this->is_pinned,
+                'issued_at' => $this->issued_at,
+                'expired_at' => $this->expired_at,
+                'file_path' => $this->file_path,
+                'is_pinned' => $this->is_pinned,
             ]);
 
             $this->resetForm();
@@ -194,6 +208,7 @@ class Certificates extends Component
     {
         if (! auth()->check()) {
             $this->dispatch('portfolio-swal', title: 'Access Denied', text: 'You must be logged in to perform this action.', icon: 'error');
+
             return;
         }
         $cert = CertificatesModel::find($id);
@@ -201,12 +216,12 @@ class Certificates extends Component
         if (! $cert) {
             $this->error = 'Sertifikat tidak ditemukan.';
 
-                $this->dispatch(
-                    'portfolio-swal',
-                    title: 'Certificate Missing',
-                    text: 'The selected certificate was not found.',
-                    icon: 'error'
-                );
+            $this->dispatch(
+                'portfolio-swal',
+                title: 'Certificate Missing',
+                text: 'The selected certificate was not found.',
+                icon: 'error'
+            );
 
             return;
         }
@@ -228,7 +243,7 @@ class Certificates extends Component
                 icon: 'success'
             );
         } catch (\Exception $e) {
-            $this->error = 'Gagal menghapus sertifikat: ' . $e->getMessage();
+            $this->error = 'Gagal menghapus sertifikat: '.$e->getMessage();
 
             $this->dispatch(
                 'portfolio-swal',
@@ -243,17 +258,18 @@ class Certificates extends Component
     {
         if (! auth()->check()) {
             $this->dispatch('portfolio-swal', title: 'Access Denied', text: 'You must be logged in to perform this action.', icon: 'error');
+
             return;
         }
         $this->validate([
-            'file'           => 'required|file|mimes:pdf,jpg,jpeg,png,webp|max:25600',
-            'name'           => 'required|string',
-            'holder_name'    => 'nullable|string',
+            'file' => 'required|file|mimes:pdf,jpg,jpeg,png,webp|max:25600',
+            'name' => 'required|string',
+            'holder_name' => 'nullable|string',
             'organizer_name' => 'nullable|string',
-            'credential_id'  => 'nullable|string',
-            'issued_at'      => 'nullable|date',
-            'expired_at'     => 'nullable|date',
-            'is_pinned'      => 'boolean',
+            'credential_id' => 'nullable|string',
+            'issued_at' => 'nullable|date',
+            'expired_at' => 'nullable|date',
+            'is_pinned' => 'boolean',
         ]);
 
         $this->file_path = $this->file->store('certificates', 'public');
@@ -263,25 +279,26 @@ class Certificates extends Component
 
     public function resetForm()
     {
-        $this->step          = 'idle';
-        $this->entryMode     = 'auto';
-        $this->file          = null;
-        $this->error         = null;
-        $this->name          = null;
-        $this->holder_name   = null;
+        $this->step = 'idle';
+        $this->entryMode = 'auto';
+        $this->file = null;
+        $this->error = null;
+        $this->name = null;
+        $this->holder_name = null;
         $this->organizer_name = null;
         $this->credential_id = null;
-        $this->issued_at     = null;
-        $this->expired_at    = null;
-        $this->file_path     = null;
-        $this->loading       = false;
-        $this->is_pinned     = false;
+        $this->issued_at = null;
+        $this->expired_at = null;
+        $this->file_path = null;
+        $this->loading = false;
+        $this->is_pinned = false;
     }
 
     public function togglePin(int $id): void
     {
         if (! auth()->check()) {
             $this->dispatch('portfolio-swal', title: 'Access Denied', text: 'You must be logged in to perform this action.', icon: 'error');
+
             return;
         }
         $cert = CertificatesModel::find($id);
@@ -316,11 +333,13 @@ class Certificates extends Component
 
     public function render()
     {
-        $certificates = CertificatesModel::orderByDesc('is_pinned')->latest()->get();
-        $total        = $certificates->count();
-        $expiringSoon = $certificates->filter->isExpiringSoon()->count();
-        $expired      = $certificates->filter->isExpired()->count();
-        $valid        = $certificates->filter->isValid()->count();
+        $allCertificates = CertificatesModel::all();
+        $total = $allCertificates->count();
+        $expiringSoon = $allCertificates->filter->isExpiringSoon()->count();
+        $expired = $allCertificates->filter->isExpired()->count();
+        $valid = $allCertificates->filter->isValid()->count();
+
+        $certificates = CertificatesModel::orderByDesc('is_pinned')->latest()->paginate(12);
 
         return view('livewire.admin.certificates', compact(
             'certificates', 'total', 'valid', 'expiringSoon', 'expired'

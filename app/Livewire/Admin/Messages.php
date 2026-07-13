@@ -42,10 +42,10 @@ class Messages extends Component
 
         if ($this->search !== '') {
             $query->where(function ($builder) {
-                $builder->where('name', 'like', '%' . $this->search . '%')
-                    ->orWhere('email', 'like', '%' . $this->search . '%')
-                    ->orWhere('subject', 'like', '%' . $this->search . '%')
-                    ->orWhere('message', 'like', '%' . $this->search . '%');
+                $builder->where('name', 'like', '%'.$this->search.'%')
+                    ->orWhere('email', 'like', '%'.$this->search.'%')
+                    ->orWhere('subject', 'like', '%'.$this->search.'%')
+                    ->orWhere('message', 'like', '%'.$this->search.'%');
             });
         }
 

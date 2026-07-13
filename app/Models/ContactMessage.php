@@ -2,8 +2,8 @@
 
 namespace App\Models;
 
+use Database\Factories\ContactMessageFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
-use Illuminate\Database\Eloquent\Attributes\UseFactory;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
@@ -20,7 +20,7 @@ use Illuminate\Database\Eloquent\Model;
 ])]
 class ContactMessage extends Model
 {
-    /** @use HasFactory<\Database\Factories\ContactMessageFactory> */
+    /** @use HasFactory<ContactMessageFactory> */
     use HasFactory;
 
     protected $casts = [
@@ -36,8 +36,8 @@ class ContactMessage extends Model
     public function replyUrl(): string
     {
         return $this->isWhatsAppContact()
-            ? 'https://wa.me/' . $this->whatsappNumber()
-            : 'mailto:' . $this->email;
+            ? 'https://wa.me/'.$this->whatsappNumber()
+            : 'mailto:'.$this->email;
     }
 
     public function replyLabel(): string
@@ -55,9 +55,9 @@ class ContactMessage extends Model
         $number = preg_replace('/\D+/', '', (string) $this->email);
 
         if (str_starts_with($number, '0')) {
-            $number = '62' . substr($number, 1);
+            $number = '62'.substr($number, 1);
         } elseif (str_starts_with($number, '8')) {
-            $number = '62' . $number;
+            $number = '62'.$number;
         }
 
         return $number;

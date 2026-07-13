@@ -12,17 +12,17 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create('certificates', function (Blueprint $table) {
-        $table->id();
-        $table->string('name');
-        $table->string('organizer_name')->nullable();
-        $table->string('holder_name')->nullable();
-        $table->string('credential_id')->nullable();
-        $table->date('issued_at')->nullable();
-        $table->date('expired_at')->nullable();
-        $table->string('file_path')->nullable();
-        $table->boolean('is_pinned')->default(false);
-        $table->timestamps();
-    });
+            $table->id();
+            $table->string('name');
+            $table->string('organizer_name')->nullable();
+            $table->string('holder_name')->nullable();
+            $table->string('credential_id')->nullable();
+            $table->date('issued_at')->nullable();
+            $table->date('expired_at')->nullable();
+            $table->string('file_path')->nullable();
+            $table->boolean('is_pinned')->default(false);
+            $table->timestamps();
+        });
     }
 
     /**

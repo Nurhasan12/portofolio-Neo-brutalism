@@ -8,11 +8,13 @@ use App\Models\Experience;
 use App\Models\Project;
 use App\Models\Resume;
 use App\Models\Skill;
-use Illuminate\Validation\ValidationException;
 use Livewire\Component;
+use Livewire\WithPagination;
 
 class LandingPage extends Component
 {
+    use WithPagination;
+
     public string $name = '';
 
     public string $contact = '';
@@ -37,7 +39,7 @@ class LandingPage extends Component
 
     public function render()
     {
-        $projects = Project::orderByDesc('is_pinned')->latest()->take(6)->get();
+        $projects = Project::orderByDesc('is_pinned')->latest()->paginate(9, ['*'], 'projectsPage');
         $totalProjects = Project::count();
         $websiteMobileProjects = Project::whereIn('sector', ['Website', 'Mobile App'])->count();
         $aiProjects = Project::where('sector', 'AI Applications')->count();
@@ -45,15 +47,14 @@ class LandingPage extends Component
         $experiences = Experience::query()->orderByDesc('start_date')->latest('id')->get();
         $skills = Skill::query()->orderBy('category')->orderBy('name')->get();
 
-        $certificates = CertificatesModel::where('is_pinned', true)
+        $certificates = CertificatesModel::orderByDesc('is_pinned')
             ->latest()
-            ->take(15)
-            ->get();
+            ->paginate(12, ['*'], 'certificatesPage');
 
         $resume = Resume::first();
 
         return view('livewire.main.index', compact('projects', 'totalProjects', 'websiteMobileProjects', 'aiProjects', 'otherProjects', 'certificates', 'experiences', 'skills', 'resume'))->layout('layouts.main');
-        
+
     }
 
     public function submitContact(StoreContactMessage $storeContactMessage): void
@@ -118,7 +119,6 @@ class LandingPage extends Component
 
     public function refreshProjects()
     {
-         //
+        //
     }
 }
-

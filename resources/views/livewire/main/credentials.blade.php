@@ -114,6 +114,11 @@
         @endforelse
     </div>
 
+    <!-- Pagination Links -->
+    <div class="mt-8 flex justify-center w-full">
+        {{ $certificates->links('components.pagination') }}
+    </div>
+
     {{-- CTA: View All Certificates --}}
     <div class="flex justify-center mt-12 w-full" data-reveal style="--reveal-delay: 160ms;">
         <a class="group relative inline-flex items-center gap-2 text-zinc-400 hover:text-zinc-900 font-black uppercase tracking-widest text-[10px] sm:text-xs transition-colors py-2"

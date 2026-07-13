@@ -8,6 +8,7 @@ use Livewire\Component;
 class Skills extends Component
 {
     public string $name = '';
+
     public string $category = 'Core / Backend Development';
 
     public array $categories = [
@@ -28,6 +29,7 @@ class Skills extends Component
     {
         if (! auth()->check()) {
             $this->dispatch('portofolio-swal', title: 'Access Denied', text: 'You must be logged in to perform this action.', icon: 'error');
+
             return;
         }
         $validated = $this->validate();
@@ -50,6 +52,7 @@ class Skills extends Component
     {
         if (! auth()->check()) {
             $this->dispatch('portofolio-swal', title: 'Access Denied', text: 'You must be logged in to perform this action.', icon: 'error');
+
             return;
         }
         $skill = Skill::find($skillId);

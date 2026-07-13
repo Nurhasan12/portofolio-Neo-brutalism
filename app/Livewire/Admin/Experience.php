@@ -13,11 +13,17 @@ class Experience extends Component
     public $showModal = false;
 
     public $company_name = '';
+
     public $position = '';
+
     public $status = '';
+
     public $start_date = '';
+
     public $end_date = '';
+
     public array $description = ['', '', '', '', ''];
+
     public $technologies = [];
 
     public $asset;
@@ -42,6 +48,7 @@ class Experience extends Component
     {
         if (! auth()->check()) {
             $this->dispatch('portofolio-swal', title: 'Access Denied', text: 'You must be logged in to perform this action.', icon: 'error');
+
             return;
         }
         $this->validate();

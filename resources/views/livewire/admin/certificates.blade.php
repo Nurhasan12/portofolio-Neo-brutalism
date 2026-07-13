@@ -391,6 +391,11 @@
                 @endforeach
             </div>
 
+            <!-- Pagination Links -->
+            <div class="mt-6 flex justify-center w-full">
+                {{ $certificates->links('components.pagination') }}
+            </div>
+
             {{-- ===== BOTTOM ===== --}}
             <section class="relative">
                 <div
