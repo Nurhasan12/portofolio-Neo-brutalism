@@ -8,6 +8,7 @@ use App\Models\Experience;
 use App\Models\Project;
 use App\Models\Resume;
 use App\Models\Skill;
+use App\Support\VariablePerPagePaginator;
 use Livewire\Component;
 use Livewire\WithPagination;
 
@@ -25,21 +26,36 @@ class LandingPage extends Component
 
     public string $contactSuccess = '';
 
-    public string $resumeRequestName = '';
+    public string $selectedSector = 'all';
 
-    public string $resumeRequestContact = '';
+    public function setSector(string $sector): void
+    {
+        if (! in_array($sector, ['all', 'web_mobile', 'ai', 'other'], true)) {
+            $sector = 'all';
+        }
 
-    public string $resumeRequestPurpose = '';
-
-    public string $resumeRequestType = '';
-
-    public string $resumeRequestSuccess = '';
-
-    public bool $resumeRequestOpen = false;
+        $this->selectedSector = $sector;
+        $this->resetPage('projectsPage');
+    }
 
     public function render()
     {
-        $projects = Project::orderByDesc('is_pinned')->latest()->paginate(9, ['*'], 'projectsPage');
+        $projectsQuery = Project::query()->orderByDesc('is_pinned')->latest()->latest('id');
+
+        match ($this->selectedSector) {
+            'web_mobile' => $projectsQuery->whereIn('sector', ['Website', 'Mobile App']),
+            'ai' => $projectsQuery->where('sector', 'AI Applications'),
+            'other' => $projectsQuery->whereNotIn('sector', ['Website', 'Mobile App', 'AI Applications']),
+            default => null,
+        };
+
+        $firstPagePerPage = $this->selectedSector === 'all' ? 5 : 6;
+        $projects = VariablePerPagePaginator::paginateQuery(
+            query: $projectsQuery,
+            firstPagePerPage: $firstPagePerPage,
+            subsequentPerPage: 6,
+            pageName: 'projectsPage',
+        );
         $totalProjects = Project::count();
         $websiteMobileProjects = Project::whereIn('sector', ['Website', 'Mobile App'])->count();
         $aiProjects = Project::where('sector', 'AI Applications')->count();
@@ -53,8 +69,17 @@ class LandingPage extends Component
 
         $resume = Resume::first();
 
-        return view('livewire.main.index', compact('projects', 'totalProjects', 'websiteMobileProjects', 'aiProjects', 'otherProjects', 'certificates', 'experiences', 'skills', 'resume'))->layout('layouts.main');
-
+        return view('livewire.main.index', compact(
+            'projects',
+            'totalProjects',
+            'websiteMobileProjects',
+            'aiProjects',
+            'otherProjects',
+            'certificates',
+            'experiences',
+            'skills',
+            'resume'
+        ))->layout('layouts.main');
     }
 
     public function submitContact(StoreContactMessage $storeContactMessage): void
@@ -78,46 +103,7 @@ class LandingPage extends Component
         );
     }
 
-    public function prepareResumeRequest(string $type): void
-    {
-        $this->resumeRequestType = $type;
-        $this->resumeRequestSuccess = '';
-        $this->resumeRequestOpen = true;
-    }
-
-    public function closeResumeRequest(): void
-    {
-        $this->resumeRequestOpen = false;
-    }
-
-    public function submitResumeRequest(StoreContactMessage $storeContactMessage): void
-    {
-        $validated = $this->validate([
-            'resumeRequestName' => ['required', 'string', 'max:255'],
-            'resumeRequestContact' => ['required', 'string', 'max:255', 'regex:/^([a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}|\+?\d[\d\s().-]{7,}\d)$/'],
-            'resumeRequestPurpose' => ['required', 'string', 'min:5', 'max:2000'],
-            'resumeRequestType' => ['required', 'in:id,en'],
-        ]);
-
-        $storeContactMessage->handle([
-            'name' => $validated['resumeRequestName'],
-            'contact' => $validated['resumeRequestContact'],
-            'subject' => sprintf('Resume Request (%s)', strtoupper($validated['resumeRequestType'])),
-            'message' => sprintf("Resume request.\nPurpose: %s", $validated['resumeRequestPurpose']),
-        ], request()->ip(), request()->userAgent());
-
-        $this->reset(['resumeRequestName', 'resumeRequestContact', 'resumeRequestPurpose']);
-        $this->resumeRequestSuccess = 'Request sent. I will respond soon with the resume.';
-        $this->resumeRequestOpen = false;
-
-        $this->dispatch('portfolio-swal',
-            title: 'Request Sent',
-            text: 'Your resume request has been saved. A response will follow soon.',
-            icon: 'success'
-        );
-    }
-
-    public function refreshProjects()
+    public function refreshProjects(): void
     {
         //
     }

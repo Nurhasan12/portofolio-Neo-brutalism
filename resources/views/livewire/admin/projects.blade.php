@@ -1,371 +1,272 @@
-<div>
-    @php($isGuest = !auth()->check())
-    @php($isReadOnly = $isGuest || $modalMode === 'view')
-    <x-guest-banner />
-    <div class="p-4 md:p-6 space-y-4">
-        <!-- Hero Header Section - Compressed -->
-        <section
-            class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 border-l-4 md:border-l-8 border-primary pl-4 md:pl-6 py-3 bg-surface-container-lowest relative overflow-hidden">
-            <div class="absolute inset-0 halftone pointer-events-none"></div>
-            <div class="relative z-10">
-                <h2 class="text-4xl font-black uppercase mb-3 leading-none">Mission Command</h2>
-                <p class="font-body-lg text-xs md:text-sm mt-1 max-w-xl text-on-surface-variant">Manage high-stakes
-                    projects, deploy new initiatives, and maintain ecosystem operational excellence.</p>
-            </div>
-            <button
-                class="relative z-10 w-full sm:w-auto px-4 py-2.5 bg-primary-container border-2 md:border-4 border-on-background shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] flex items-center justify-center gap-2 active:translate-x-1 active:translate-y-1 active:shadow-none transition-all"
-                wire:click="openModal">
-                <span class="material-symbols-outlined font-bold text-sm" data-icon="add">add</span>
-                <span class="font-label-bold text-xs md:text-sm uppercase tracking-wider">Add Mission</span>
-            </button>
-        </section>
+<div class="p-4 sm:p-6 space-y-6 max-w-7xl mx-auto">
+    @php
+        $isReadOnly = $modalMode === 'view';
+    @endphp
 
-        <!-- Projects Table / Neo-Brutalist Grid -->
-        <!-- Projects Grid - Clean & Modern Minimalist Layout -->
-        <div class="space-y-6">
-            <!-- Header Operations Status - Streamlined -->
-            <div class="flex items-center justify-between flex-wrap gap-4 py-2 border-b border-on-background/10">
-                <div class="flex items-center gap-2">
-                    <span class="w-2 h-2 rounded-full bg-primary animate-pulse"></span>
-                    <h3 class="text-sm font-semibold tracking-wider uppercase text-on-surface-variant">Active Operations
-                    </h3>
-                </div>
-                <div class="flex gap-2 text-[11px] font-medium">
-                    <span class="bg-primary/10 text-primary px-3 py-1 rounded-full">Live: {{ $activeCount }}</span>
-                    <span class="bg-amber-500/10 text-amber-600 px-3 py-1 rounded-full">Pending:
-                        {{ $pendingCount }}</span>
-                    <span class="bg-on-surface/5 text-on-surface-variant px-3 py-1 rounded-full">Archived:
-                        {{ $doneCount }}</span>
-                </div>
-            </div>
-
-            <!-- Grid Container: Spacing Dilebarkan ke gap-6 untuk Efek Lega -->
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-                @forelse ($projects as $project)
-                    <div
-                        class="group flex flex-col justify-between bg-surface rounded-2xl border border-on-background/5 shadow-sm hover:shadow-md hover:border-on-background/10 transition-all duration-300 overflow-hidden project-card-item">
-
-                        <!-- Image / Asset Section - Clean Rounded Corner inside -->
-                        <div
-                            class="relative aspect-[16/10] w-full overflow-hidden bg-surface-container-low flex-shrink-0">
-                            @if ($project->asset)
-                                <img class="w-full h-full object-cover group-hover:scale-102 transition-transform duration-500 ease-out"
-                                    src="{{ asset('storage/' . $project->asset) }}" alt="{{ $project->title }}">
-                            @else
-                                <div
-                                    class="w-full h-full bg-gradient-to-br from-primary/5 to-primary/10 flex items-center justify-center">
-                                    <span class="material-symbols-outlined text-4xl text-primary/20">grid_view</span>
-                                </div>
-                            @endif
-
-                            <!-- Sector Badge - Floating Clean Minimalist -->
-                            <span
-                                class="absolute top-3 left-3 px-2.5 py-1 bg-surface/90 backdrop-blur-md text-on-surface text-[10px] font-medium tracking-wide uppercase rounded-md shadow-sm border border-on-background/5">
-                                {{ $project->sector }}
-                            </span>
-                        </div>
-
-                        <!-- Content Body - Lebih Lega dengan Padding p-5 dan Spacing Teratur -->
-                        <div class="p-5 flex-1 flex flex-col justify-between space-y-4">
-                            <div class="space-y-1.5">
-                                <h4
-                                    class="font-semibold text-base text-on-surface tracking-tight group-hover:text-primary transition-colors duration-200">
-                                    {{ $project->title }}
-                                </h4>
-                                <p class="text-on-surface-variant/70 text-[11px] flex items-center gap-1.5 font-medium">
-                                    <span class="material-symbols-outlined text-sm opacity-60">calendar_today</span>
-                                    Deployed {{ $project->deployment_date }}
-                                </p>
-                            </div>
-
-                            <!-- Tech Stack Badges - Pill Style & Soft Color -->
-                            <div class="flex flex-wrap gap-1.5 pt-1">
-                                @foreach ($project->tech_stack as $tech)
-                                    <span
-                                        class="px-2.5 py-0.5 bg-surface-container text-on-surface-variant text-[10px] font-medium rounded-md border border-on-background/[0.03]">
-                                        {{ $tech }}
-                                    </span>
-                                @endforeach
-                            </div>
-                        </div>
-
-                        <!-- Action Buttons - Borderless & Clean Soft Interaction -->
-                        <div
-                            class="px-5 py-4 bg-surface-container-lowest/50 border-t border-on-background/[0.04] flex justify-end gap-2 items-center">
-                            @auth
-                                <button type="button" wire:click="togglePin({{ $project->id }})"
-                                    class="p-2 rounded-xl text-on-surface-variant hover:bg-surface-container-high hover:text-primary transition-all duration-200"
-                                    title="{{ $project->is_pinned ? 'Unpin project' : 'Pin project' }}">
-                                    <span class="material-symbols-outlined text-sm block"
-                                        @if ($project->is_pinned) style="font-variation-settings: 'FILL' 1;" @endif
-                                        data-icon="push_pin">push_pin</span>
-                                </button>
-                            @else
-                                <button class="p-2 text-on-surface-variant/30 cursor-not-allowed" disabled
-                                    aria-disabled="true">
-                                    <span class="material-symbols-outlined text-sm block"
-                                        data-icon="push_pin">push_pin</span>
-                                </button>
-                            @endauth
-
-                            <button type="button" wire:click="viewProject({{ $project->id }})"
-                                class="p-2 rounded-xl text-on-surface-variant hover:bg-surface-container-high hover:text-primary transition-all duration-200">
-                                <span class="material-symbols-outlined text-sm block"
-                                    data-icon="visibility">visibility</span>
-                            </button>
-
-                            @auth
-                                <button type="button" wire:click="editProject({{ $project->id }})"
-                                    class="p-2 rounded-xl text-on-surface-variant hover:bg-surface-container-high hover:text-secondary transition-all duration-200">
-                                    <span class="material-symbols-outlined text-sm block" data-icon="edit">edit</span>
-                                </button>
-                                <button type="button"
-                                    onclick="return portfolioConfirmLivewireAction(event, { title: 'Delete Project', text: 'Are you sure you want to delete this project?', confirmText: 'Yes, delete it' }, 'deleteProject', {{ $project->id }})"
-                                    class="p-2 rounded-xl text-on-surface-variant hover:bg-error/10 hover:text-error transition-all duration-200">
-                                    <span class="material-symbols-outlined text-sm block" data-icon="delete">delete</span>
-                                </button>
-                            @else
-                                <button class="p-2 text-on-surface-variant/30 cursor-not-allowed" disabled
-                                    aria-disabled="true">
-                                    <span class="material-symbols-outlined text-sm block" data-icon="edit">edit</span>
-                                </button>
-                                <button type="button" class="p-2 text-on-surface-variant/30 cursor-not-allowed" disabled
-                                    aria-disabled="true">
-                                    <span class="material-symbols-outlined text-sm block" data-icon="delete">delete</span>
-                                </button>
-                            @endauth
-                        </div>
-                    </div>
-                @empty
-                    <div
-                        class="col-span-1 sm:col-span-2 lg:col-span-3 py-12 rounded-2xl border border-dashed border-on-background/20 text-center">
-                        <span
-                            class="material-symbols-outlined text-3xl text-on-surface-variant/30 mb-2 block">folder_open</span>
-                        <p class="text-xs font-medium text-on-surface-variant/60">No active operations deployed.</p>
-                    </div>
-                @endforelse
-            </div>
-
-            <!-- Pagination Links -->
-            <div class="mt-6 flex justify-center">
-                {{ $projects->links('components.pagination') }}
-            </div>
+    {{-- Header --}}
+    <section class="liquid-glass-elevated rounded-[28px] p-6 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+        <div class="space-y-1.5">
+            <p class="font-[family-name:var(--font-mono)] text-[10px] font-semibold uppercase tracking-[0.18em] text-[#0278C2] dark:text-[#F0FEA6]">
+                PORTFOLIO PROJECTS
+            </p>
+            <h2 class="font-[family-name:var(--font-display)] text-2xl sm:text-3xl font-extrabold tracking-tight text-[#0F172A] dark:text-[#F8FAFC]">
+                Projects Command
+            </h2>
+            <p class="text-xs sm:text-sm text-[#475569] dark:text-[#94A3B8] max-w-xl">
+                Manage shipped projects, pin featured highlights to the landing page, and organize technical stacks.
+            </p>
         </div>
 
-        <!-- Dashboard Stats Overlay (Asymmetrical but Compacter) -->
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-            <div class="neo-card p-4 bg-primary-container flex flex-col justify-between border-2 border-on-background">
-                <span class="text-xs font-bold uppercase tracking-wider text-on-surface-variant">Success Rate</span>
-                <span class="text-3xl font-black text-primary my-1">98.4%</span>
-                <div
-                    class="border-t-2 border-on-background pt-2 mt-2 flex items-center justify-between text-xs font-bold">
-                    <span>Global Benchmarks</span>
-                    <span class="material-symbols-outlined text-sm" data-icon="trending_up">trending_up</span>
-                </div>
-            </div>
-            <div
-                class="neo-card p-4 md:col-span-2 relative overflow-hidden flex items-center justify-center border-2 border-on-background min-h-[80px]">
-                <div class="absolute inset-0 halftone opacity-10"></div>
-                <div class="text-center relative z-10">
-                    <h4 class="text-xs md:text-sm font-bold uppercase italic">"Execution is the only currency that
-                        matters."</h4>
-                    <p class="text-[10px] font-bold mt-1 text-on-surface-variant">— CHRONICLE OPS MANUAL v.4</p>
-                </div>
-            </div>
+        <button type="button" wire:click="openModal"
+            class="citrus-btn-primary inline-flex items-center gap-2 px-5 py-3 rounded-full text-xs sm:text-sm font-bold shrink-0 cursor-pointer">
+            <span class="material-symbols-outlined text-[18px]">add</span>
+            <span>Add Project</span>
+        </button>
+    </section>
+
+    {{-- Status Bar --}}
+    <div class="flex flex-wrap items-center justify-between gap-4 px-1">
+        <div class="flex items-center gap-2">
+            <span class="w-2 h-2 rounded-full bg-[#FFED03]"></span>
+            <h3 class="font-[family-name:var(--font-mono)] text-xs font-semibold uppercase tracking-wider text-[#475569] dark:text-[#94A3B8]">
+                Active Operations
+            </h3>
+        </div>
+        <div class="flex flex-wrap gap-2 text-xs font-semibold">
+            <span class="px-3 py-1 rounded-full bg-[#F0FEA6] dark:bg-[#F0FEA6]/15 text-[#14193E] dark:text-[#F0FEA6]">
+                Live: {{ $activeCount }}
+            </span>
+            <span class="liquid-glass-pill px-3 py-1 rounded-full text-[#0278C2] dark:text-[#38BDF8]">
+                Pending: {{ $pendingCount }}
+            </span>
+            <span class="liquid-glass-pill px-3 py-1 rounded-full text-[#475569] dark:text-[#94A3B8]">
+                Archived: {{ $doneCount }}
+            </span>
         </div>
     </div>
 
-    <!-- Modal: Add New Mission - Highly Optimized for Layout and Screens -->
-    <!-- Modal -->
-    <div class="fixed inset-0 z-[60] items-center justify-center p-4 md:p-8 bg-on-background/60 backdrop-blur-sm transition-all"
+    {{-- Projects Grid --}}
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        @forelse ($projects as $project)
+            @php
+                $techList = collect($project->tech_stack ?? [])->filter();
+            @endphp
+            <article class="liquid-glass rounded-[26px] p-4 flex flex-col justify-between group transition-all duration-300 hover:-translate-y-1 project-card-item">
+                <div>
+                    <div class="relative aspect-[16/10] w-full rounded-[18px] overflow-hidden mb-4"
+                        style="background: linear-gradient(145deg, #2B3378 0%, #0278C2 58%, #F0FEA6 100%);">
+                        @if ($project->asset)
+                            <img src="{{ asset('storage/' . $project->asset) }}" alt="{{ $project->title }}"
+                                class="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-500" />
+                        @else
+                            <div class="w-full h-full flex items-center justify-center">
+                                <span class="material-symbols-outlined text-4xl text-white/40">grid_view</span>
+                            </div>
+                        @endif
+
+                        <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-white/85 dark:bg-[#070B18]/80 backdrop-blur-md text-[10px] font-bold uppercase tracking-wide text-[#0F172A] dark:text-[#F8FAFC]">
+                            {{ $project->sector }}
+                        </span>
+
+                        @if ($project->is_pinned)
+                            <span class="absolute top-3 right-3 px-2.5 py-0.5 rounded-full bg-[#FFED03] text-[#14193E] text-[9px] font-bold uppercase tracking-wide shadow">
+                                ★ PINNED
+                            </span>
+                        @endif
+                    </div>
+
+                    <h4 class="font-[family-name:var(--font-display)] text-base font-bold text-[#0F172A] dark:text-[#F8FAFC] tracking-tight mb-1">
+                        {{ $project->title }}
+                    </h4>
+                    <p class="text-[11px] text-[#64748B] dark:text-[#94A3B8] flex items-center gap-1.5 mb-3">
+                        <span class="material-symbols-outlined text-[14px]">calendar_today</span>
+                        <span>Deployed {{ $project->deployment_date }}</span>
+                    </p>
+
+                    <div class="flex flex-wrap gap-1.5 mb-4">
+                        @foreach ($techList as $tech)
+                            <span class="px-2.5 py-0.5 rounded-full bg-white/65 dark:bg-white/10 border border-white/80 dark:border-white/15 text-[10px] font-medium text-[#1E293B] dark:text-[#E2E8F0]">
+                                {{ $tech }}
+                            </span>
+                        @endforeach
+                    </div>
+                </div>
+
+                <div class="pt-3 border-t border-[#0F172A]/10 dark:border-white/10 flex items-center justify-end gap-2">
+                    <button type="button" wire:click="togglePin({{ $project->id }})"
+                        class="w-9 h-9 rounded-full inline-flex items-center justify-center transition-all cursor-pointer {{ $project->is_pinned
+                            ? 'bg-[#FFED03] text-[#14193E]'
+                            : 'liquid-glass-pill text-[#475569] dark:text-[#CBD5E1] hover:text-[#0278C2]' }}"
+                        title="{{ $project->is_pinned ? 'Unpin project' : 'Pin project' }}">
+                        <span class="material-symbols-outlined text-[17px]">push_pin</span>
+                    </button>
+
+                    <button type="button" wire:click="viewProject({{ $project->id }})"
+                        class="liquid-glass-pill w-9 h-9 rounded-full inline-flex items-center justify-center text-[#0F172A] dark:text-[#F8FAFC] hover:text-[#0278C2] transition-all cursor-pointer"
+                        title="View project">
+                        <span class="material-symbols-outlined text-[17px]">visibility</span>
+                    </button>
+
+                    <button type="button" wire:click="editProject({{ $project->id }})"
+                        class="liquid-glass-pill w-9 h-9 rounded-full inline-flex items-center justify-center text-[#0F172A] dark:text-[#F8FAFC] hover:text-[#0278C2] transition-all cursor-pointer"
+                        title="Edit project">
+                        <span class="material-symbols-outlined text-[17px]">edit</span>
+                    </button>
+
+                    <button type="button"
+                        onclick="return portfolioConfirmLivewireAction(event, { title: 'Delete Project', text: 'Are you sure you want to delete this project?', confirmText: 'Yes, delete it' }, 'deleteProject', {{ $project->id }})"
+                        class="liquid-glass-pill w-9 h-9 rounded-full inline-flex items-center justify-center text-red-600 dark:text-red-400 hover:bg-red-500 hover:text-white transition-all cursor-pointer"
+                        title="Delete project">
+                        <span class="material-symbols-outlined text-[17px]">delete</span>
+                    </button>
+                </div>
+            </article>
+        @empty
+            <div class="col-span-full liquid-glass rounded-[24px] py-12 text-center">
+                <span class="material-symbols-outlined text-3xl text-[#64748B] dark:text-[#94A3B8] mb-2 block">folder_open</span>
+                <p class="text-xs font-medium text-[#64748B] dark:text-[#94A3B8]">No projects deployed yet.</p>
+            </div>
+        @endforelse
+    </div>
+
+    <div class="flex justify-center">
+        {{ $projects->links('components.pagination') }}
+    </div>
+
+    {{-- Modal: View / Create / Edit Project --}}
+    <div class="fixed inset-0 z-[60] items-center justify-center p-4 md:p-8 bg-[#070B18]/55 backdrop-blur-md transition-all"
         style="display: {{ $showModal ? 'flex' : 'none' }}; pointer-events: {{ $showModal ? 'auto' : 'none' }}">
-        <div
-            class="neo-card w-full max-w-2xl bg-surface relative overflow-hidden flex flex-col max-h-[85vh] border-4 border-on-background shadow-[8px_8px_0px_0px_rgba(0,0,0,1)]">
-
-            <!-- Header -->
-            <div
-                class="bg-primary-container border-b-2 md:border-b-4 border-on-background p-4 flex justify-between items-center">
-                <h3 class="text-base md:text-lg font-black uppercase tracking-tight">
-                    {{ $modalMode === 'view' ? 'Project Details' : ($modalMode === 'edit' ? 'Edit Project' : 'Deploy New Project') }}
-                </h3>
-
-                <button type="button" wire:click="closeModal" class="hover:rotate-90 transition-transform">
-
-                    <span class="material-symbols-outlined text-2xl" data-icon="close">
-                        close
-                    </span>
+        <div class="liquid-glass-elevated rounded-[28px] w-full max-w-2xl relative overflow-hidden flex flex-col max-h-[88vh]">
+            {{-- Modal Header --}}
+            <div class="px-6 py-4 flex items-center justify-between border-b border-[#0F172A]/10 dark:border-white/10">
+                <div class="flex items-center gap-2.5">
+                    <span class="w-2.5 h-2.5 rounded-full bg-[#FFED03]"></span>
+                    <h3 class="font-[family-name:var(--font-display)] text-base sm:text-lg font-extrabold text-[#0F172A] dark:text-[#F8FAFC]">
+                        {{ $modalMode === 'view' ? 'Project Details' : ($modalMode === 'edit' ? 'Edit Project' : 'Deploy New Project') }}
+                    </h3>
+                </div>
+                <button type="button" wire:click="closeModal"
+                    class="liquid-glass-pill w-9 h-9 rounded-full inline-flex items-center justify-center text-[#0F172A] dark:text-[#F8FAFC] cursor-pointer">
+                    <span class="material-symbols-outlined text-[18px]">close</span>
                 </button>
             </div>
 
             <div class="overflow-y-auto">
-
-                {{-- VIEW MODE — Detail card only --}}
                 @if ($modalMode === 'view')
-                    <div
-                        class="grid grid-cols-1 md:grid-cols-[1fr_200px] divide-y md:divide-y-0 md:divide-x divide-on-background/20">
-
-                        {{-- Left: Main Info --}}
-                        <div class="p-6 flex flex-col gap-5">
-
-                            {{-- Badges --}}
-                            <div class="flex items-center gap-2">
+                    <div class="grid grid-cols-1 md:grid-cols-[1fr_220px] divide-y md:divide-y-0 md:divide-x divide-[#0F172A]/10 dark:divide-white/10">
+                        <div class="p-6 space-y-5">
+                            <div class="flex flex-wrap items-center gap-2">
                                 @if ($sector)
-                                    <span
-                                        class="px-3 py-0.5 rounded-full bg-error/10 text-error text-[11px] font-medium">
+                                    <span class="px-3 py-1 rounded-full bg-[#F0FEA6] text-[#14193E] text-[11px] font-bold">
                                         {{ $sector }}
                                     </span>
                                 @endif
                                 @if ($status)
-                                    <span
-                                        class="px-3 py-0.5 rounded-full bg-primary/10 text-primary text-[11px] font-medium">
+                                    <span class="liquid-glass-pill px-3 py-1 rounded-full text-[11px] font-semibold text-[#0278C2] dark:text-[#F0FEA6]">
                                         {{ ucfirst($status) }}
                                     </span>
                                 @endif
                             </div>
 
-                            {{-- Title & Brief --}}
                             <div>
-                                <h2 class="text-xl font-bold text-on-surface leading-snug mb-2">{{ $title }}
+                                <h2 class="font-[family-name:var(--font-display)] text-xl font-extrabold text-[#0F172A] dark:text-[#F8FAFC] mb-2">
+                                    {{ $title }}
                                 </h2>
-                                <p class="text-sm text-on-surface-variant leading-relaxed">{{ $brief }}</p>
+                                <p class="text-sm text-[#334155] dark:text-[#CBD5E1] leading-relaxed">{{ $brief }}</p>
                             </div>
 
-                            {{-- Tech Stack --}}
                             <div>
-                                <p
-                                    class="text-[10px] font-medium uppercase tracking-widest text-on-surface-variant mb-2">
-                                    Tech Stack</p>
+                                <p class="font-[family-name:var(--font-mono)] text-[10px] font-semibold uppercase tracking-wider text-[#64748B] dark:text-[#94A3B8] mb-2">
+                                    Tech Stack
+                                </p>
                                 <div class="flex flex-wrap gap-1.5">
                                     @foreach ($tech_stack as $t)
-                                        <span
-                                            class="px-2.5 py-0.5 bg-surface-container text-on-surface-variant text-[11px] font-medium rounded-md">
+                                        <span class="px-3 py-1 rounded-full bg-white/65 dark:bg-white/10 border border-white/80 dark:border-white/15 text-[11px] font-medium">
                                             {{ $t }}
                                         </span>
                                     @endforeach
                                 </div>
                             </div>
 
-                            {{-- Meta --}}
-                            <div class="grid grid-cols-3 gap-4 border-t border-on-background/10 pt-5">
+                            <div class="grid grid-cols-3 gap-4 border-t border-[#0F172A]/10 dark:border-white/10 pt-4 text-xs">
                                 <div>
-                                    <p class="text-[10px] text-on-surface-variant mb-1 flex items-center gap-1">
-                                        <span class="material-symbols-outlined text-sm">calendar_today</span>
-                                        Deployment
-                                    </p>
-                                    <p class="text-sm font-mono font-medium text-on-surface">
-                                        {{ $deployment_date ?: '-' }}</p>
+                                    <p class="text-[#64748B] dark:text-[#94A3B8] mb-0.5">Deployment</p>
+                                    <p class="font-[family-name:var(--font-mono)] font-semibold">{{ $deployment_date ?: '-' }}</p>
                                 </div>
                                 <div>
-                                    <p class="text-[10px] text-on-surface-variant mb-1 flex items-center gap-1">
-                                        <span class="material-symbols-outlined text-sm">domain</span>
-                                        Sector
-                                    </p>
-                                    <p class="text-sm font-medium text-on-surface">{{ $sector ?: '-' }}</p>
+                                    <p class="text-[#64748B] dark:text-[#94A3B8] mb-0.5">Sector</p>
+                                    <p class="font-semibold">{{ $sector ?: '-' }}</p>
                                 </div>
                                 <div>
-                                    <p class="text-[10px] text-on-surface-variant mb-1 flex items-center gap-1">
-                                        <span class="material-symbols-outlined text-sm">pulse_alert</span>
-                                        Status
-                                    </p>
-                                    <p class="text-sm font-medium text-on-surface">{{ ucfirst($status ?: '-') }}</p>
+                                    <p class="text-[#64748B] dark:text-[#94A3B8] mb-0.5">Status</p>
+                                    <p class="font-semibold">{{ ucfirst($status ?: '-') }}</p>
                                 </div>
                             </div>
 
-                            {{-- Documentation --}}
                             @if ($documentation)
-                                <div class="border-t border-on-background/10 pt-4">
-                                    <p
-                                        class="text-[10px] font-medium uppercase tracking-widest text-on-surface-variant mb-2">
-                                        Documentation</p>
-                                    <a href="{{ $documentation }}" target="_blank"
-                                        class="inline-flex items-center gap-1.5 text-sm font-medium text-primary hover:underline">
-                                        <span class="material-symbols-outlined text-sm">open_in_new</span>
-                                        Open documentation
+                                <div class="border-t border-[#0F172A]/10 dark:border-white/10 pt-4">
+                                    <a href="{{ $documentation }}" target="_blank" rel="noreferrer"
+                                        class="inline-flex items-center gap-1.5 text-xs font-bold text-[#0278C2] dark:text-[#F0FEA6] hover:underline">
+                                        <span class="material-symbols-outlined text-[16px]">open_in_new</span>
+                                        <span>Open Documentation</span>
                                     </a>
                                 </div>
                             @endif
-
                         </div>
 
-                        {{-- Right: Sidebar --}}
-                        <div class="p-5 flex flex-col gap-4">
-
-                            {{-- Asset Preview --}}
-                            <div
-                                class="rounded-lg overflow-hidden border border-on-background/10 aspect-video bg-surface-container flex items-center justify-center">
+                        <div class="p-5 space-y-4">
+                            <div class="rounded-2xl overflow-hidden border border-white/70 dark:border-white/15 aspect-video bg-white/40 dark:bg-white/5 flex items-center justify-center">
                                 @if ($assetPreview)
-                                    <img class="w-full h-full object-cover"
-                                        src="{{ asset('storage/' . $assetPreview) }}" alt="{{ $title }}">
+                                    <img class="w-full h-full object-cover" src="{{ asset('storage/' . $assetPreview) }}" alt="{{ $title }}">
                                 @else
-                                    <span
-                                        class="material-symbols-outlined text-4xl text-on-surface-variant/40">image</span>
+                                    <span class="material-symbols-outlined text-4xl text-[#64748B]">image</span>
                                 @endif
                             </div>
 
-                            {{-- Meta Box --}}
-                            <div class="border border-on-background/10 rounded-lg p-3 flex flex-col gap-3">
-                                <div class="flex justify-between items-center">
-                                    <span class="text-[11px] text-on-surface-variant flex items-center gap-1">
-                                        <span class="material-symbols-outlined text-sm">push_pin</span>
-                                        Pinned
+                            <div class="liquid-glass rounded-2xl p-3.5 space-y-2.5 text-xs">
+                                <div class="flex items-center justify-between">
+                                    <span class="text-[#64748B] dark:text-[#94A3B8]">Pinned</span>
+                                    <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold {{ $is_pinned ? 'bg-[#FFED03] text-[#14193E]' : 'bg-white/60 dark:bg-white/10' }}">
+                                        {{ $is_pinned ? 'Yes' : 'No' }}
                                     </span>
-                                    @if ($is_pinned)
-                                        <span
-                                            class="px-2 py-0.5 rounded-full bg-primary/10 text-primary text-[11px] font-medium">Yes</span>
-                                    @else
-                                        <span
-                                            class="px-2 py-0.5 rounded-full bg-on-background/5 text-on-surface-variant text-[11px] font-medium">No</span>
-                                    @endif
                                 </div>
-                                <div class="border-t border-on-background/10 pt-3">
-                                    <p class="text-[11px] text-on-surface-variant flex items-center gap-1 mb-1">
-                                        <span class="material-symbols-outlined text-sm">schedule</span>
-                                        Created
-                                    </p>
-                                    <p class="text-xs font-mono font-medium text-on-surface-variant">
+                                <div class="pt-2 border-t border-[#0F172A]/10 dark:border-white/10">
+                                    <p class="text-[#64748B] dark:text-[#94A3B8] mb-0.5">Created</p>
+                                    <p class="font-[family-name:var(--font-mono)] text-[11px]">
                                         {{ optional(\App\Models\Project::find($editingProjectId))->created_at ?? '-' }}
                                     </p>
                                 </div>
                             </div>
-
                         </div>
                     </div>
 
-                    {{-- View Actions --}}
-                    <div class="px-6 pb-6 flex gap-3 border-t border-on-background/10 pt-4">
-                        @auth
-                            <button type="button" wire:click="editProject({{ $editingProjectId }})"
-                                class="flex-1 py-3 bg-primary-container border-2 border-on-background shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] text-xs md:text-sm font-bold uppercase active:translate-x-0.5 active:translate-y-0.5 active:shadow-none transition-all {{ $isGuest ? 'opacity-50 cursor-not-allowed' : '' }}"
-                                @if ($isGuest) disabled aria-disabled="true" @endif>
-                                Edit Project
-                            </button>
-                        @endauth
+                    <div class="px-6 pb-6 pt-4 flex gap-3 border-t border-[#0F172A]/10 dark:border-white/10">
+                        <button type="button" wire:click="editProject({{ $editingProjectId }})"
+                            class="citrus-btn-primary flex-1 py-2.5 rounded-full text-xs font-bold cursor-pointer">
+                            Edit Project
+                        </button>
                         <button type="button" wire:click="closeModal"
-                            class="px-4 py-3 border-2 border-on-background text-xs md:text-sm font-bold uppercase hover:bg-error hover:text-on-error transition-all">
+                            class="liquid-glass-pill px-5 py-2.5 rounded-full text-xs font-semibold cursor-pointer">
                             Close
                         </button>
                     </div>
-
-                    {{--  EDIT / CREATE MODE — Form only --}}
                 @elseif (in_array($modalMode, ['edit', 'create']))
-                    <form wire:submit.prevent="save" class="p-4 md:p-6 space-y-4">
-
-                        {{-- Title + Sector --}}
+                    <form wire:submit.prevent="save" class="p-6 space-y-5">
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                            <div class="space-y-1">
-                                <label class="text-xs font-bold uppercase">Project Title</label>
-                                <input wire:model="title" type="text" placeholder="e.g. Operation Darkstar"
-                                    @if ($isReadOnly) disabled @endif
-                                    class="w-full p-2.5 border-2 border-on-background focus:bg-primary-container/10 text-xs md:text-sm">
-                                @error('title')
-                                    <p class="text-red-500 text-xs font-bold">{{ $message }}</p>
-                                @enderror
+                            <div>
+                                <label class="block font-[family-name:var(--font-mono)] text-[10px] font-bold uppercase tracking-wider text-[#475569] dark:text-[#94A3B8] mb-1.5">
+                                    Project Title
+                                </label>
+                                <input wire:model="title" type="text" placeholder="e.g. AI Certificate Extractor"
+                                    @if ($isReadOnly) disabled @endif class="citrus-input" />
+                                @error('title') <p class="text-red-500 text-xs font-semibold mt-1">{{ $message }}</p> @enderror
                             </div>
 
-                            <div class="space-y-1">
-                                <label class="text-xs font-bold uppercase">Sector</label>
-                                <select wire:model.live="sector" @if ($isReadOnly) disabled @endif
-                                    class="w-full p-2.5 border-2 border-on-background text-xs md:text-sm bg-surface">
+                            <div>
+                                <label class="block font-[family-name:var(--font-mono)] text-[10px] font-bold uppercase tracking-wider text-[#475569] dark:text-[#94A3B8] mb-1.5">
+                                    Sector
+                                </label>
+                                <select wire:model.live="sector" @if ($isReadOnly) disabled @endif class="citrus-input">
                                     <option value="">Select Sector</option>
                                     <option value="Website">Website</option>
                                     <option value="Mobile App">Mobile App</option>
@@ -373,152 +274,119 @@
                                     <option value="Other">Other</option>
                                 </select>
                                 @if ($sector === 'Other')
-                                    <input wire:model="custom_sector" type="text"
-                                        placeholder="Enter custom sector..."
-                                        @if ($isReadOnly) disabled @endif
-                                        class="w-full p-2.5 border-2 border-on-background focus:bg-primary-container/10 text-xs md:text-sm mt-2">
+                                    <input wire:model="custom_sector" type="text" placeholder="Enter custom sector..."
+                                        @if ($isReadOnly) disabled @endif class="citrus-input mt-2" />
                                 @endif
-                                @error('sector')
-                                    <p class="text-red-500 text-xs font-bold">{{ $message }}</p>
-                                @enderror
+                                @error('sector') <p class="text-red-500 text-xs font-semibold mt-1">{{ $message }}</p> @enderror
                             </div>
                         </div>
 
-                        {{-- Brief + Deployment Date --}}
                         <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-                            <div class="md:col-span-2 space-y-1">
-                                <label class="text-xs font-bold uppercase">Project Brief</label>
+                            <div class="md:col-span-2">
+                                <label class="block font-[family-name:var(--font-mono)] text-[10px] font-bold uppercase tracking-wider text-[#475569] dark:text-[#94A3B8] mb-1.5">
+                                    Project Brief
+                                </label>
                                 <textarea wire:model="brief" rows="3" placeholder="Define core objectives..."
-                                    @if ($isReadOnly) disabled @endif
-                                    class="w-full p-2.5 border-2 border-on-background text-xs md:text-sm"></textarea>
-                                @error('brief')
-                                    <p class="text-red-500 text-xs font-bold">{{ $message }}</p>
-                                @enderror
+                                    @if ($isReadOnly) disabled @endif class="citrus-input"></textarea>
+                                @error('brief') <p class="text-red-500 text-xs font-semibold mt-1">{{ $message }}</p> @enderror
                             </div>
-                            <div class="space-y-1">
-                                <label class="text-xs font-bold uppercase">Deployment Date</label>
+                            <div>
+                                <label class="block font-[family-name:var(--font-mono)] text-[10px] font-bold uppercase tracking-wider text-[#475569] dark:text-[#94A3B8] mb-1.5">
+                                    Deployment Date
+                                </label>
                                 <input type="date" wire:model="deployment_date"
-                                    @if ($isReadOnly) disabled @endif
-                                    class="w-full p-2.5 border-2 border-on-background text-xs md:text-sm bg-surface">
-                                @error('deployment_date')
-                                    <p class="text-red-500 text-xs font-bold">{{ $message }}</p>
-                                @enderror
+                                    @if ($isReadOnly) disabled @endif class="citrus-input" />
+                                @error('deployment_date') <p class="text-red-500 text-xs font-semibold mt-1">{{ $message }}</p> @enderror
                             </div>
                         </div>
 
-                        {{-- Tech Stack --}}
-                        <div class="space-y-2">
-                            <label class="text-xs font-bold uppercase block">Tech Stack Deployment</label>
+                        <div>
+                            <label class="block font-[family-name:var(--font-mono)] text-[10px] font-bold uppercase tracking-wider text-[#475569] dark:text-[#94A3B8] mb-2">
+                                Tech Stack
+                            </label>
                             <div class="flex flex-wrap gap-2">
                                 @foreach ($availableStacks as $stack)
-                                    <label
-                                        class="flex items-center gap-1.5 px-2.5 py-1 border-2 border-on-background cursor-pointer hover:bg-primary-container text-xs font-bold has-[:checked]:bg-primary-container transition-colors">
+                                    <label class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full cursor-pointer text-xs font-semibold border transition-all bg-white/60 dark:bg-white/10 border-white/80 dark:border-white/15 has-[:checked]:bg-[#FFED03] has-[:checked]:text-[#14193E] has-[:checked]:border-[#FFED03]">
                                         <input type="checkbox" value="{{ $stack }}" wire:model="tech_stack"
-                                            @if ($isReadOnly) disabled @endif class="hidden">
+                                            @if ($isReadOnly) disabled @endif class="hidden" />
                                         <span>{{ $stack }}</span>
                                     </label>
                                 @endforeach
                             </div>
-                            @error('tech_stack')
-                                <p class="text-red-500 text-xs font-bold">{{ $message }}</p>
-                            @enderror
+                            @error('tech_stack') <p class="text-red-500 text-xs font-semibold mt-1">{{ $message }}</p> @enderror
                         </div>
 
-                        {{-- Upload + Documentation + Status --}}
                         <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 items-stretch">
-
-                            {{-- Kiri: Upload & Documentation --}}
-                            <div class="flex flex-col gap-4">
-                                <div class="flex-1 flex flex-col space-y-1">
-                                    <label class="text-xs font-bold uppercase">Visual Asset</label>
+                            <div class="space-y-4">
+                                <div>
+                                    <label class="block font-[family-name:var(--font-mono)] text-[10px] font-bold uppercase tracking-wider text-[#475569] dark:text-[#94A3B8] mb-1.5">
+                                        Visual Asset
+                                    </label>
                                     @if ($assetPreview)
-                                        <div
-                                            class="border-2 border-on-background overflow-hidden bg-surface-container-lowest">
-                                            <img class="w-full h-36 object-cover"
-                                                src="{{ asset('storage/' . $assetPreview) }}"
-                                                alt="{{ $title ?: 'Project asset' }}">
+                                        <div class="rounded-2xl overflow-hidden border border-white/70 dark:border-white/15 mb-2">
+                                            <img class="w-full h-32 object-cover" src="{{ asset('storage/' . $assetPreview) }}" alt="{{ $title ?: 'Project asset' }}">
                                         </div>
                                     @endif
-                                    <label
-                                        class="flex-1 min-h-[100px] border-2 border-dashed border-on-background p-3 text-center hover:bg-surface-container-high cursor-pointer transition-colors flex flex-col items-center justify-center gap-1">
-                                        <input type="file" wire:model="asset" class="hidden"
-                                            @if ($isReadOnly) disabled @endif>
-                                        <span class="material-symbols-outlined text-xl">cloud_upload</span>
-                                        <p class="text-[10px] font-bold">CLICK TO UPLOAD</p>
+                                    <label class="rounded-2xl border-2 border-dashed border-[#0278C2]/40 dark:border-white/25 p-4 text-center hover:bg-white/50 dark:hover:bg-white/5 cursor-pointer transition-colors flex flex-col items-center justify-center gap-1">
+                                        <input type="file" wire:model="asset" class="hidden" @if ($isReadOnly) disabled @endif />
+                                        <span class="material-symbols-outlined text-xl text-[#0278C2] dark:text-[#F0FEA6]">cloud_upload</span>
+                                        <p class="text-xs font-semibold">Click to upload image</p>
                                         @if ($asset)
-                                            <p class="text-[10px] break-all text-on-surface-variant mt-1">
+                                            <p class="text-[11px] break-all text-[#64748B] dark:text-[#94A3B8]">
                                                 {{ $asset->getClientOriginalName() }}
                                             </p>
                                         @endif
                                     </label>
-                                    @error('asset')
-                                        <p class="text-red-500 text-xs font-bold">{{ $message }}</p>
-                                    @enderror
+                                    @error('asset') <p class="text-red-500 text-xs font-semibold mt-1">{{ $message }}</p> @enderror
                                 </div>
 
-                                <div class="flex-1 flex flex-col space-y-1">
-                                    <label class="text-xs font-bold uppercase">Documentation Link / Note</label>
-                                    <div
-                                        class="flex-1 min-h-[44px] flex items-center border-2 border-on-background bg-transparent px-3">
-                                        <span
-                                            class="material-symbols-outlined text-sm text-on-surface-variant mr-2">link</span>
-                                        <input type="text" wire:model="documentation"
-                                            @if ($isReadOnly) disabled @endif
-                                            class="w-full border-0 bg-transparent text-xs outline-none focus:ring-0 p-0"
-                                            placeholder="Enter documentation URL or note">
-                                    </div>
-                                    @error('documentation')
-                                        <p class="text-red-500 text-xs font-bold">{{ $message }}</p>
-                                    @enderror
+                                <div>
+                                    <label class="block font-[family-name:var(--font-mono)] text-[10px] font-bold uppercase tracking-wider text-[#475569] dark:text-[#94A3B8] mb-1.5">
+                                        Documentation Link
+                                    </label>
+                                    <input type="text" wire:model="documentation" @if ($isReadOnly) disabled @endif
+                                        class="citrus-input" placeholder="https://..." />
+                                    @error('documentation') <p class="text-red-500 text-xs font-semibold mt-1">{{ $message }}</p> @enderror
                                 </div>
                             </div>
 
-                            {{-- Kanan: Status --}}
-                            <div class="flex flex-col space-y-1">
-                                <label class="text-xs font-bold uppercase">Status</label>
-                                <div
-                                    class="flex flex-col border-2 border-on-background divide-y-2 divide-on-background h-full">
+                            <div>
+                                <label class="block font-[family-name:var(--font-mono)] text-[10px] font-bold uppercase tracking-wider text-[#475569] dark:text-[#94A3B8] mb-1.5">
+                                    Status
+                                </label>
+                                <div class="space-y-2">
                                     @foreach ([
-        'active' => ['icon' => 'play_arrow', 'label' => 'Active'],
-        'pending' => ['icon' => 'schedule', 'label' => 'Pending'],
-        'done' => ['icon' => 'check_circle', 'label' => 'Done'],
-    ] as $value => $opt)
-                                        <label
-                                            class="flex items-center gap-1.5 px-3 flex-1 min-h-[48px] cursor-pointer transition-colors has-[:checked]:bg-on-background has-[:checked]:text-surface hover:bg-surface-container-high">
+                                        'active' => ['icon' => 'play_arrow', 'label' => 'Active'],
+                                        'pending' => ['icon' => 'schedule', 'label' => 'Pending'],
+                                        'done' => ['icon' => 'check_circle', 'label' => 'Done'],
+                                    ] as $value => $opt)
+                                        <label class="liquid-glass-pill flex items-center gap-2.5 px-4 py-3 rounded-2xl cursor-pointer transition-all has-[:checked]:bg-[#FFED03] has-[:checked]:text-[#14193E]">
                                             <input type="radio" wire:model="status" name="status"
-                                                @if ($isReadOnly) disabled @endif
-                                                value="{{ $value }}" class="hidden">
-                                            <span class="material-symbols-outlined text-sm">{{ $opt['icon'] }}</span>
-                                            <span class="text-[10px] font-bold uppercase">{{ $opt['label'] }}</span>
+                                                @if ($isReadOnly) disabled @endif value="{{ $value }}" class="hidden" />
+                                            <span class="material-symbols-outlined text-[18px]">{{ $opt['icon'] }}</span>
+                                            <span class="text-xs font-bold uppercase tracking-wide">{{ $opt['label'] }}</span>
                                         </label>
                                     @endforeach
                                 </div>
-                                @error('status')
-                                    <p class="text-red-500 text-xs font-bold">{{ $message }}</p>
-                                @enderror
+                                @error('status') <p class="text-red-500 text-xs font-semibold mt-1">{{ $message }}</p> @enderror
                             </div>
                         </div>
 
-                        {{-- Form Actions --}}
                         <div class="pt-2 flex gap-3">
                             <button type="submit"
-                                class="flex-1 py-3 bg-primary-container border-2 border-on-background shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] text-xs md:text-sm font-bold uppercase active:translate-x-0.5 active:translate-y-0.5 active:shadow-none transition-all {{ $isReadOnly ? 'opacity-50 cursor-not-allowed' : '' }}"
-                                @if ($isReadOnly) disabled aria-disabled="true" @endif>
+                                class="citrus-btn-primary flex-1 py-3 rounded-full text-xs sm:text-sm font-bold cursor-pointer">
                                 {{ $modalMode === 'edit' ? 'Save Changes' : 'Confirm Deployment' }}
                             </button>
                             <button type="button" wire:click="closeModal"
-                                class="px-4 py-3 border-2 border-on-background text-xs md:text-sm font-bold uppercase hover:bg-error hover:text-on-error transition-all">
+                                class="liquid-glass-pill px-5 py-3 rounded-full text-xs sm:text-sm font-semibold cursor-pointer">
                                 Cancel
                             </button>
                         </div>
-
                     </form>
                 @endif
-
             </div>
         </div>
     </div>
-
 </div>
 
 @script
@@ -527,30 +395,6 @@
             if (e.key === 'Escape') {
                 @this.closeModal()
             }
-        });
-
-        const observerOptions = {
-            threshold: 0.02,
-            rootMargin: '0px 0px -20px 0px'
-        };
-
-        const observer = new IntersectionObserver((entries) => {
-            entries.forEach((entry) => {
-                if (entry.isIntersecting) {
-                    entry.target.style.opacity = '1';
-                    entry.target.style.transform = 'translateY(0)';
-                }
-            });
-        }, observerOptions);
-
-        document.querySelectorAll('.project-card-item').forEach((card, i) => {
-            card.style.opacity = '0';
-            card.style.transform = 'translateY(16px)';
-            card.style.transition =
-                'opacity 0.6s cubic-bezier(0.215, 0.610, 0.355, 1), transform 0.6s cubic-bezier(0.215, 0.610, 0.355, 1)';
-            card.style.transitionDelay = `${i * 40}ms`;
-
-            observer.observe(card);
         });
     </script>
 @endscript

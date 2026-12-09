@@ -1,141 +1,50 @@
-{{-- <section class="mb-20">
-    <div class="border-y-8 border-black py-4 mb-12 flex justify-between items-center px-4 bg-white">
-        <span class="font-black uppercase tracking-widest text-sm">VOL. XXIX ... NO. 402</span>
-        <h2 class="font-headline-lg text-black uppercase italic text-center mx-auto">EXCLUSIVE <span
-                class="bg-primary-container px-4">INTERVIEWS</span></h2>
-        <span class="font-black uppercase tracking-widest text-sm">FIELD DISPATCHES</span>
-    </div>
-    <div
-        class="grid grid-cols-1 lg:grid-cols-3 gap-0 border-4 border-black divide-y-4 lg:divide-y-0 lg:divide-x-4 divide-black bg-white shadow-[12px_12px_0px_0px_rgba(0,0,0,1)]">
-        <!-- Testimonial 1 -->
-        <div class="p-8 relative">
-            <div class="flex items-center gap-4 mb-6 pb-4 border-b-2 border-black/10">
-                <div
-                    class="w-16 h-16 border-2 border-black overflow-hidden relative grayscale contrast-150 rounded-full">
-                    <div class="absolute inset-0 halftone opacity-30"></div>
-                    <img alt="Client 1" class="w-full h-full object-cover"
-                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuBzcXljGHcfEqgjT9V9rI_ZNX_WnQ6SQkvXPdYLm-hJUOcYfjH0FAiodeqbpcXjqrMhz1Nf-rxlUE7eK0eeqsQPmh_rA9YoidOuNSswTeXCGGbZefJVE_FQewl_KX3WtQqCf_o5EhfDM3rJXarsJsitaHIZxVDeVzhaCO0RTgW2WCFZZsLiCtMGRI-9sj9UvS9CeKR2w1avhZfay5U7yM1MbM4kOE08KTxx7FQPLMK0i6Keko62GCMYMKVMGgiNprvpsNrHwMl1qRk8" />
-                </div>
-                <div>
-                    <p class="font-label-bold uppercase text-[10px] text-secondary">INTERVIEW WITH:</p>
-                    <p class="font-headline-md uppercase leading-none">V. KASTOV</p>
-                    <p class="font-body-md italic text-xs">CEO, TECH-NOIR INC.</p>
-                </div>
-            </div>
-            <div class="mb-6">
-                <span class="text-6xl font-black text-primary-container absolute opacity-40 -top-2 left-4">"</span>
-                <p class="font-headline-md italic uppercase leading-tight relative z-10 mb-4">HE DOESN'T JUST
-                    CODE, HE ARCHITECTS REALITY.</p>
-                <p class="font-body-md text-sm leading-relaxed">Working with Nurhasan was like having a secret
-                    weapon. He dismantled our legacy systems with surgical precision and rebuilt our interface
-                    into something that actually breathes. Our conversion rates didn't just climb; they
-                    exploded.</p>
-            </div>
-            <div class="bg-black text-white text-[10px] font-bold uppercase p-1 inline-block">VERIFIED
-                OPERATIVE</div>
+<section id="activity" class="scroll-mt-28">
+    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6 sm:mb-8">
+        <div>
+            <p data-gsap-fade wire:ignore class="font-[family-name:var(--font-mono)] text-[11px] font-semibold uppercase tracking-[0.2em] text-[#0278C2] dark:text-[#F0FEA6] mb-2">
+                05 · OPEN SOURCE ACTIVITY
+            </p>
+            <h2 data-gsap-words wire:ignore class="font-[family-name:var(--font-display)] text-2xl sm:text-3xl md:text-4xl font-extrabold tracking-tight text-[#0F172A] dark:text-[#F8FAFC]">
+                GitHub Contribution Snake
+            </h2>
         </div>
-        <!-- Testimonial 2 -->
-        <div class="p-8 relative bg-surface-container-low">
-            <div class="flex items-center gap-4 mb-6 pb-4 border-b-2 border-black/10">
-                <div
-                    class="w-16 h-16 border-2 border-black overflow-hidden relative grayscale contrast-150 rounded-full">
-                    <div class="absolute inset-0 halftone opacity-30"></div>
-                    <img alt="Client 2" class="w-full h-full object-cover"
-                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuCp1SLsv_zkhB7um2BIO9Q5Au-v5XBVq_k-nJG8KthYPQOlZVHYYVn27u6U023TDWO3_ADeG6kjQWtBadOfvmdoDA5OQ8RaweFFlhHzCNHVB7Tzz5VytYy9W7UcdYxJZjrda3VEBPlLquDFoHJnis20O6I8DSN0JaN_1V6EX6nuUJ6RCCqN5xGvNeENyqQzni7HG1c4BEq_SGNSdarmKefyqvgbEBAWWMdiQQZbRkXWXXfYBK1QzsdUziraf7QC4ZAXRtU4ohLkTCcb" />
-                </div>
-                <div>
-                    <p class="font-label-bold uppercase text-[10px] text-secondary">INTERVIEW WITH:</p>
-                    <p class="font-headline-md uppercase leading-none">M. CHEN</p>
-                    <p class="font-body-md italic text-xs">GRID SYSTEMS LEAD</p>
-                </div>
-            </div>
-            <div class="mb-6">
-                <span class="text-6xl font-black text-primary-container absolute opacity-40 -top-2 left-4">"</span>
-                <p class="font-headline-md italic uppercase leading-tight relative z-10 mb-4">A TACTICAL MASTER
-                    OF THE MODERN DOM.</p>
-                <p class="font-body-md text-sm leading-relaxed">Most developers give you what you ask for.
-                    Nurhasan gives you what you didn't even know you needed. The 'Void Portal' project was a
-                    logistical nightmare that he turned into a seamless, high-performance masterpiece.</p>
-            </div>
-            <div class="bg-black text-white text-[10px] font-bold uppercase p-1 inline-block">SECTOR COMMANDER
-            </div>
-        </div>
-        <!-- Testimonial 3 -->
-        <div class="p-8 relative">
-            <div class="flex items-center gap-4 mb-6 pb-4 border-b-2 border-black/10">
-                <div
-                    class="w-16 h-16 border-2 border-black overflow-hidden relative grayscale contrast-150 rounded-full">
-                    <div class="absolute inset-0 halftone opacity-30"></div>
-                    <img alt="Client 3" class="w-full h-full object-cover"
-                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuAKZX8dJykNU5J_pTKNdr4gRaRomhQwwKGBswi1ZN0i3QJd3-4dmbbE-tu2IpvjsTRo_aS-EZYf_SrULqlkPl1mSbhlwM6LBGY3i5RvlzgdxiDkZSpfwDjzaf1P3znyfXUcv4iacSGzYmJSe233aY-VLGGF0Z2xr0Xcc1YMZuv5VxkWH1pR2IFjhp2i3ZW3vRGm1t1NrzZAaPBdcb089Tj4ZrRB09aP058_TgiZ_vyJDcH-SRyDHRwdC8eINzANma00T4jk_aAj59XB" />
-                </div>
-                <div>
-                    <p class="font-label-bold uppercase text-[10px] text-secondary">INTERVIEW WITH:</p>
-                    <p class="font-headline-md uppercase leading-none">J. STERLING</p>
-                    <p class="font-body-md italic text-xs">SIGNAL BURST FOUNDER</p>
-                </div>
-            </div>
-            <div class="mb-6">
-                <span class="text-6xl font-black text-primary-container absolute opacity-40 -top-2 left-4">"</span>
-                <p class="font-headline-md italic uppercase leading-tight relative z-10 mb-4">THE ONLY ONE I'D
-                    TRUST WITH THE CORE.</p>
-                <p class="font-body-md text-sm leading-relaxed">His ability to translate complex encryption
-                    logic into a UI that feels intuitive is nothing short of supernatural. Nurhasan is the
-                    bridge between the machine and the human. We're already planning our next raid together.</p>
-            </div>
-            <div class="bg-black text-white text-[10px] font-bold uppercase p-1 inline-block">REPEAT
-                COLLABORATOR</div>
-        </div>
-    </div>
-</section> --}}
 
-<section class="mb-12 md:mb-20">
-    {{-- Comic Header --}}
-    <div class="border-y-4 md:border-y-8 border-black py-2.5 md:py-4 mb-0 flex justify-between items-center px-2 sm:px-4 bg-white"
-        data-reveal style="--reveal-delay: 0ms;">
-        <span class="font-black uppercase tracking-wider text-[9px] sm:text-xs md:text-sm shrink-0">
-            VOL. XXIX
-        </span>
-        <h2
-            class="font-headline-lg text-black uppercase italic text-center mx-auto text-base sm:text-2xl md:text-4xl px-2 font-black leading-none">
-            GITHUB SNAKE <span class="bg-[#CCFF00] px-2 sm:px-4 inline-block not-italic">ACTIVITY</span>
-        </h2>
-        <span class="font-black uppercase tracking-wider text-[9px] sm:text-xs md:text-sm shrink-0">
-            DISPATCH
-        </span>
+        <a href="https://github.com/Nurhasan12" target="_blank" rel="noopener noreferrer" data-motion-pill
+            class="liquid-glass-pill w-fit inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-semibold text-[#0F172A] dark:text-[#F8FAFC] transition-[border-color,box-shadow,background-color] duration-200">
+            <svg class="w-3.5 h-3.5 shrink-0" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12" />
+            </svg>
+            <span>@Nurhasan12</span>
+            <span class="material-symbols-outlined text-[14px]">arrow_outward</span>
+        </a>
     </div>
 
-    {{-- Main Comic Container --}}
-    <div class="border-4 border-black bg-white shadow-[6px_6px_0px_0px_rgba(0,0,0,1)] md:shadow-[12px_12px_0px_0px_rgba(0,0,0,1)]"
-        data-reveal style="--reveal-delay: 120ms;">
-
-        {{-- Snake Panel: Bersih tanpa scrollbar, flex-col untuk mengamankan teks label --}}
-        <div
-            class="relative border-b-4 border-black bg-[#f0f4e8] p-3 sm:p-4 flex flex-col justify-center items-stretch overflow-hidden">
-
-            {{-- Halftone Background --}}
-            <div class="absolute inset-0 pointer-events-none opacity-40"
-                style="background-image: radial-gradient(circle, #bbd46a 1px, transparent 1px); background-size: 14px 14px;">
+    <div data-motion-card data-motion-index="0"
+        class="liquid-glass-elevated rounded-[24px] sm:rounded-[30px] p-4 sm:p-6 overflow-hidden">
+        <div class="flex flex-wrap items-center justify-between gap-2 pb-3.5 sm:pb-4 mb-3.5 sm:mb-4 border-b border-[#0F172A]/10 dark:border-white/10">
+            <div class="flex items-center gap-2">
+                <span class="w-2 h-2 rounded-full bg-[#FFED03] shadow-[0_0_8px_rgba(255,237,3,0.75)]"></span>
+                <span class="font-[family-name:var(--font-mono)] text-[10px] sm:text-[11px] font-semibold uppercase tracking-[0.16em] text-[#334155] dark:text-[#CBD5E1]">
+                    NURHASAN12 · GITHUB CONTRIBUTIONS
+                </span>
             </div>
 
-            {{-- Label Atas: Menggunakan block biasa di mobile agar tidak menabrak ular saat mengecil --}}
-            <div
-                class="font-black text-black text-[8px] md:text-xs uppercase tracking-widest z-10 mb-2 md:absolute md:top-2 md:left-3">
-                [ NURHASAN12 · GITHUB CONTRIBUTIONS ]
-            </div>
-
-            {{-- SVG Area: Mengikuti lebar layar 100% --}}
-            <div class="w-full md:pt-4">
-                <img src="https://raw.githubusercontent.com/Nurhasan12/Nurhasan12/output/snake.svg"
-                    alt="GitHub Contribution Snake - Nurhasan12" class="w-full h-auto block"
-                    onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
-
-                <div
-                    class="hidden w-full h-32 items-center justify-center text-red-600 font-black text-xs md:text-sm uppercase tracking-wider">
-                    ⚠️ Snake lagi istirahat... coba refresh!
-                </div>
-            </div>
+            <span class="px-2.5 py-0.5 rounded-full bg-[#F0FEA6] dark:bg-[#F0FEA6]/15 border border-white/60 dark:border-[#F0FEA6]/30 font-[family-name:var(--font-mono)] text-[9px] font-bold uppercase tracking-wider text-[#14193E] dark:text-[#F0FEA6]">
+                LIVE SNAKE
+            </span>
         </div>
 
-    </div>{{-- end main container --}}
+        <div class="rounded-[18px] sm:rounded-[22px] bg-white/85 dark:bg-[#0D1533]/85 border border-white/85 dark:border-white/15 p-3 sm:p-5 overflow-hidden">
+            <img src="https://raw.githubusercontent.com/Nurhasan12/Nurhasan12/output/snake.svg"
+                alt="GitHub Contribution Snake - Nurhasan12"
+                loading="lazy"
+                class="w-full h-auto block"
+                onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+
+            <div class="hidden w-full h-28 items-center justify-center gap-2 text-xs sm:text-sm font-semibold text-[#64748B] dark:text-[#94A3B8]">
+                <span class="material-symbols-outlined text-[18px]">sync_problem</span>
+                <span>Snake sedang beristirahat, silakan refresh kembali.</span>
+            </div>
+        </div>
+    </div>
 </section>

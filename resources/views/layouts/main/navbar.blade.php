@@ -1,177 +1,141 @@
-<!-- TopNavBar -->
-<header
-    class="sticky top-0 w-full border-b-4 border-black dark:border-white z-50 bg-white/90 dark:bg-zinc-900/90 backdrop-blur-sm shadow-[8px_8px_0px_0px_rgba(0,0,0,1)] flex justify-between items-center px-4 md:px-8 py-3 md:py-4">
+{{-- Floating Optical Liquid Glass Navbar --}}
+<header class="sticky top-3 sm:top-4 z-50 max-w-[1280px] mx-auto px-3 sm:px-6 lg:px-8">
+    <div data-gsap-nav
+        class="liquid-glass-pill rounded-2xl sm:rounded-3xl px-3.5 sm:px-6 py-2 sm:py-3 flex items-center justify-between gap-3 sm:gap-4">
 
-    <!-- Brand Logo -->
-    <div
-        class="text-lg md:text-4xl font-headline-xl text-black dark:text-white italic border-r-4 border-black dark:border-white pr-4 font-black uppercase tracking-tighter leading-tight">
-        THE PORTFOLIO<br class="md:hidden"> TIMES
-    </div>
-
-    <!-- Desktop Nav -->
-    <nav class="hidden md:flex gap-4">
-        <a class="nav-link text-black font-epilogue font-black uppercase tracking-tighter px-3 py-1 border-2 transition-all duration-150 active:scale-95 active-nav"
-            href="#home">INDEX</a>
-        <a class="nav-link text-black dark:text-white font-epilogue font-black uppercase tracking-tighter px-3 py-1 border-2 border-transparent transition-all duration-150 active:scale-95"
-            href="#experience">EXPERIENCE</a>
-        <a class="nav-link text-black dark:text-white font-epilogue font-black uppercase tracking-tighter px-3 py-1 border-2 border-transparent transition-all duration-150 active:scale-95"
-            href="#projects">PROJECTS</a>
-        <a class="nav-link text-black dark:text-white font-epilogue font-black uppercase tracking-tighter px-3 py-1 border-2 border-transparent transition-all duration-150 active:scale-95"
-            href="#skills">SKILLS</a>
-        <a class="nav-link text-black dark:text-white font-epilogue font-black uppercase tracking-tighter px-3 py-1 border-2 border-transparent transition-all duration-150 active:scale-95"
-            href="#education">EDUCATION</a>
-        <a class="nav-link text-black dark:text-white font-epilogue font-black uppercase tracking-tighter px-3 py-1 border-2 border-transparent transition-all duration-150 active:scale-95"
-            href="#contact">CONTACT</a>
-    </nav>
-
-    <!-- Right Side: Hire Me + Hamburger -->
-    <div class="flex items-center gap-3">
-        <a href="mailto:hello.nurhasansz@gmail.com" class="inline-block">
-            <button
-                class="bg-primary-container text-black font-epilogue font-black uppercase tracking-tighter px-3 py-1.5 md:px-6 md:py-2 text-xs md:text-sm border-2 md:border-4 border-black shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] md:shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] hover:shadow-none hover:translate-x-1 hover:translate-y-1 transition-all">
-                HIRE ME
-            </button>
+        {{-- Brand Logo --}}
+        <a href="#home" class="inline-flex items-center gap-1.5 group shrink-0">
+            <span
+                class="font-[family-name:var(--font-display)] text-lg sm:text-xl font-extrabold tracking-tight text-[#0F172A] dark:text-[#F8FAFC]">
+                Nurhasan
+            </span>
+            {{-- <span class="w-2 h-2 rounded-full bg-[#FFED03] shadow-[0_0_10px_rgba(255,237,3,0.85)] translate-y-0.5 transition-transform duration-200 group-hover:scale-125"></span> --}}
         </a>
 
-        <!-- Mobile Hamburger Button -->
-        <button id="mobile-menu-btn"
-            class="md:hidden flex flex-col justify-center items-center w-9 h-9 border-2 border-black bg-white relative"
-            aria-label="Toggle menu" aria-expanded="false">
-            <span class="hamburger-bar block w-5 h-0.5 bg-black transition-all duration-300"></span>
-            <span class="hamburger-bar block w-5 h-0.5 bg-black mt-1 transition-all duration-300"></span>
-            <span class="hamburger-bar block w-5 h-0.5 bg-black mt-1 transition-all duration-300"></span>
-        </button>
+        {{-- Desktop Navigation --}}
+        <nav aria-label="Primary Navigation" class="hidden lg:flex items-center gap-1">
+            @foreach ([
+        'Projects' => '#projects',
+        'About' => '#about',
+        'Skills' => '#skills',
+        'Experience' => '#experience',
+        'Credentials' => '#credentials',
+        'Contact' => '#contact',
+    ] as $label => $href)
+                <a href="{{ $href }}"
+                    class="nav-link citrus-nav-link px-3.5 py-1.5 rounded-full text-[13px] font-semibold border border-transparent {{ $loop->first ? 'active-nav' : '' }}">
+                    {{ $label }}
+                </a>
+            @endforeach
+        </nav>
+
+        {{-- Right Actions: Theme Switcher + Hire Me + Mobile Trigger --}}
+        <div class="flex items-center gap-2.5 shrink-0">
+            {{-- Light / Dark Override Toggle --}}
+            <button type="button" data-theme-toggle
+                class="liquid-glass-pill inline-flex items-center gap-1 p-1 rounded-full cursor-pointer transition-transform active:scale-95"
+                aria-label="Toggle color theme">
+                <span class="sr-only">Toggle color theme</span>
+                {{-- Light mode active state --}}
+                <span class="theme-toggle-sun-active items-center gap-1">
+                    <span
+                        class="w-7 h-7 rounded-full bg-[#FFED03] text-[#14193E] inline-flex items-center justify-center shadow-sm">
+                        <span class="material-symbols-outlined text-[16px]">light_mode</span>
+                    </span>
+                    <span class="w-7 h-7 rounded-full text-[#475569] inline-flex items-center justify-center">
+                        <span class="material-symbols-outlined text-[16px]">dark_mode</span>
+                    </span>
+                </span>
+                {{-- Dark mode active state --}}
+                <span class="theme-toggle-moon-active items-center gap-1">
+                    <span class="w-7 h-7 rounded-full text-[#94A3B8] inline-flex items-center justify-center">
+                        <span class="material-symbols-outlined text-[16px]">light_mode</span>
+                    </span>
+                    <span
+                        class="w-7 h-7 rounded-full bg-[#0278C2] text-white inline-flex items-center justify-center shadow-sm">
+                        <span class="material-symbols-outlined text-[16px]">dark_mode</span>
+                    </span>
+                </span>
+            </button>
+
+            <a href="#contact"
+                class="citrus-btn-primary hidden sm:inline-flex items-center justify-center px-4 sm:px-5 py-2 rounded-full text-xs sm:text-[13px] font-bold tracking-tight">
+                Hire Me
+            </a>
+
+            {{-- Mobile Menu Toggle --}}
+            <button id="mobile-menu-btn" type="button"
+                class="lg:hidden liquid-glass-pill w-10 h-10 rounded-full inline-flex items-center justify-center text-[#0F172A] dark:text-[#F8FAFC] cursor-pointer active:scale-95 transition-transform"
+                aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobile-menu">
+                <span class="material-symbols-outlined text-[20px]">menu</span>
+            </button>
+        </div>
     </div>
 </header>
 
-<!-- Mobile Menu Drawer -->
-<div id="mobile-menu" class="md:hidden fixed top-0 left-0 w-full h-full z-40 pointer-events-none">
-    <!-- Backdrop -->
+{{-- Mobile Liquid Glass Drawer --}}
+<div id="mobile-menu" class="lg:hidden fixed inset-0 z-[60] pointer-events-none" aria-hidden="true">
     <div id="mobile-menu-backdrop"
-        class="absolute inset-0 bg-black/50 opacity-0 transition-opacity duration-300 pointer-events-none">
+        class="absolute inset-0 bg-[#070B18]/45 backdrop-blur-sm opacity-0 transition-opacity duration-300 pointer-events-none">
     </div>
-    <!-- Drawer Panel -->
-    <div id="mobile-menu-panel"
-        class="absolute top-0 right-0 h-full w-72 bg-white border-l-4 border-black shadow-[-8px_0px_0px_0px_rgba(0,0,0,1)] translate-x-full transition-transform duration-300 flex flex-col">
 
-        <!-- Drawer Header -->
-        <div class="flex items-center justify-between px-6 py-4 border-b-4 border-black bg-primary-container">
-            <span class="font-headline-md font-black uppercase text-black tracking-tighter">NAVIGATION</span>
-            <button id="mobile-menu-close"
-                class="w-8 h-8 border-2 border-black bg-white flex items-center justify-center hover:bg-black hover:text-white transition-colors">
-                <span class="font-black text-lg leading-none">&times;</span>
+    <div id="mobile-menu-panel"
+        class="liquid-glass-elevated absolute top-3 right-3 bottom-3 w-[min(86vw,320px)] rounded-3xl translate-x-[110%] transition-transform duration-300 flex flex-col overflow-hidden">
+
+        <div class="flex items-center justify-between px-6 py-4 border-b border-white/40 dark:border-white/10">
+            <div class="inline-flex items-center gap-1.5">
+                <span
+                    class="font-[family-name:var(--font-display)] text-base font-extrabold tracking-tight text-[#0F172A] dark:text-[#F8FAFC]">
+                    Navigation
+                </span>
+                <span class="w-1.5 h-1.5 rounded-full bg-[#FFED03]"></span>
+            </div>
+            <button id="mobile-menu-close" type="button"
+                class="liquid-glass-pill w-8 h-8 rounded-full inline-flex items-center justify-center text-[#0F172A] dark:text-[#F8FAFC] cursor-pointer"
+                aria-label="Close navigation menu">
+                <span class="material-symbols-outlined text-[18px]">close</span>
             </button>
         </div>
 
-        <!-- Drawer Nav Links -->
-        <nav class="flex flex-col gap-0 flex-1 overflow-y-auto">
-            <a href="#home"
-                class="mobile-nav-link font-epilogue font-black uppercase tracking-tighter text-xl px-6 py-5 border-b-2 border-black/10 text-black hover:bg-primary-container hover:border-black transition-colors flex items-center gap-3">
-                <span class="text-primary font-black text-sm">#01</span>
-                INDEX
-            </a>
-            <a href="#experience"
-                class="mobile-nav-link font-epilogue font-black uppercase tracking-tighter text-xl px-6 py-5 border-b-2 border-black/10 text-black hover:bg-primary-container hover:border-black transition-colors flex items-center gap-3">
-                <span class="text-primary font-black text-sm">#02</span>
-                EXPERIENCE
-            </a>
-            <a href="#projects"
-                class="mobile-nav-link font-epilogue font-black uppercase tracking-tighter text-xl px-6 py-5 border-b-2 border-black/10 text-black hover:bg-primary-container hover:border-black transition-colors flex items-center gap-3">
-                <span class="text-primary font-black text-sm">#03</span>
-                PROJECTS
-            </a>
-            <a href="#SKILLS"
-                class="mobile-nav-link font-epilogue font-black uppercase tracking-tighter text-xl px-6 py-5 border-b-2 border-black/10 text-black hover:bg-primary-container hover:border-black transition-colors flex items-center gap-3">
-                <span class="text-primary font-black text-sm">#04</span>
-                SKILLS
-            </a>
-            <a href="#education"
-                class="mobile-nav-link font-epilogue font-black uppercase tracking-tighter text-xl px-6 py-5 border-b-2 border-black/10 text-black hover:bg-primary-container hover:border-black transition-colors flex items-center gap-3">
-                <span class="text-primary font-black text-sm">#05</span>
-                EDUCATION
-            </a>
-            <a href="#contact"
-                class="mobile-nav-link font-epilogue font-black uppercase tracking-tighter text-xl px-6 py-5 border-b-2 border-black/10 text-black hover:bg-primary-container hover:border-black transition-colors flex items-center gap-3">
-                <span class="text-primary font-black text-sm">#06</span>
-                CONTACT
-            </a>
+        <nav aria-label="Mobile Navigation" class="flex flex-col p-4 gap-1.5 flex-1 overflow-y-auto">
+            @foreach ([
+        '01' => ['Projects', '#projects'],
+        '02' => ['About', '#about'],
+        '03' => ['Skills', '#skills'],
+        '04' => ['Experience', '#experience'],
+        '05' => ['Credentials', '#credentials'],
+        '06' => ['Contact', '#contact'],
+    ] as $num => [$label, $href])
+                <a href="{{ $href }}"
+                    class="mobile-nav-link min-h-[48px] flex items-center justify-between px-4 py-3 rounded-2xl text-sm font-semibold text-[#0F172A] dark:text-[#F8FAFC] hover:bg-[#F0FEA6]/70 dark:hover:bg-white/10 hover:text-[#14193E] dark:hover:text-[#F0FEA6] transition-colors">
+                    <span>{{ $label }}</span>
+                    <span
+                        class="font-[family-name:var(--font-mono)] text-[11px] text-[#0278C2] dark:text-[#F0FEA6]">{{ $num }}</span>
+                </a>
+            @endforeach
         </nav>
 
-        <!-- Drawer Footer -->
-        <div class="px-6 py-6 border-t-4 border-black bg-zinc-100">
-            <a href="mailto:hello.nurhasansz@gmail.com"
-                class="block text-center bg-primary-container text-black font-epilogue font-black uppercase tracking-tighter py-3 border-4 border-black shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] hover:shadow-none hover:translate-x-1 hover:translate-y-1 transition-all">
-                HIRE ME
+        <div
+            class="p-4 pb-[max(1rem,env(safe-area-inset-bottom))] border-t border-white/40 dark:border-white/10 space-y-3">
+            <div class="grid grid-cols-3 gap-2">
+                <a href="https://github.com/Nurhasan12" target="_blank" rel="noopener noreferrer"
+                    class="liquid-glass-pill py-2.5 rounded-xl text-center text-[11px] font-semibold text-[#0F172A] dark:text-[#F8FAFC]">
+                    GitHub
+                </a>
+                <a href="https://www.linkedin.com/in/nurhasans/" target="_blank" rel="noopener noreferrer"
+                    class="liquid-glass-pill py-2.5 rounded-xl text-center text-[11px] font-semibold text-[#0F172A] dark:text-[#F8FAFC]">
+                    LinkedIn
+                </a>
+                <a href="mailto:hello.nurhasansz@gmail.com"
+                    class="liquid-glass-pill py-2.5 rounded-xl text-center text-[11px] font-semibold text-[#0F172A] dark:text-[#F8FAFC]">
+                    Email
+                </a>
+            </div>
+            <a href="#contact"
+                class="mobile-nav-link citrus-btn-primary w-full inline-flex items-center justify-center gap-2 py-3.5 rounded-full text-sm font-bold">
+                Hire Me
+                <span class="material-symbols-outlined text-[16px]">arrow_forward</span>
             </a>
         </div>
     </div>
 </div>
-
-<script>
-    (function() {
-        const btn = document.getElementById('mobile-menu-btn');
-        const menu = document.getElementById('mobile-menu');
-        const panel = document.getElementById('mobile-menu-panel');
-        const backdrop = document.getElementById('mobile-menu-backdrop');
-        const closeBtn = document.getElementById('mobile-menu-close');
-        const navLinks = document.querySelectorAll('.mobile-nav-link');
-
-        function openMenu() {
-            menu.classList.remove('pointer-events-none');
-            backdrop.classList.remove('opacity-0', 'pointer-events-none');
-            backdrop.classList.add('opacity-100', 'pointer-events-auto');
-            panel.classList.remove('translate-x-full');
-            btn.setAttribute('aria-expanded', 'true');
-            document.body.style.overflow = 'hidden';
-        }
-
-        function closeMenu() {
-            backdrop.classList.remove('opacity-100', 'pointer-events-auto');
-            backdrop.classList.add('opacity-0', 'pointer-events-none');
-            panel.classList.add('translate-x-full');
-            btn.setAttribute('aria-expanded', 'false');
-            document.body.style.overflow = '';
-            setTimeout(() => {
-                menu.classList.add('pointer-events-none');
-            }, 300);
-        }
-
-        btn.addEventListener('click', openMenu);
-        closeBtn.addEventListener('click', closeMenu);
-        backdrop.addEventListener('click', closeMenu);
-
-        navLinks.forEach(link => {
-            link.addEventListener('click', () => {
-                closeMenu();
-                // smooth scroll polyfill for anchor
-                const href = link.getAttribute('href');
-                if (href && href.startsWith('#')) {
-                    const target = document.querySelector(href);
-                    if (target) {
-                        setTimeout(() => {
-                            target.scrollIntoView({
-                                behavior: 'smooth',
-                                block: 'start'
-                            });
-                        }, 320);
-                    }
-                }
-            });
-        });
-
-        // Smooth scroll for desktop nav links too
-        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-            anchor.addEventListener('click', function(e) {
-                const href = this.getAttribute('href');
-                const target = document.querySelector(href);
-                if (target) {
-                    e.preventDefault();
-                    target.scrollIntoView({
-                        behavior: 'smooth',
-                        block: 'start'
-                    });
-                }
-            });
-        });
-    })();
-</script>

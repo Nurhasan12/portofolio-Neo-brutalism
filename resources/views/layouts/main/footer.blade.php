@@ -1,67 +1,42 @@
-<!-- 5. FOOTER SECTION -->
-<!-- px disesuaikan agar rapat mengikuti ujung luar layar laptop -->
-<footer class="w-full mt-1 font-epilogue uppercase border-t border-zinc-200 bg-white relative z-10 px-4 sm:px-8 md:px-12 lg:px-16">
-    <div class="w-full py-8">
+<footer class="relative z-10 max-w-[1280px] mx-auto px-4 sm:px-6 lg:px-8 pb-[max(2.5rem,env(safe-area-inset-bottom))]">
+    <div class="border-t border-[#0F172A]/10 dark:border-white/10 pt-8 flex flex-col md:flex-row items-center justify-between gap-6">
 
-        <!-- Baris Utama: Super padat, inline di desktop, terpusat di mobile -->
-        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6 pb-6 border-b border-zinc-100 w-full">
-            
-            <!-- Blok Kiri: Identitas Ringkas -->
-            <div class="flex items-baseline gap-3 justify-center lg:justify-start">
-                <h2 class="text-xl md:text-2xl font-black tracking-tighter text-zinc-900 leading-none">
-                    NURHASAN<span class="text-zinc-400 font-normal">.</span>
-                </h2>
-                <span class="text-[9px] font-black tracking-widest text-zinc-400 hidden sm:inline">/ WEB ARCHITECT</span>
-            </div>
-
-            <!-- Blok Tengah: Kontak Horizontal Padat (Otomatis wrap jika layar menyusut) -->
-            <div class="flex flex-wrap justify-center gap-x-6 gap-y-2 text-[10px] font-black tracking-wider text-zinc-500">
-                <a href="mailto:hello.nurhasansz@gmail.com" class="group inline-flex items-center gap-1.5 hover:text-zinc-900 transition-colors duration-200">
-                    <span class="material-symbols-outlined text-sm text-zinc-400 font-normal group-hover:text-zinc-900">mail</span>
-                    hello.nurhasansz@gmail.com
-                </a>
-                <a href="https://github.com/Nurhasan12" target="_blank" rel="noopener noreferrer" class="group inline-flex items-center gap-1.5 hover:text-zinc-900 transition-colors duration-200">
-                    <span class="material-symbols-outlined text-sm text-zinc-400 font-normal group-hover:text-zinc-900">code</span>
-                    github.com/Nurhasan12
-                </a>
-                <a href="https://linkedin.com/in/nurhasans/" target="_blank" rel="noopener noreferrer" class="group inline-flex items-center gap-1.5 hover:text-zinc-900 transition-colors duration-200">
-                    <span class="material-symbols-outlined text-sm text-zinc-400 font-normal group-hover:text-zinc-900">share</span>
-                    linkedin.com/in/nurhasans/
-                </a>
-            </div>
-
-            <!-- Blok Kanan: Status Badge Ringkas -->
-            <div class="flex justify-center lg:justify-end flex-shrink-0">
-                <div class="flex items-center gap-2 bg-zinc-50 border border-zinc-200/60 px-3 py-1 rounded-full shadow-sm">
-                    <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 footer-pulse"></span>
-                    <span class="text-[8px] font-black text-zinc-800 tracking-widest">OPEN TO WORK</span>
-                </div>
-            </div>
-
+        {{-- Brand Identity --}}
+        <div class="flex items-center gap-2.5">
+            <a href="#home" class="inline-flex items-center gap-1.5">
+                <span class="font-[family-name:var(--font-display)] text-lg font-extrabold tracking-tight text-[#0F172A] dark:text-[#F8FAFC]">
+                    Nurhasan
+                </span>
+                <span class="w-1.5 h-1.5 rounded-full bg-[#FFED03] translate-y-0.5"></span>
+            </a>
+            <span class="text-xs font-medium text-[#64748B] dark:text-[#94A3B8]">/ Software Engineer</span>
         </div>
 
-        <!-- Baris Bawah: Copyright & Navigasi Terkompresi -->
-        <div class="flex flex-col-reverse lg:flex-row items-center justify-between gap-4 mt-5 w-full">
-            <!-- Copyright -->
-            <p class="text-[8px] font-medium text-zinc-400 tracking-wide text-center lg:text-left">
-                © 2026 NURHASAN · MISSION EDITION NO. 402 · ALL RIGHTS RESERVED
-            </p>
-            
-            <!-- Menu Tautan -->
-            <div class="flex flex-wrap justify-center gap-x-5 gap-y-1 text-[9px] font-black text-zinc-400 tracking-widest">
-                @foreach (['Home' => 'home', 'Projects' => 'experience', 'Story' => 'about', 'Contact' => 'contact'] as $label => $id)
-                    <a href="#{{ $id }}" class="group relative hover:text-zinc-900 transition-colors duration-200 py-0.5">
-                        {{ $label }}
-                        <span class="absolute bottom-0 left-0 w-0 h-[1px] bg-zinc-900 transition-all duration-300 group-hover:w-full"></span>
-                    </a>
-                @endforeach
+        {{-- Navigation Links --}}
+        <nav aria-label="Footer Navigation" class="flex flex-wrap justify-center gap-x-5 gap-y-1 text-xs font-medium text-[#334155] dark:text-[#CBD5E1]">
+            @foreach ([
+                'Home' => '#home',
+                'Projects' => '#projects',
+                'About' => '#about',
+                'Experience' => '#experience',
+                'Contact' => '#contact',
+            ] as $label => $href)
+                <a href="{{ $href }}" class="py-1.5 px-1 hover:text-[#0278C2] dark:hover:text-[#F0FEA6] transition-colors">
+                    {{ $label }}
+                </a>
+            @endforeach
+        </nav>
+
+        {{-- Status Pill & Copyright --}}
+        <div class="flex items-center gap-4">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#F0FEA6] dark:bg-[#F0FEA6]/15 border border-white/80 dark:border-[#F0FEA6]/30 text-[11px] font-bold text-[#14193E] dark:text-[#F0FEA6]">
+                <span class="w-1.5 h-1.5 rounded-full bg-[#14193E] dark:bg-[#FFED03] animate-pulse"></span>
+                Open to Work
             </div>
+            <p class="text-xs text-[#64748B] dark:text-[#94A3B8]">
+                © {{ date('Y') }} Nurhasan
+            </p>
         </div>
 
     </div>
 </footer>
-
-<style>
-    .footer-pulse { animation: fpulse 2s ease-in-out infinite; }
-    @keyframes fpulse { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.3; transform: scale(0.8); } }
-</style>
