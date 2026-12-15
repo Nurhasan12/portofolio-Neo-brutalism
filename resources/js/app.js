@@ -35,6 +35,9 @@ let gsapWordMatchMedia = null;
 let gsapFontsRefreshBound = false;
 let projectModalsBound = false;
 let experienceScrollerEntries = [];
+let projectFolderEntries = [];
+let scrollTriggerRefreshTimer = null;
+let supportsDisplayTransition;
 const motionEnteredCards = new WeakSet();
 const motionHoverCleanups = new WeakMap();
 const motionInViewCleanups = new WeakMap();
@@ -120,10 +123,52 @@ const initThemeToggle = () => {
     }
 };
 
-// ── Native <dialog closedby="any"> Safari Light-Dismiss Fallback ──────
-const initDialogFallbacks = () => {
-    if ("closedBy" in HTMLDialogElement.prototype) return;
+// ── Native <dialog> Top-Layer Exit & Safari Light-Dismiss Fallbacks ───
+const canTransitionDisplay = () => {
+    if (supportsDisplayTransition !== undefined) return supportsDisplayTransition;
+    if (
+        !window.CSS?.supports?.("transition-behavior", "allow-discrete") ||
+        !document.body
+    ) {
+        return false;
+    }
 
+    const probe = document.createElement("div");
+    probe.style.cssText =
+        "transition: display 1s allow-discrete !important; display: block;";
+    document.body.appendChild(probe);
+    getComputedStyle(probe).display;
+    probe.style.display = "none";
+    supportsDisplayTransition = getComputedStyle(probe).display === "block";
+    probe.remove();
+    return supportsDisplayTransition;
+};
+
+const supportsTopLayerExit = () =>
+    Boolean(window.CSS?.supports?.("overlay", "auto") && canTransitionDisplay());
+
+const closeTopLayer = async (dialog) => {
+    if (!dialog || !dialog.open) return;
+
+    if (!supportsTopLayerExit()) {
+        dialog.setAttribute("data-closing", "");
+        const animations = dialog.getAnimations({ subtree: true });
+        if (animations.length > 0) {
+            await Promise.race([
+                Promise.allSettled(animations.map((a) => a.finished)),
+                new Promise((resolve) => setTimeout(resolve, 2000)),
+            ]);
+        }
+        if (!dialog.hasAttribute("data-closing")) return;
+        dialog.removeAttribute("data-closing");
+    }
+
+    if (dialog.open) {
+        dialog.close();
+    }
+};
+
+const initDialogFallbacks = () => {
     const outside = (e, dialog) => {
         const r = dialog.getBoundingClientRect();
         return (
@@ -134,18 +179,43 @@ const initDialogFallbacks = () => {
         );
     };
 
-    for (const dialog of document.querySelectorAll('dialog[closedby="any"]')) {
-        if (dialog.dataset.closedByBound === "1") continue;
-        dialog.dataset.closedByBound = "1";
+    if (!("closedBy" in HTMLDialogElement.prototype)) {
+        for (const dialog of document.querySelectorAll('dialog[closedby="any"]')) {
+            if (dialog.dataset.closedByBound === "1") continue;
+            dialog.dataset.closedByBound = "1";
 
-        let pressedOutside = false;
-        dialog.addEventListener("pointerdown", (e) => {
-            pressedOutside = outside(e, dialog);
+            let pressedOutside = false;
+            dialog.addEventListener("pointerdown", (e) => {
+                pressedOutside = outside(e, dialog);
+            });
+            dialog.addEventListener("pointerup", (e) => {
+                if (pressedOutside && outside(e, dialog)) {
+                    if (dialog.classList.contains("project-dialog")) {
+                        closeTopLayer(dialog);
+                    } else {
+                        dialog.close();
+                    }
+                }
+            });
+        }
+    }
+
+    for (const dialog of document.querySelectorAll("dialog.project-dialog")) {
+        if (dialog.dataset.exitBound === "1") continue;
+        dialog.dataset.exitBound = "1";
+
+        dialog.addEventListener("cancel", (event) => {
+            if (supportsTopLayerExit()) return;
+            event.preventDefault();
+            closeTopLayer(dialog);
         });
-        dialog.addEventListener("pointerup", (e) => {
-            if (pressedOutside && outside(e, dialog)) {
-                dialog.close();
-            }
+
+        dialog.querySelectorAll('form[method="dialog"]').forEach((form) => {
+            form.addEventListener("submit", (event) => {
+                if (supportsTopLayerExit()) return;
+                event.preventDefault();
+                closeTopLayer(dialog);
+            });
         });
     }
 };
@@ -158,6 +228,7 @@ const openProjectModal = (modalId) => {
         return;
     }
 
+    dialog.removeAttribute("data-closing");
     dialog.showModal();
 };
 
@@ -169,12 +240,17 @@ const initProjectModals = () => {
         const trigger = event.target.closest("[data-open-project-modal]");
         if (trigger) {
             event.preventDefault();
+            const closedFolder = trigger.closest('[data-folder-open="false"]');
+            if (closedFolder) {
+                closedFolder.querySelector("[data-folder-toggle]")?.click();
+                return;
+            }
             openProjectModal(trigger.dataset.openProjectModal);
             return;
         }
 
         const card = event.target.closest("[data-project-card-modal]");
-        if (!card) return;
+        if (!card || card.hasAttribute("data-folder-card")) return;
 
         if (event.target.closest("a, button, input, textarea, select, dialog")) {
             return;
@@ -185,6 +261,414 @@ const initProjectModals = () => {
         }
 
         openProjectModal(card.dataset.projectCardModal);
+    });
+};
+
+// ── Citrus Liquid Glass 3D Folder Showcase ────────────────────────────
+const computeFolderCardOffset = (index, active, total) => {
+    if (total <= 1) return 0;
+    if (total === 2) return index === active ? 0 : 1;
+
+    const half = Math.floor(total / 2);
+    let diff = (((index - active) % total) + total) % total;
+    if (diff > half) diff -= total;
+    return Math.abs(diff) <= 2 ? diff : "hidden";
+};
+
+const cleanupProjectFolders = (force = false) => {
+    projectFolderEntries = projectFolderEntries.filter((entry) => {
+        if (!force && entry.root.isConnected) {
+            return true;
+        }
+        entry.cleanup();
+        return false;
+    });
+};
+
+const initProjectFolderShowcase = (force = false) => {
+    cleanupProjectFolders(force);
+
+    const folders = Array.from(
+        document.querySelectorAll("[data-project-folder]"),
+    );
+    if (!folders.length) return;
+
+    const prefersReducedMotion = Boolean(
+        window.matchMedia?.("(prefers-reduced-motion: reduce)").matches,
+    );
+
+    folders.forEach((root) => {
+        if (!force && root.dataset.folderBound === "1") return;
+
+        const stage = root.querySelector("[data-folder-stage]");
+        const cards = Array.from(root.querySelectorAll("[data-folder-card]"));
+        if (!stage || !cards.length) return;
+
+        root.dataset.folderBound = "1";
+
+        const total = cards.length;
+        const toggleBtn = root.querySelector("[data-folder-toggle]");
+        const prevBtn = root.querySelector("[data-folder-prev]");
+        const nextBtn = root.querySelector("[data-folder-next]");
+        const dots = Array.from(root.querySelectorAll("[data-folder-dot]"));
+        const activeTitleEl = root.querySelector("[data-folder-active-title]");
+        const sectorEl = root.querySelector("[data-folder-sector]");
+        const counterEl = root.querySelector("[data-folder-counter]");
+        const detailBtns = Array.from(
+            root.querySelectorAll("[data-folder-open-detail]"),
+        );
+        const liveEl = root.querySelector("[data-folder-live]");
+
+        let isOpen = root.dataset.folderOpen === "true";
+        let activeIndex = 0;
+        let titleSwapTimer = null;
+        let dragState = null;
+        let justDragged = false;
+        let justDraggedTimer = null;
+        let lastWheelAt = 0;
+
+        const formatPair = (n) => String(n).padStart(2, "0");
+
+        const setOpen = (nextOpen, announce = true) => {
+            const targetState = Boolean(nextOpen);
+            if (targetState === isOpen) return;
+
+            isOpen = targetState;
+            root.dataset.folderOpen = isOpen ? "true" : "false";
+            toggleBtn?.setAttribute("aria-expanded", isOpen ? "true" : "false");
+
+            if (liveEl && announce) {
+                const title = cards[activeIndex]?.dataset.projectTitle || "";
+                liveEl.textContent = isOpen
+                    ? `Portfolio folder opened, showing ${title}`
+                    : "Portfolio folder closed";
+            }
+        };
+
+        const render = (nextIndex, animateWrap = true) => {
+            activeIndex = ((nextIndex % total) + total) % total;
+            const wrappingCards = [];
+
+            cards.forEach((card, index) => {
+                const prevRaw = card.dataset.cardOffset;
+                const prevOffset =
+                    prevRaw === "hidden" || prevRaw === undefined
+                        ? null
+                        : Number(prevRaw);
+                const nextOffset = computeFolderCardOffset(
+                    index,
+                    activeIndex,
+                    total,
+                );
+
+                const wrapsAcrossBack =
+                    animateWrap &&
+                    total > 2 &&
+                    ((prevOffset !== null &&
+                        typeof nextOffset === "number" &&
+                        ((prevOffset <= -2 && nextOffset >= 2) ||
+                            (prevOffset >= 2 && nextOffset <= -2))) ||
+                        (prevRaw === "hidden" &&
+                            typeof nextOffset === "number" &&
+                            Math.abs(nextOffset) === 2) ||
+                        (prevOffset !== null &&
+                            Math.abs(prevOffset) === 2 &&
+                            nextOffset === "hidden"));
+
+                if (wrapsAcrossBack) {
+                    card.classList.add("is-wrapping");
+                    wrappingCards.push(card);
+                }
+
+                card.dataset.cardOffset = String(nextOffset);
+                card.setAttribute(
+                    "aria-hidden",
+                    nextOffset === 0 ? "false" : "true",
+                );
+            });
+
+            if (wrappingCards.length) {
+                window.requestAnimationFrame(() => {
+                    window.requestAnimationFrame(() => {
+                        wrappingCards.forEach((card) =>
+                            card.classList.remove("is-wrapping"),
+                        );
+                    });
+                });
+            }
+
+            const activeCard = cards[activeIndex];
+            const title = activeCard?.dataset.projectTitle || "";
+            const sector = activeCard?.dataset.projectSector || "";
+            const modalId = activeCard?.dataset.projectModal || "";
+
+            if (counterEl) {
+                counterEl.textContent = `${formatPair(activeIndex + 1)}/${formatPair(total)}`;
+            }
+
+            if (activeTitleEl) {
+                window.clearTimeout(titleSwapTimer);
+                if (prefersReducedMotion || !animateWrap) {
+                    activeTitleEl.textContent = title;
+                } else {
+                    activeTitleEl.classList.add("is-changing");
+                    titleSwapTimer = window.setTimeout(() => {
+                        activeTitleEl.textContent = title;
+                        activeTitleEl.classList.remove("is-changing");
+                    }, 90);
+                }
+            }
+
+            if (sectorEl) {
+                sectorEl.textContent = sector;
+            }
+
+            detailBtns.forEach((btn) => {
+                if (modalId) {
+                    btn.dataset.openProjectModal = modalId;
+                }
+                btn.setAttribute("aria-label", `View details for ${title}`);
+            });
+
+            dots.forEach((dot, index) => {
+                const isActive = index === activeIndex;
+                dot.dataset.active = isActive ? "true" : "false";
+                dot.setAttribute("aria-current", isActive ? "true" : "false");
+            });
+
+            if (liveEl && animateWrap) {
+                liveEl.textContent = `Showing ${title}, project ${activeIndex + 1} of ${total}`;
+            }
+        };
+
+        const goTo = (index) => {
+            if (total <= 1) return;
+            render(index, true);
+        };
+
+        const resetDragStyles = () => {
+            stage.classList.remove("is-dragging");
+            cards.forEach((card) => {
+                card.style.removeProperty("--drag-x");
+                card.style.removeProperty("--drag-rot");
+            });
+        };
+
+        const onToggleClick = (event) => {
+            event.stopPropagation();
+            setOpen(!isOpen);
+        };
+
+        const onPrevClick = (event) => {
+            event.stopPropagation();
+            goTo(activeIndex - 1);
+        };
+        const onNextClick = (event) => {
+            event.stopPropagation();
+            goTo(activeIndex + 1);
+        };
+
+        const dotHandlers = dots.map((dot, index) => {
+            const handler = () => goTo(index);
+            dot.addEventListener("click", handler);
+            return { dot, handler };
+        });
+
+        const cardClickHandlers = cards.map((card, index) => {
+            const handler = (event) => {
+                if (justDragged) return;
+                if (event.target.closest("a, button")) return;
+                if (window.getSelection?.()?.toString().trim()) return;
+
+                if (index !== activeIndex) {
+                    goTo(index);
+                    return;
+                }
+
+                if (!isOpen) {
+                    event.stopPropagation();
+                    setOpen(true);
+                    return;
+                }
+
+                openProjectModal(card.dataset.projectModal);
+            };
+            card.addEventListener("click", handler);
+            return { card, handler };
+        });
+
+        const onPointerDown = (event) => {
+            if (total <= 1) return;
+            if (event.button !== undefined && event.button !== 0) return;
+            if (event.target.closest("a, button")) return;
+
+            dragState = {
+                pointerId: event.pointerId,
+                startX: event.clientX,
+                startY: event.clientY,
+                startTime: Date.now(),
+                dragging: false,
+                dx: 0,
+            };
+        };
+
+        const onPointerMove = (event) => {
+            if (!dragState || event.pointerId !== dragState.pointerId) return;
+
+            const dx = event.clientX - dragState.startX;
+            const dy = event.clientY - dragState.startY;
+
+            if (!dragState.dragging) {
+                if (Math.abs(dx) < 8) return;
+                if (Math.abs(dy) > Math.abs(dx)) {
+                    dragState = null;
+                    return;
+                }
+                dragState.dragging = true;
+                stage.classList.add("is-dragging");
+                try {
+                    stage.setPointerCapture(event.pointerId);
+                } catch (_) {}
+            }
+
+            dragState.dx = dx;
+            const clamped = Math.max(-85, Math.min(85, dx * 0.72));
+            const rot = (clamped / 12).toFixed(2);
+
+            const activeCard = cards[activeIndex];
+            const prevCard = cards[(activeIndex - 1 + total) % total];
+            const nextCard = cards[(activeIndex + 1) % total];
+
+            if (activeCard) {
+                activeCard.style.setProperty("--drag-x", `${clamped.toFixed(1)}px`);
+                activeCard.style.setProperty("--drag-rot", `${rot}deg`);
+            }
+            if (prevCard && prevCard !== activeCard) {
+                prevCard.style.setProperty("--drag-x", `${clamped.toFixed(1)}px`);
+            }
+            if (nextCard && nextCard !== activeCard && nextCard !== prevCard) {
+                nextCard.style.setProperty("--drag-x", `${clamped.toFixed(1)}px`);
+            }
+        };
+
+        const finishPointer = (event) => {
+            if (!dragState || event.pointerId !== dragState.pointerId) return;
+
+            const { dragging, dx, startTime } = dragState;
+            dragState = null;
+            resetDragStyles();
+
+            if (!dragging) return;
+
+            justDragged = true;
+            window.clearTimeout(justDraggedTimer);
+            justDraggedTimer = window.setTimeout(() => {
+                justDragged = false;
+            }, 80);
+
+            const elapsed = Date.now() - startTime;
+            const isSwipe =
+                Math.abs(dx) >= 28 || (Math.abs(dx) >= 16 && elapsed < 220);
+
+            if (isSwipe) {
+                goTo(dx < 0 ? activeIndex + 1 : activeIndex - 1);
+            }
+        };
+
+        const onWheel = (event) => {
+            if (total <= 1) return;
+
+            const isHorizontal =
+                Math.abs(event.deltaX) > Math.abs(event.deltaY) &&
+                Math.abs(event.deltaX) > 10;
+            const isShiftWheel =
+                event.shiftKey && Math.abs(event.deltaY) > 10;
+
+            if (!isHorizontal && !isShiftWheel) return;
+
+            event.preventDefault();
+
+            const now = Date.now();
+            if (now - lastWheelAt < 340) return;
+            lastWheelAt = now;
+
+            const delta = isHorizontal ? event.deltaX : event.deltaY;
+            goTo(delta > 0 ? activeIndex + 1 : activeIndex - 1);
+        };
+
+        const onKeyDown = (event) => {
+            if (event.key === "Escape" && isOpen && !document.querySelector("dialog[open]")) {
+                event.preventDefault();
+                setOpen(false);
+            } else if (event.key === "ArrowLeft") {
+                event.preventDefault();
+                goTo(activeIndex - 1);
+            } else if (event.key === "ArrowRight") {
+                event.preventDefault();
+                goTo(activeIndex + 1);
+            } else if (event.key === "Home") {
+                event.preventDefault();
+                goTo(0);
+            } else if (event.key === "End") {
+                event.preventDefault();
+                goTo(total - 1);
+            } else if (
+                (event.key === "Enter" || event.key === " ") &&
+                event.target === stage
+            ) {
+                event.preventDefault();
+                if (!isOpen) {
+                    setOpen(true);
+                } else {
+                    openProjectModal(cards[activeIndex]?.dataset.projectModal);
+                }
+            }
+        };
+
+        const onOutsidePointerDown = (event) => {
+            if (!isOpen) return;
+            if (document.querySelector("dialog[open]")) return;
+            if (root.contains(event.target)) return;
+            setOpen(false, false);
+        };
+
+        toggleBtn?.addEventListener("click", onToggleClick);
+        prevBtn?.addEventListener("click", onPrevClick);
+        nextBtn?.addEventListener("click", onNextClick);
+        stage.addEventListener("pointerdown", onPointerDown);
+        stage.addEventListener("pointermove", onPointerMove);
+        stage.addEventListener("pointerup", finishPointer);
+        stage.addEventListener("pointercancel", finishPointer);
+        stage.addEventListener("wheel", onWheel, { passive: false });
+        stage.addEventListener("keydown", onKeyDown);
+        document.addEventListener("pointerdown", onOutsidePointerDown);
+
+        render(0, false);
+
+        projectFolderEntries.push({
+            root,
+            cleanup: () => {
+                delete root.dataset.folderBound;
+                window.clearTimeout(titleSwapTimer);
+                window.clearTimeout(justDraggedTimer);
+                toggleBtn?.removeEventListener("click", onToggleClick);
+                prevBtn?.removeEventListener("click", onPrevClick);
+                nextBtn?.removeEventListener("click", onNextClick);
+                dotHandlers.forEach(({ dot, handler }) =>
+                    dot.removeEventListener("click", handler),
+                );
+                cardClickHandlers.forEach(({ card, handler }) =>
+                    card.removeEventListener("click", handler),
+                );
+                stage.removeEventListener("pointerdown", onPointerDown);
+                stage.removeEventListener("pointermove", onPointerMove);
+                stage.removeEventListener("pointerup", finishPointer);
+                stage.removeEventListener("pointercancel", finishPointer);
+                stage.removeEventListener("wheel", onWheel);
+                stage.removeEventListener("keydown", onKeyDown);
+                document.removeEventListener("pointerdown", onOutsidePointerDown);
+            },
+        });
     });
 };
 
@@ -331,7 +815,9 @@ const hideRouteTransition = () => {
 };
 
 const initRevealObserver = () => {
-    const revealElements = document.querySelectorAll(".reveal, [data-reveal]");
+    const revealElements = document.querySelectorAll(
+        ".reveal:not(.active), [data-reveal]:not(.active)",
+    );
 
     if (!revealElements.length) return;
 
@@ -692,7 +1178,7 @@ const initWordRevealAnimations = () => {
     }
 };
 
-const initMotionCards = () => {
+const initMotionCards = (isLiveUpdate = false) => {
     const cards = Array.from(document.querySelectorAll("[data-motion-card]"));
     const pills = Array.from(document.querySelectorAll("[data-motion-pill]"));
 
@@ -725,17 +1211,25 @@ const initMotionCards = () => {
                 motionEnteredCards.add(card);
             } else if (isCurrentlyVisible) {
                 motionEnteredCards.add(card);
-                animate(
-                    card,
-                    { opacity: [0, 1], y: [20, 0], scale: [0.985, 1] },
-                    {
-                        type: "spring",
-                        stiffness: 260,
-                        damping: 26,
-                        mass: 0.85,
-                        delay: Math.min(index % 4, 3) * 0.045,
-                    },
-                );
+                if (isLiveUpdate) {
+                    animate(
+                        card,
+                        { opacity: [0.55, 1], y: [8, 0] },
+                        { duration: 0.16, ease: "easeOut" },
+                    );
+                } else {
+                    animate(
+                        card,
+                        { opacity: [0, 1], y: [20, 0], scale: [0.985, 1] },
+                        {
+                            type: "spring",
+                            stiffness: 260,
+                            damping: 26,
+                            mass: 0.85,
+                            delay: Math.min(index % 4, 3) * 0.045,
+                        },
+                    );
+                }
             } else {
                 card.style.opacity = "0";
                 card.style.transform = "translateY(28px) scale(0.98)";
@@ -980,6 +1474,13 @@ const initExperienceScrollers = (force = false) => {
     });
 };
 
+const scheduleScrollTriggerRefresh = () => {
+    window.clearTimeout(scrollTriggerRefreshTimer);
+    scrollTriggerRefreshTimer = window.setTimeout(() => {
+        ScrollTrigger.refresh();
+    }, 180);
+};
+
 const scheduleRevealRefresh = () => {
     if (revealRefreshQueued) return;
 
@@ -988,10 +1489,11 @@ const scheduleRevealRefresh = () => {
     window.requestAnimationFrame(() => {
         revealRefreshQueued = false;
         initRevealObserver();
-        initMotionCards();
+        initMotionCards(true);
         initExperienceScrollers();
+        initProjectFolderShowcase();
         initDialogFallbacks();
-        ScrollTrigger.refresh();
+        scheduleScrollTriggerRefresh();
     });
 };
 
@@ -1098,8 +1600,15 @@ const initHeroPortraitTilt = () => {
         });
 
         card.addEventListener("pointermove", (event) => {
+            if (event.target.closest("[data-project-folder]")) {
+                resetTilt();
+                return;
+            }
+
             const rect = card.getBoundingClientRect();
             if (!rect.width || !rect.height) return;
+
+            card.classList.add("is-tilting");
 
             const px = Math.min(1, Math.max(0, (event.clientX - rect.left) / rect.width));
             const py = Math.min(1, Math.max(0, (event.clientY - rect.top) / rect.height));
@@ -1124,6 +1633,7 @@ initWordRevealAnimations();
 initHeroPortraitTilt();
 initMotionCards();
 initExperienceScrollers();
+initProjectFolderShowcase();
 registerLivewireRevealHooks();
 initLandingScrollSpy();
 initMobileMenu();
@@ -1153,6 +1663,7 @@ document.addEventListener("livewire:navigated", () => {
     initHeroPortraitTilt();
     initMotionCards();
     initExperienceScrollers(true);
+    initProjectFolderShowcase(true);
     initLandingScrollSpy();
     initMobileMenu();
     initDialogFallbacks();

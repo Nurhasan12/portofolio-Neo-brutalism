@@ -9,6 +9,7 @@ use App\Models\Project;
 use App\Models\Resume;
 use App\Models\Skill;
 use App\Support\VariablePerPagePaginator;
+use Livewire\Attributes\Computed;
 use Livewire\Component;
 use Livewire\WithPagination;
 
@@ -34,11 +35,35 @@ class LandingPage extends Component
             $sector = 'all';
         }
 
+        if ($this->selectedSector === $sector && (int) $this->getPage('projectsPage') === 1) {
+            return;
+        }
+
         $this->selectedSector = $sector;
         $this->resetPage('projectsPage');
+        unset($this->projects);
     }
 
-    public function render()
+    #[Computed]
+    public function projectCounts(): array
+    {
+        $counts = Project::query()
+            ->selectRaw('COUNT(*) as total')
+            ->selectRaw("SUM(CASE WHEN sector IN ('Website', 'Mobile App') THEN 1 ELSE 0 END) as web_mobile")
+            ->selectRaw("SUM(CASE WHEN sector = 'AI Applications' THEN 1 ELSE 0 END) as ai")
+            ->selectRaw("SUM(CASE WHEN sector IS NOT NULL AND sector NOT IN ('Website', 'Mobile App', 'AI Applications') THEN 1 ELSE 0 END) as other")
+            ->first();
+
+        return [
+            'all' => (int) ($counts->total ?? 0),
+            'web_mobile' => (int) ($counts->web_mobile ?? 0),
+            'ai' => (int) ($counts->ai ?? 0),
+            'other' => (int) ($counts->other ?? 0),
+        ];
+    }
+
+    #[Computed]
+    public function projects(): VariablePerPagePaginator
     {
         $projectsQuery = Project::query()->orderByDesc('is_pinned')->latest()->latest('id');
 
@@ -50,27 +75,50 @@ class LandingPage extends Component
         };
 
         $firstPagePerPage = $this->selectedSector === 'all' ? 5 : 6;
-        $projects = VariablePerPagePaginator::paginateQuery(
+
+        return VariablePerPagePaginator::paginateQuery(
             query: $projectsQuery,
             firstPagePerPage: $firstPagePerPage,
             subsequentPerPage: 6,
             pageName: 'projectsPage',
         );
-        $totalProjects = Project::count();
-        $websiteMobileProjects = Project::whereIn('sector', ['Website', 'Mobile App'])->count();
-        $aiProjects = Project::where('sector', 'AI Applications')->count();
-        $otherProjects = Project::whereNotIn('sector', ['Website', 'Mobile App', 'AI Applications'])->count();
-        $experiences = Experience::query()->orderByDesc('start_date')->latest('id')->get();
-        $skills = Skill::query()->orderBy('category')->orderBy('name')->get();
+    }
 
-        $certificates = CertificatesModel::orderByDesc('is_pinned')
+    #[Computed]
+    public function heroProjects()
+    {
+        return Project::query()
+            ->orderByDesc('is_pinned')
+            ->latest()
+            ->latest('id')
+            ->get();
+    }
+
+    #[Computed]
+    public function certificates()
+    {
+        return CertificatesModel::orderByDesc('is_pinned')
             ->latest()
             ->paginate(12, ['*'], 'certificatesPage');
+    }
 
+    public function render()
+    {
+        $counts = $this->projectCounts;
+        $projects = $this->projects;
+        $heroProjects = $this->heroProjects;
+        $totalProjects = $counts['all'];
+        $websiteMobileProjects = $counts['web_mobile'];
+        $aiProjects = $counts['ai'];
+        $otherProjects = $counts['other'];
+        $certificates = $this->certificates;
+        $experiences = Experience::query()->orderByDesc('start_date')->latest('id')->get();
+        $skills = Skill::query()->orderBy('category')->orderBy('name')->get();
         $resume = Resume::first();
 
         return view('livewire.main.index', compact(
             'projects',
+            'heroProjects',
             'totalProjects',
             'websiteMobileProjects',
             'aiProjects',
@@ -105,6 +153,6 @@ class LandingPage extends Component
 
     public function refreshProjects(): void
     {
-        //
+        unset($this->projects, $this->projectCounts, $this->heroProjects);
     }
 }

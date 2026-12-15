@@ -482,4 +482,64 @@ class PaginationTest extends TestCase
             ->assertSee('Amazon Web Services')
             ->assertSee('AWS-DEV-001');
     }
+
+    public function test_landing_page_isolates_projects_and_certificates_into_islands_with_aggregated_counts_and_optimistic_tabs()
+    {
+        Project::create([
+            'title' => 'Portfolio Web',
+            'sector' => 'Website',
+            'brief' => 'Web app.',
+            'tech_stack' => ['Laravel'],
+            'deployment_date' => '2026-07-01',
+            'status' => 'done',
+            'is_pinned' => false,
+        ]);
+
+        Project::create([
+            'title' => 'Companion Mobile',
+            'sector' => 'Mobile App',
+            'brief' => 'Mobile app.',
+            'tech_stack' => ['Flutter'],
+            'deployment_date' => '2026-07-01',
+            'status' => 'done',
+            'is_pinned' => false,
+        ]);
+
+        Project::create([
+            'title' => 'Vision Assistant',
+            'sector' => 'AI Applications',
+            'brief' => 'AI app.',
+            'tech_stack' => ['Python'],
+            'deployment_date' => '2026-07-01',
+            'status' => 'done',
+            'is_pinned' => false,
+        ]);
+
+        Project::create([
+            'title' => 'CLI Runner',
+            'sector' => 'Automation',
+            'brief' => 'CLI tool.',
+            'tech_stack' => ['Go'],
+            'deployment_date' => '2026-07-01',
+            'status' => 'done',
+            'is_pinned' => false,
+        ]);
+
+        $response = $this->get(route('home'));
+
+        $response->assertOk()
+            ->assertSee('FRAGMENT:type=island|name=projects', false)
+            ->assertSee('FRAGMENT:type=island|name=certificates', false)
+            ->assertSee('pendingSector', false)
+            ->assertSee('data-active="true"', false);
+
+        $component = Livewire::test(LandingPage::class);
+
+        $this->assertSame([
+            'all' => 4,
+            'web_mobile' => 2,
+            'ai' => 1,
+            'other' => 1,
+        ], $component->instance()->projectCounts);
+    }
 }

@@ -319,9 +319,60 @@ dialog::backdrop {
     -webkit-backdrop-filter: blur(10px);
 }
 
-.cert-dialog[open],
-.project-dialog[open] {
+.cert-dialog[open] {
     animation: certDialogIn 200ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.project-dialog {
+    opacity: 0;
+    transition-property: opacity, transform, display, overlay;
+    transition-duration: 280ms;
+    transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+    transition-behavior: allow-discrete;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .project-dialog {
+        transform: translateY(14px) scale(0.96);
+    }
+}
+
+:is(.project-dialog[open]):where(:not([data-closing])) {
+    opacity: 1;
+
+    @starting-style {
+        opacity: 0;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+        transform: translateY(0) scale(1);
+
+        @starting-style {
+            transform: translateY(14px) scale(0.96);
+        }
+    }
+}
+
+.project-dialog::backdrop {
+    background-color: rgba(7, 11, 24, 0);
+    backdrop-filter: blur(0px);
+    -webkit-backdrop-filter: blur(0px);
+    transition-property: background-color, backdrop-filter, display, overlay;
+    transition-duration: 280ms;
+    transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+    transition-behavior: allow-discrete;
+}
+
+:is(.project-dialog[open]):where(:not([data-closing]))::backdrop {
+    background-color: rgba(7, 11, 24, 0.56);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+
+    @starting-style {
+        background-color: rgba(7, 11, 24, 0);
+        backdrop-filter: blur(0px);
+        -webkit-backdrop-filter: blur(0px);
+    }
 }
 
 .project-dialog-body {
@@ -357,9 +408,13 @@ dialog::backdrop {
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .cert-dialog[open],
-    .project-dialog[open] {
+    .cert-dialog[open] {
         animation: none;
+    }
+
+    .project-dialog,
+    .project-dialog::backdrop {
+        transition-duration: 100ms;
     }
 }
 
@@ -788,5 +843,562 @@ dialog::backdrop {
     .hero-float-badge {
         animation: none;
         will-change: auto;
+    }
+}
+
+/* ── Authentic macOS / iOS Citrus Liquid Glass Folder (Half-In / Half-Out) ── */
+.hero-folder-widget {
+    width: 164px;
+    pointer-events: auto;
+}
+
+@media (min-width: 640px) {
+    .hero-folder-widget {
+        width: 182px;
+    }
+}
+
+.hero-folder-stage {
+    position: relative;
+    width: 100%;
+    height: 112px;
+    overflow: visible;
+    perspective: 900px;
+    touch-action: pan-y;
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+.hero-folder-stage.is-dragging {
+    cursor: grabbing;
+}
+
+.hero-folder-stage:focus-visible {
+    outline: 2px solid #FFED03;
+    outline-offset: 5px;
+    border-radius: 18px;
+}
+
+@media (min-width: 640px) {
+    .hero-folder-stage {
+        height: 124px;
+    }
+}
+
+/* Back macOS / iOS S-Curve Folder Silhouette */
+.hero-folder-back {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    pointer-events: none;
+    filter: drop-shadow(0 16px 28px rgba(15, 23, 42, 0.36));
+}
+
+.dark .hero-folder-back {
+    filter: drop-shadow(0 18px 34px rgba(0, 0, 0, 0.68));
+}
+
+.hero-folder-mac-svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+}
+
+/* Fanned Project Cards Deck */
+.hero-folder-deck {
+    position: absolute;
+    inset: 0;
+    perspective: 1100px;
+    pointer-events: none;
+    z-index: 15;
+}
+
+.hero-folder-card {
+    --drag-x: 0px;
+    --drag-rot: 0deg;
+    position: absolute;
+    left: 50%;
+    bottom: 16px;
+    width: 136px;
+    height: 92px;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.96);
+    border: 1px solid rgba(255, 255, 255, 0.98);
+    box-shadow:
+        0 12px 24px -10px rgba(9, 15, 36, 0.48),
+        inset 0 1px 0 rgba(255, 255, 255, 1);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    transform-origin: center 80%;
+    will-change: transform, opacity;
+    transition:
+        opacity 280ms ease,
+        filter 280ms ease,
+        box-shadow 220ms ease,
+        border-color 220ms ease,
+        transform 460ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.dark .hero-folder-card {
+    background: rgba(16, 24, 54, 0.96);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    box-shadow:
+        0 14px 28px -10px rgba(0, 0, 0, 0.72),
+        inset 0 1px 0 rgba(255, 255, 255, 0.16);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .hero-folder-card {
+        transition:
+            opacity 280ms ease,
+            filter 280ms ease,
+            box-shadow 220ms ease,
+            border-color 220ms ease,
+            transform 540ms linear(0, 0.38 14%, 0.92 34%, 1.04 52%, 0.99 74%, 1);
+    }
+}
+
+@media (min-width: 640px) {
+    .hero-folder-card {
+        width: 152px;
+        height: 102px;
+    }
+}
+
+.project-folder-stage.is-dragging .project-folder-card,
+.project-folder-card.is-wrapping {
+    transition: none !important;
+}
+
+/* Resting Folder State: Cards Clearly Visible & Nicely Fanned */
+[data-folder-open="false"] .hero-folder-card[data-card-offset="0"] {
+    z-index: 20;
+    opacity: 1;
+    pointer-events: auto;
+    cursor: pointer;
+    filter: saturate(1);
+    transform: translate3d(calc(-50% + var(--drag-x)), -44px, 0) rotate(var(--drag-rot)) scale(1.02);
+}
+
+[data-folder-open="false"] .hero-folder-card[data-card-offset="-1"] {
+    z-index: 12;
+    opacity: 0.94;
+    pointer-events: auto;
+    cursor: pointer;
+    filter: saturate(0.88);
+    transform: translate3d(calc(-50% - 46% + var(--drag-x) * 0.4), -28px, 0) rotate(-11deg) scale(0.88);
+}
+
+[data-folder-open="false"] .hero-folder-card[data-card-offset="1"] {
+    z-index: 12;
+    opacity: 0.94;
+    pointer-events: auto;
+    cursor: pointer;
+    filter: saturate(0.88);
+    transform: translate3d(calc(-50% + 46% + var(--drag-x) * 0.4), -28px, 0) rotate(11deg) scale(0.88);
+}
+
+[data-folder-open="false"] .hero-folder-card[data-card-offset="-2"] {
+    z-index: 5;
+    opacity: 0;
+    pointer-events: none;
+    transform: translate3d(calc(-50% - 76%), -14px, 0) rotate(-18deg) scale(0.76);
+}
+
+[data-folder-open="false"] .hero-folder-card[data-card-offset="2"] {
+    z-index: 5;
+    opacity: 0;
+    pointer-events: none;
+    transform: translate3d(calc(-50% + 76%), -14px, 0) rotate(18deg) scale(0.76);
+}
+
+[data-folder-open="false"] .hero-folder-card[data-card-offset="hidden"] {
+    z-index: 1;
+    opacity: 0;
+    pointer-events: none;
+    transform: translate3d(-50%, -10px, 0) scale(0.7);
+}
+
+@media (hover: hover) {
+    [data-folder-open="false"] .hero-folder-stage:not(.is-dragging) .hero-folder-card[data-card-offset="0"]:hover {
+        transform: translate3d(calc(-50% + var(--drag-x)), -52px, 0) scale(1.05);
+        border-color: rgba(240, 254, 166, 0.8);
+    }
+
+    [data-folder-open="false"] .hero-folder-stage:not(.is-dragging) .hero-folder-card[data-card-offset="-1"]:hover {
+        opacity: 1;
+        filter: saturate(1);
+        transform: translate3d(calc(-50% - 50%), -33px, 0) rotate(-9deg) scale(0.91);
+    }
+
+    [data-folder-open="false"] .hero-folder-stage:not(.is-dragging) .hero-folder-card[data-card-offset="1"]:hover {
+        opacity: 1;
+        filter: saturate(1);
+        transform: translate3d(calc(-50% + 50%), -33px, 0) rotate(9deg) scale(0.91);
+    }
+}
+
+/* Open Folder State: Elevated Showcase Fan */
+[data-folder-open="true"] .hero-folder-card[data-card-offset="0"] {
+    z-index: 24;
+    opacity: 1;
+    pointer-events: auto;
+    cursor: pointer;
+    filter: saturate(1);
+    transform: translate3d(calc(-50% + var(--drag-x)), -86px, 0) rotate(var(--drag-rot)) scale(1.22);
+    box-shadow:
+        0 22px 42px -12px rgba(9, 15, 36, 0.52),
+        0 0 0 1px rgba(240, 254, 166, 0.5);
+}
+
+[data-folder-open="true"] .hero-folder-card[data-card-offset="-1"] {
+    z-index: 16;
+    opacity: 0.96;
+    pointer-events: auto;
+    cursor: pointer;
+    filter: saturate(0.88);
+    transform: translate3d(calc(-50% - 82% + var(--drag-x) * 0.4), -62px, 0) rotate(-15deg) scale(0.95);
+}
+
+[data-folder-open="true"] .hero-folder-card[data-card-offset="1"] {
+    z-index: 16;
+    opacity: 0.96;
+    pointer-events: auto;
+    cursor: pointer;
+    filter: saturate(0.88);
+    transform: translate3d(calc(-50% + 82% + var(--drag-x) * 0.4), -62px, 0) rotate(15deg) scale(0.95);
+}
+
+[data-folder-open="true"] .hero-folder-card[data-card-offset="-2"] {
+    z-index: 6;
+    opacity: 0;
+    pointer-events: none;
+    transform: translate3d(calc(-50% - 116%), -38px, 0) rotate(-22deg) scale(0.76);
+}
+
+[data-folder-open="true"] .hero-folder-card[data-card-offset="2"] {
+    z-index: 6;
+    opacity: 0;
+    pointer-events: none;
+    transform: translate3d(calc(-50% + 116%), -38px, 0) rotate(22deg) scale(0.76);
+}
+
+[data-folder-open="true"] .hero-folder-card[data-card-offset="hidden"] {
+    z-index: 1;
+    opacity: 0;
+    pointer-events: none;
+    transform: translate3d(-50%, -22px, 0) scale(0.7);
+}
+
+@media (hover: hover) {
+    [data-folder-open="true"] .hero-folder-stage:not(.is-dragging) .hero-folder-card[data-card-offset="0"]:hover {
+        transform: translate3d(calc(-50% + var(--drag-x)), -94px, 0) scale(1.25);
+        border-color: rgba(255, 237, 3, 0.85);
+    }
+
+    [data-folder-open="true"] .hero-folder-stage:not(.is-dragging) .hero-folder-card[data-card-offset="-1"]:hover {
+        opacity: 1;
+        filter: saturate(1);
+        transform: translate3d(calc(-50% - 88%), -68px, 0) rotate(-13deg) scale(0.98);
+    }
+
+    [data-folder-open="true"] .hero-folder-stage:not(.is-dragging) .hero-folder-card[data-card-offset="1"]:hover {
+        opacity: 1;
+        filter: saturate(1);
+        transform: translate3d(calc(-50% + 88%), -68px, 0) rotate(13deg) scale(0.98);
+    }
+}
+
+.hero-folder-card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.3rem;
+    padding: 0.24rem 0.45rem;
+    background: rgba(255, 255, 255, 0.95);
+    border-bottom: 1px solid rgba(15, 23, 42, 0.08);
+    flex-shrink: 0;
+}
+
+.dark .hero-folder-card-header {
+    background: rgba(11, 18, 42, 0.94);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.hero-folder-card-body {
+    position: relative;
+    flex: 1;
+    min-height: 0;
+    overflow: hidden;
+    background: #F4F7FC;
+}
+
+.dark .hero-folder-card-body {
+    background: #0B122E;
+}
+
+.hero-folder-card-pill {
+    position: absolute;
+    right: 5px;
+    bottom: 5px;
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+    padding: 2px 6px;
+    border-radius: 9999px;
+    background: #FFED03;
+    color: #14193E;
+    font-size: 8px;
+    font-weight: 800;
+    box-shadow: 0 4px 10px rgba(10, 16, 42, 0.35);
+    opacity: 0;
+    transform: translateY(3px);
+    transition: opacity 180ms ease, transform 180ms ease;
+    pointer-events: none;
+    cursor: pointer;
+}
+
+[data-folder-open="true"] .hero-folder-card[data-card-offset="0"]:hover .hero-folder-card-pill,
+[data-folder-open="true"] .hero-folder-card[data-card-offset="0"]:focus-within .hero-folder-card-pill {
+    opacity: 1;
+    transform: translateY(0);
+    pointer-events: auto;
+}
+
+@media (hover: none) {
+    [data-folder-open="true"] .hero-folder-card[data-card-offset="0"] .hero-folder-card-pill {
+        opacity: 1;
+        transform: translateY(0);
+        pointer-events: auto;
+    }
+}
+
+/* Front 3D Tilting macOS / iOS Liquid Glass Pocket (Cekungan Silhouette) */
+.hero-folder-front {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 82%;
+    z-index: 30;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    text-align: left;
+    filter: drop-shadow(0 14px 24px rgba(10, 16, 42, 0.44));
+    transform-origin: bottom center;
+    transform: perspective(850px) rotateX(0deg) translateY(0);
+    transition:
+        transform 420ms cubic-bezier(0.22, 1, 0.36, 1),
+        filter 220ms ease;
+}
+
+.dark .hero-folder-front {
+    filter: drop-shadow(0 16px 28px rgba(0, 0, 0, 0.72));
+}
+
+.hero-folder-front:focus-visible {
+    outline: 2px solid #FFED03;
+    outline-offset: 3px;
+    border-radius: 16px;
+}
+
+.hero-folder-front-surface {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 0.34rem 0.85rem 0.56rem;
+    background:
+        radial-gradient(circle at 20% 14%, rgba(255, 255, 255, 0.42) 0%, transparent 48%),
+        radial-gradient(circle at 86% 18%, rgba(240, 254, 166, 0.25) 0%, transparent 44%),
+        linear-gradient(
+            175deg,
+            rgba(56, 189, 248, 0.74) 0%,
+            rgba(2, 120, 194, 0.85) 38%,
+            rgba(43, 51, 120, 0.92) 82%,
+            rgba(20, 25, 62, 0.96) 100%
+        );
+    backdrop-filter: blur(18px) saturate(190%);
+    -webkit-backdrop-filter: blur(18px) saturate(190%);
+    box-shadow:
+        inset 0 1.5px 10px rgba(255, 255, 255, 0.35),
+        inset 0 -8px 16px rgba(10, 16, 42, 0.34);
+}
+
+.hero-folder-front-rim {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 2;
+}
+
+@media (hover: hover) {
+    [data-folder-open="false"] .hero-folder-front:hover {
+        transform: perspective(850px) rotateX(-10deg) translateY(2px);
+        filter: drop-shadow(0 16px 28px rgba(10, 16, 42, 0.54));
+    }
+}
+
+[data-folder-open="true"] .hero-folder-front {
+    transform: perspective(850px) rotateX(-26deg) translateY(5px);
+    filter: drop-shadow(0 20px 34px rgba(10, 16, 42, 0.62));
+}
+
+.hero-folder-front-top {
+    position: relative;
+    z-index: 3;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    width: 100%;
+}
+
+.hero-folder-front-bottom {
+    position: relative;
+    z-index: 3;
+    width: 100%;
+    min-width: 0;
+}
+
+.hero-folder-chevron {
+    color: rgba(255, 255, 255, 0.82);
+    transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1), color 180ms ease;
+}
+
+[data-folder-open="true"] .hero-folder-chevron {
+    transform: rotate(180deg);
+    color: #FFED03;
+}
+
+.project-folder-active-title {
+    transition: opacity 180ms ease, transform 180ms ease;
+}
+
+.project-folder-active-title.is-changing {
+    opacity: 0;
+    transform: translateY(3px);
+}
+
+/* Flanking Left / Right Click Controls (Active in Both Resting & Open States) */
+.hero-folder-nav-btn {
+    position: absolute;
+    top: -10px;
+    z-index: 35;
+    width: 30px;
+    height: 30px;
+    border-radius: 9999px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: #0F172A;
+    box-shadow: 0 10px 24px -8px rgba(15, 23, 42, 0.36);
+    opacity: 0.92;
+    pointer-events: auto;
+    transform: scale(0.92);
+    transition:
+        top 360ms cubic-bezier(0.22, 1, 0.36, 1),
+        left 360ms cubic-bezier(0.22, 1, 0.36, 1),
+        right 360ms cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 220ms ease,
+        transform 240ms cubic-bezier(0.22, 1, 0.36, 1),
+        background-color 180ms ease;
+}
+
+.dark .hero-folder-nav-btn {
+    color: #F8FAFC;
+    box-shadow: 0 12px 26px -8px rgba(0, 0, 0, 0.72);
+}
+
+.hero-folder-nav-prev {
+    left: -50px;
+}
+
+.hero-folder-nav-next {
+    right: -50px;
+}
+
+@media (min-width: 640px) {
+    .hero-folder-nav-prev {
+        left: -68px;
+    }
+
+    .hero-folder-nav-next {
+        right: -68px;
+    }
+}
+
+[data-folder-open="true"] .hero-folder-nav-btn {
+    top: -48px;
+    opacity: 1;
+    transform: scale(1);
+}
+
+[data-folder-open="true"] .hero-folder-nav-prev {
+    left: -58px;
+}
+
+[data-folder-open="true"] .hero-folder-nav-next {
+    right: -58px;
+}
+
+@media (min-width: 640px) {
+    [data-folder-open="true"] .hero-folder-nav-prev {
+        left: -88px;
+    }
+
+    [data-folder-open="true"] .hero-folder-nav-next {
+        right: -88px;
+    }
+}
+
+.hero-folder-nav-btn:hover {
+    opacity: 1;
+    transform: scale(1.06);
+}
+
+[data-folder-open="true"] .hero-folder-nav-btn:hover {
+    transform: scale(1.08);
+}
+
+.hero-folder-nav-btn:active {
+    transform: scale(0.9);
+}
+
+.hero-folder-nav-btn:focus-visible {
+    outline: 2px solid #0278C2;
+    outline-offset: 2px;
+}
+
+.dark .hero-folder-nav-btn:focus-visible {
+    outline-color: #FFED03;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .hero-folder-card,
+    .hero-folder-card-pill,
+    .hero-folder-front,
+    .hero-folder-chevron,
+    .project-folder-active-title,
+    .hero-folder-nav-btn {
+        transition: none;
+        will-change: auto;
+    }
+
+    [data-folder-open="false"] .hero-folder-front:hover,
+    [data-folder-open="true"] .hero-folder-front,
+    [data-folder-open="false"] .hero-folder-stage:not(.is-dragging) .hero-folder-card[data-card-offset="0"]:hover,
+    [data-folder-open="false"] .hero-folder-stage:not(.is-dragging) .hero-folder-card[data-card-offset="-1"]:hover,
+    [data-folder-open="false"] .hero-folder-stage:not(.is-dragging) .hero-folder-card[data-card-offset="1"]:hover,
+    [data-folder-open="true"] .hero-folder-stage:not(.is-dragging) .hero-folder-card[data-card-offset="0"]:hover,
+    [data-folder-open="true"] .hero-folder-stage:not(.is-dragging) .hero-folder-card[data-card-offset="-1"]:hover,
+    [data-folder-open="true"] .hero-folder-stage:not(.is-dragging) .hero-folder-card[data-card-offset="1"]:hover,
+    .hero-folder-nav-btn:hover {
+        transform: none;
     }
 }

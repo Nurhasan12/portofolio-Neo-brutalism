@@ -20,17 +20,29 @@
         </div>
 
         {{-- Livewire Sector Filter Bar (horizontal swipeable on mobile) --}}
-        <div data-motion-card="enter-only" data-motion-index="0" class="liquid-glass-pill p-1.5 rounded-full flex flex-nowrap sm:flex-wrap items-center gap-1 w-full sm:w-fit max-w-full overflow-x-auto no-scrollbar snap-x"
+        <div data-motion-card="enter-only" data-motion-index="0"
+            x-data="{
+                pendingSector: null,
+                get currentSector() {
+                    return this.pendingSector ?? $wire.selectedSector;
+                },
+            }"
+            x-effect="if (pendingSector === $wire.selectedSector) pendingSector = null"
+            class="liquid-glass-pill p-1.5 rounded-full flex flex-nowrap sm:flex-wrap items-center gap-1 w-full sm:w-fit max-w-full overflow-x-auto no-scrollbar snap-x"
             role="tablist" aria-label="Filter projects by sector">
             @foreach ($sectorTabs as $key => $tab)
                 @php
                     $isActive = ($selectedSector ?? 'all') === $key;
                 @endphp
-                <button type="button" wire:key="sector-tab-{{ $key }}" wire:click="setSector('{{ $key }}')"
-                    role="tab" aria-selected="{{ $isActive ? 'true' : 'false' }}"
-                    class="px-3.5 py-2 sm:py-1.5 min-h-[38px] sm:min-h-0 rounded-full text-xs whitespace-nowrap shrink-0 snap-start transition-all cursor-pointer {{ $isActive
-                        ? 'bg-[#FFED03] text-[#14193E] font-bold shadow-sm'
-                        : 'text-[#334155] dark:text-[#CBD5E1] font-medium hover:bg-white/60 dark:hover:bg-white/10' }}">
+                <button type="button" wire:key="sector-tab-{{ $key }}"
+                    @click="if (currentSector !== '{{ $key }}') pendingSector = '{{ $key }}'"
+                    wire:click="setSector('{{ $key }}')"
+                    role="tab"
+                    aria-selected="{{ $isActive ? 'true' : 'false' }}"
+                    :aria-selected="currentSector === '{{ $key }}' ? 'true' : 'false'"
+                    data-active="{{ $isActive ? 'true' : 'false' }}"
+                    :data-active="currentSector === '{{ $key }}' ? 'true' : 'false'"
+                    class="px-3.5 py-2 sm:py-1.5 min-h-[38px] sm:min-h-0 rounded-full text-xs whitespace-nowrap shrink-0 snap-start transition-all cursor-pointer data-[active=true]:bg-[#FFED03] data-[active=true]:text-[#14193E] data-[active=true]:font-bold data-[active=true]:shadow-sm data-[active=false]:text-[#334155] dark:data-[active=false]:text-[#CBD5E1] data-[active=false]:font-medium data-[active=false]:hover:bg-white/60 dark:data-[active=false]:hover:bg-white/10">
                     {{ $tab['label'] }} <span class="opacity-75">({{ $tab['count'] }})</span>
                 </button>
             @endforeach
@@ -45,7 +57,9 @@
             </p>
         </div>
     @else
-        <div class="grid grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-6 relative">
+        <div wire:loading.class="opacity-60 pointer-events-none"
+            wire:target="setSector,nextPage('projectsPage'),previousPage('projectsPage')"
+            class="grid grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-6 relative transition-opacity duration-150">
             @foreach ($projects as $project)
                 @php
                     $isHeroFeatured = $loop->first && ($selectedSector ?? 'all') === 'all' && $projects->onFirstPage();
@@ -56,7 +70,7 @@
 
                 @if ($isHeroFeatured)
                     {{-- Asymmetric 2-Column Hero Featured Project Card --}}
-                    <article wire:key="project-{{ $project->id }}-{{ $selectedSector ?? 'all' }}-hero"
+                    <article wire:key="project-{{ $project->id }}-hero"
                         data-motion-card
                         data-motion-index="{{ $loop->index }}"
                         data-project-card-modal="project-modal-{{ $project->id }}"
@@ -65,6 +79,7 @@
                             @if ($hasAsset)
                                 <img src="{{ asset('storage/' . $project->asset) }}"
                                     alt="{{ $project->title }}"
+                                    decoding="async"
                                     class="w-full h-full object-cover rounded-[14px] group-hover:scale-[1.02] transition-transform duration-500" />
                             @else
                                 <div class="w-full h-full rounded-[14px] bg-white/25 backdrop-blur-md border border-white/45 p-4 flex flex-col justify-between">
@@ -144,7 +159,7 @@
                     </article>
                 @else
                     {{-- Standard Liquid Glass Project Card --}}
-                    <article wire:key="project-{{ $project->id }}-{{ $selectedSector ?? 'all' }}-card"
+                    <article wire:key="project-{{ $project->id }}-card"
                         data-motion-card
                         data-motion-index="{{ $loop->index }}"
                         data-project-card-modal="project-modal-{{ $project->id }}"
@@ -155,6 +170,7 @@
                                 @if ($hasAsset)
                                     <img src="{{ asset('storage/' . $project->asset) }}"
                                         alt="{{ $project->title }}"
+                                        decoding="async"
                                         class="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-500" />
                                 @else
                                     <div class="w-full h-full p-2.5 sm:p-3.5 flex flex-col justify-between">
@@ -250,7 +266,7 @@
                     : null;
             @endphp
 
-            <dialog wire:key="project-modal-{{ $project->id }}-{{ $selectedSector ?? 'all' }}"
+            <dialog wire:key="project-modal-{{ $project->id }}"
                 id="project-modal-{{ $project->id }}"
                 closedby="any"
                 aria-labelledby="project-modal-title-{{ $project->id }}"
@@ -305,6 +321,8 @@
                             <div class="rounded-[18px] sm:rounded-[20px] overflow-hidden citrus-gradient-stage p-2.5 sm:p-3">
                                 <img src="{{ asset('storage/' . $project->asset) }}"
                                     alt="{{ $project->title }}"
+                                    loading="lazy"
+                                    decoding="async"
                                     class="w-full max-h-[38dvh] object-cover rounded-[14px]" />
                             </div>
                         @else

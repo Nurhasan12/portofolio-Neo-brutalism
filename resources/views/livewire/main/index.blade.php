@@ -3,7 +3,15 @@
     @include('livewire.main.profil')
 
     {{-- 01 · FEATURED WORK (Projects & Sector Filter) --}}
-    @include('livewire.main.projects')
+    @island(name: 'projects', always: true)
+        @include('livewire.main.projects', [
+            'projects' => $this->projects,
+            'totalProjects' => $this->projectCounts['all'],
+            'websiteMobileProjects' => $this->projectCounts['web_mobile'],
+            'aiProjects' => $this->projectCounts['ai'],
+            'otherProjects' => $this->projectCounts['other'],
+        ])
+    @endisland
 
     {{-- 02 · ABOUT & CAPABILITIES (Origin + Snapshot + Skills) --}}
     @include('livewire.main.skill')
@@ -30,7 +38,11 @@
     </section>
 
     {{-- 04 · VERIFIED CERTIFICATES --}}
-    @include('livewire.main.credentials')
+    @island(name: 'certificates', always: true)
+        @include('livewire.main.credentials', [
+            'certificates' => $this->certificates,
+        ])
+    @endisland
 
     {{-- 05 · OPEN SOURCE ACTIVITY (GitHub Snake) --}}
     @include('livewire.main.testimonials')
